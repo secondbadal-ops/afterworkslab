@@ -47,3 +47,27 @@
 /chatgpt-market-share-below-50-ai-apps-2026/ / 301
 /jepi-monthly-dividend-options-premium-risk/ / 301
 /korea-msci-developed-market-upgrade-2026/ / 301
+
+# 폐기 프로토타입 URL 11개 → 홈 301 (2026-12-16, 아스트라 체제 전환 — SPA 폴백이 200 홈을 반환하므로 명시 301)
+/tools/char-count/ / 301
+/tools/char-count / 301
+/tools/annual-leave/ / 301
+/tools/annual-leave / 301
+/tools/holidays-2027/ / 301
+/tools/holidays-2027 / 301
+/tools/area/ / 301
+/tools/area / 301
+/tools/date-calc/ / 301
+/tools/date-calc / 301
+/tools/severance/ / 301
+/tools/severance / 301
+/tools/weekly-holiday/ / 301
+/tools/weekly-holiday / 301
+/tools/freelancer-tax/ / 301
+/tools/freelancer-tax / 301
+/tools/rent-convert/ / 301
+/tools/rent-convert / 301
+/guides/mm-mh-md/ / 301
+/guides/mm-mh-md / 301
+/guides/estimate-structure/ / 301
+/guides/estimate-structure / 301
