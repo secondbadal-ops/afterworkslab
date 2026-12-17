@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>먼지봉투 판매자용 상품명·옵션 품번 CSV 검수 | 로봇체크</title><meta name="description" content="상품명과 모델·품번이 섞여 있나요? 판매 지역과 정품·호환품을 구분하고 CSV 결과로 재검사해 판정과 제조사 근거의 변화를 확인하세요."><link rel="canonical" href="https://afterworkslab.com/tools/robotcheck/seller/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="로봇체크"><meta property="og:title" content="먼지봉투 판매자용 상품명·옵션 품번 CSV 검수 | 로봇체크">
+<meta property="og:description" content="상품명과 모델·품번이 섞여 있나요? 판매 지역과 정품·호환품을 구분하고 CSV 결과로 재검사해 판정과 제조사 근거의 변화를 확인하세요."><meta property="og:url" content="https://afterworkslab.com/tools/robotcheck/seller/">
+<link rel="icon" href="../bag.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../guide.css"></head><body>
+<header><div class="nav wrap"><a href="../" class="brand"><img src="../bag.svg" alt="" width="36" height="36">로봇체크</a><nav aria-label="메뉴"><a href="../#match">호환 확인</a><a href="../#bulk">여러 건 검사</a><a href="../#rules">근거표</a></nav></div></header>
+<main class="wrap"><div class="trail" role="navigation" aria-label="현재 위치"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">로봇체크</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name" aria-current="page">판매자 검수</span><meta itemprop="position" content="2"></li></ol></div><article><div class="eyebrow"><b></b>판매자 검수 · 2026.12.15</div><h1>상품을 올리기 전에 옵션별로 대조하세요.</h1><p><strong>검사 단위는 상품 하나가 아니라 본체와 봉투 한 쌍입니다.</strong> 한 페이지에서 5개 기종을 지원한다고 적었다면, 같은 품번에 모델만 바꾼 5행으로 나눕니다. 옵션을 바꾸면 품번도 달라진다면 행을 추가합니다.</p>
+<h2>입력할 다섯 열</h2>
+<p>본체모델, 봉투품번, 판매지역, 상품표기, 상품명 순서입니다. 판매지역은 구매자의 주소가 아니라 본체의 유통판입니다. 예를 들어 KR은 한국판, HK는 홍콩판이고, 구분이 안 되면 UNKNOWN입니다. OEM은 이 양식에서만 제조사 정품 표기를 뜻하며 제3자 제품은 THIRD로 넣습니다.</p>
+<pre>본체모델,봉투품번,판매지역,상품표기,상품명
+VR30T85513W,DJ67-00878B,KR,OEM,제조사 정품 DJ67-00878B
+X20+,B101CN-CHD,KR,THIRD,호환품</pre>
+<h2>어떤 행을 먼저 고칠까요?</h2>
+<p>표기 충돌이나 다른 부품이 표시된 행부터 보세요. 다른 VCA 번호가 함께 적혔다면 스테이션 코드일 수도 있습니다. 제조사 표에 포함된 정품과 호환품은 근거를 분리하세요. 이 도구는 판매처 정보의 진위나 실제 장착을 검증하지 않습니다.</p>
+<h2>정리한 표를 다음에 다시 검사하기</h2>
+<p>검사 후 전체 결과를 CSV로 저장하세요. 다음에 그 파일을 다시 열면 현재 근거로 각 행을 재평가해 이전 판정, 설명, 출처와 비교합니다. 달라진 행을 찾을 때 ‘변경’을 선택하세요. 최초 판정값만 믿거나 데이터를 서버에 보내지 않습니다. 다른 쇼핑몰의 엑셀 양식을 그대로 올리는 기능은 아닙니다.</p><a class="primary" href="../#bulk">여러 건 검사 열기 →</a></article><section class="reading"><h2>주문 전 확인 가이드</h2><div><a href="../kit/"><b>먼지봉투가 같으면 필터도 같을까요?</b><span>샤오미 소모품 세트와 받은 구성 대조 →</span></a><a href="../samsung/"><b>부품 번호 한 글자, 어떻게 구분할까요?</b><span>삼성 제트 봇 먼지봉투 VCA-RDB95B와 ADB95B 구분 →</span></a><a href="../xiaomi/"><b>X10+ 봉투를 X20+에도 쓸 수 있을까요?</b><span>샤오미 X10+·X20+ 먼지봉투 B101CN-CHD 호환 확인 →</span></a></div></section><section class="byModel"><h2>모델별 구매 가이드</h2><div><a href="../samsung/vr90f01aag/"><b>스팀 울트라 VR90F01AAG</b><span>본체와 98C 패키지 구분 →</span></a><a href="../samsung/vr30t85513w/"><b>제트 봇 VR30T85513W</b><span>A·B형과 해외판 확인 →</span></a><a href="../xiaomi/x20-pro/"><b>샤오미 X20 Pro</b><span>필터·봉투·커버 비교 →</span></a></div></section></main>
+<footer class="wrap"><a href="../">로봇체크 홈으로</a><span>제조사와 제휴하지 않은 독립 정보 서비스입니다.</span></footer></body></html>

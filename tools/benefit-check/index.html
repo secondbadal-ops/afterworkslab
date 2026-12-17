@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<title>스마트스토어 혜택정산 대사 | 쿠폰·적립·내부 전표 비교 · 혜택대사실</title>
+<link rel="canonical" href="https://afterworkslab.com/tools/benefit-check/"><meta name="description" content="네이버 스마트스토어 일별 혜택정산 총액과 쿠폰·적립 상세를 날짜별로 비교하세요. 내부 전표와 주문별 상쇄 차이까지 브라우저에서 점검하고 엑셀로 저장할 수 있습니다.">
+<meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="스마트스토어 혜택정산 대사 | 쿠폰·적립·내부 전표 비교 · 혜택대사실"><meta property="og:description" content="네이버 스마트스토어 일별 혜택정산 총액과 쿠폰·적립 상세를 날짜별로 비교하세요. 내부 전표와 주문별 상쇄 차이까지 브라우저에서 점검하고 엑셀로 저장할 수 있습니다."><meta property="og:url" content="https://afterworkslab.com/tools/benefit-check/">
+<link rel="icon" href="/tools/benefit-check/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/tools/benefit-check/look.css"><script type="module" src="/tools/benefit-check/app.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://afterworkslab.com/tools/benefit-check/#app","name":"스마트스토어 혜택정산 대사 | 쿠폰·적립·내부 전표 비교 · 혜택대사실","description":"네이버 스마트스토어 일별 혜택정산 총액과 쿠폰·적립 상세를 날짜별로 비교하세요. 내부 전표와 주문별 상쇄 차이까지 브라우저에서 점검하고 엑셀로 저장할 수 있습니다.","url":"https://afterworkslab.com/tools/benefit-check/","inLanguage":"ko-KR","applicationCategory":"BusinessApplication","operatingSystem":"웹 브라우저","isAccessibleForFree":true,"featureList":["일별 혜택정산과 쿠폰·적립 상세 비교","선택한 내부 전표와 주문별 상쇄 비교","브라우저 내 입력 처리","엑셀 점검표 저장"]}</script></head>
+<body><a class="skip" href="#main">본문으로</a><header><div class="wrap"><a class="brand" href="/tools/benefit-check/"><img src="/tools/benefit-check/mark.svg" alt="" width="32" height="32">혜택대사실</a><nav><a href="/tools/benefit-check/benefits/">정산 차이 읽기</a><a href="/tools/benefit-check/files/">파일 준비</a><a href="/tools/benefit-check/month-end/">월마감 검토</a><a class="boxlink" href="/tools/benefit-check/#input">대사 시작</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="intro">
+<div><span class="eyebrow">스마트스토어 정산 점검</span>
+<h1>스마트스토어 혜택정산 대사: 쿠폰·적립·내부 전표 비교</h1>
+<p>일별 혜택정산과 쿠폰·적립 상세를 비교하세요.<br>내부 전표까지 넣으면, 서로 상쇄된 차이도 보입니다.</p>
+<div class="actions"><a href="#input" class="btn primary">내 자료로 시작</a><button id="demo">예시 결과 보기</button></div>
+<p class="micro">기본 대사는 로그인 없이 무료 · 파일 내용은 브라우저 안에서만 처리</p></div>
+<div class="paper" aria-label="합계 차이는 0원이지만 주문별 차이가 상쇄된 예시">
+<div class="sliptop"><span>정산예정일 12월 14일</span><span class="chip">예시</span></div>
+<div class="zero"><strong>0원</strong>전표와 상세 합계 차이</div>
+<div class="ticket"><span>주문 A · 쿠폰</span><b class="negative">−300원</b></div>
+<div class="ticket"><span>주문 B · 구매적립</span><b class="positive">+300원</b></div>
+<div class="slipfoot"><b>두 주문의 차이가 서로 상쇄됐어요.</b></div></div></section>
+<noscript>자료 비교에는 JavaScript가 필요합니다. 아래 안내와 예시는 설정 없이 볼 수 있습니다.</noscript>
+<section id="output" tabindex="-1" hidden>
+<div class="sectionHead"><div><span id="mode" class="eyebrow"></span><h2>마감 점검표</h2></div><div class="actions"><button id="edit">자료로 돌아가기</button><button class="primary" id="save">엑셀 저장</button></div></div>
+<p id="scope"></p><div id="stats"></div>
+<div class="resultGrid"><div><div class="line"><h3>정산예정일</h3><label><input id="flag" type="checkbox"> 확인할 날만</label></div>
+<div id="days"></div><div id="pager" class="pager"></div></div>
+<div id="detail"></div></div>
+<p class="micro">차이는 뒤 자료에서 앞 자료를 뺀 값입니다. 한쪽이 비면 참고용으로만 0을 대입합니다. 차이가 곧 손실이나 미지급을 뜻하지 않습니다.</p>
+<p id="exportMsg" role="status"></p>
+<details id="month-review"><summary>같은 달을 다시 확인할 때 · 월마감 검토 체험</summary>
+<p>처음엔 기준 파일을 만들고, 수정된 전표로 다시 대사한 뒤 그 파일을 불러오세요. 지난번 확인 표시를 넘겨받지 않고 이번 자료로 새로 점검합니다. <a href="/tools/benefit-check/month-end/">월마감 검토 방법</a> · <a href="/tools/benefit-check/month-end/#plan">팀 요금제 검토안</a></p>
+<p id="closeMsg" role="status">전표를 포함해 기본 대사를 완료하면 월마감 검토를 시작할 수 있어요.</p>
+<div id="closeEnabled" hidden>
+<div class="close-fields"><label>점포 약칭 <input id="closeScope" maxlength="12" autocomplete="off" placeholder="예: SHOP-A"></label>
+<label>대상 월 <input id="closeMonth" type="month" min="2000-01" max="2099-12"></label></div>
+<p class="micro">이름·연락처·실제 점포 ID를 넣지 마세요. 날짜·금액·점포 약칭은 보고서에 저장되므로 내부용입니다.</p>
+<label class="agree"><input id="closeAgree" type="checkbox"> 한 점포, 같은 월과 같은 혜택 범위입니다. 이전 기준과 비교한다면 동일한 파일 선정·열·부호 규칙을 사용했습니다.</label>
+<div class="actions"><button id="closePick" type="button">이전 기준 JSON 열기</button><button id="closeDrop" type="button">이전 기준 비우기</button><button id="closeDemo" type="button" hidden>가상 이전 기준으로 비교</button></div>
+<input id="closeInput" type="file" accept=".json,application/json" hidden aria-label="이전 기준 JSON"><p id="closeBaseline">이전 기준 파일 없음</p>
+<div class="actions"><button id="closeRun" type="button" class="primary">월마감 비교</button></div>
+<div id="closeResults" hidden><p id="closeStats" role="status"></p>
+<div class="close-overflow"><table><thead><tr><th scope="col">예정일</th><th scope="col">날짜별 변화 (일별 / 상세 / 전표)</th><th scope="col">이번 검토 결과</th></tr></thead><tbody id="closeList"></tbody></table></div>
+<div class="actions"><button id="closeSaveBasis" type="button">다음 비교용 기준 JSON 저장</button><button id="closeSaveReview" type="button">검토 기록 XLSX 저장</button></div>
+<p class="micro">날짜별 합계·행 수·확인 신호만 비교합니다. 다른 주문이 같은 숫자로 바뀌거나 두 자료에 같이 빠진 건은 알 수 없습니다. 결재나 실제 입금을 확인하는 기능이 아닙니다.</p>
+</div></div></details></section>
+<section id="input" tabindex="-1"><div class="sectionHead"><div><span class="eyebrow">자료 불러오기</span><h2>한 점포, 같은 정산예정일로 맞춰 주세요.</h2></div><button id="template">엑셀 예시 파일</button></div>
+<p>주문 결제액이나 통장 입금액 대신 <b>혜택정산</b>만 준비하세요. 공제는 음수, 회수로 돌려받은 금액은 양수로 맞춥니다. <a href="/tools/benefit-check/files/" target="_blank" rel="noopener">열 구성과 예외 보기</a></p>
+<div class="privacy"><strong>대사에 필요한 열만 읽어 결과에 사용합니다.</strong> 정산예정일·혜택 금액·주문번호·혜택구분 외 열은 이름·연락처·주소가 들어 있어도 비교·보고서에 포함하지 않습니다. 원본은 이 기기에서만 읽고 서버로 보내거나 자동 저장하지 않습니다. <a href="/tools/benefit-check/files/#privacy">처리 범위 보기</a></div>
+<div id="panels"></div>
+<p class="micro">XLSX(암호·매크로 제외), CSV, TSV, 일별 JSON · 자료당 6MB, 2만 행 이내 · 선택한 제목 아래 전체 행을 비교합니다.</p>
+<label class="agree"><input type="checkbox" id="agree"> 세 자료 중 사용하는 파일의 점포, 기간, 혜택 범위와 부호 기준을 맞췄어요.</label>
+<div id="error" tabindex="-1" role="alert" hidden></div>
+<div class="actions"><button class="primary" id="run">대사 실행</button><button id="reset">입력 지우기</button><span id="notice" role="status"></span></div>
+</section>
+<section class="learn"><h2>숫자가 다를 때 먼저 볼 것</h2><div class="learnLinks">
+<a href="/tools/benefit-check/benefits/"><b>건별 혜택이 0원인데 왜 일별에는 있나요?</b><span>쿠폰 취소와 적립 회수가 다른 날에 잡힐 때</span></a>
+<a href="/tools/benefit-check/files/"><b>엑셀에서 주문번호 끝자리가 달라졌나요?</b><span>텍스트 열과 부호를 지키는 세 가지 입력 방법</span></a><a href="/tools/benefit-check/month-end/"><b>수정한 전표, 다시 어디부터 봐야 할까요?</b><span>지난번 같은 월과 비교해 달라진 날짜부터 찾기</span></a></div></section></main>
+<footer><div class="wrap"><p><b>혜택대사실</b> · 대한민국 원화 · 한국 표준시<br>네이버와 무관한 독립 도구입니다. 입금이나 세무 신고를 확정하지 않습니다.</p><div><a href="/tools/benefit-check/files/#privacy">데이터 처리</a>　<a href="/tools/benefit-check/benefits/#sources">근거와 한계</a></div></div></footer></body></html>

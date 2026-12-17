@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>택배계약 단가 비교 계산기 · 전월 실적과 월별 분할 | 운임분기표</title><meta name="description" content="쇼핑몰 택배 견적 두 개의 규격·전월 실적·반품·지역 가산을 비교하세요. 같은 기간의 이전 결재안과 변경안의 총액 차이도 나눠 확인할 수 있어요.">
+<link rel="canonical" href="https://afterworkslab.com/tools/parcel-fork/"><link rel="stylesheet" href="./style.css">
+<meta name="theme-color" content="#12323a"><meta name="robots" content="index,follow">
+<meta property="og:title" content="택배계약 단가 비교 계산기 · 전월 실적과 월별 분할 | 운임분기표"><meta property="og:description" content="쇼핑몰 택배 견적 두 개의 규격·전월 실적·반품·지역 가산을 비교하세요. 같은 기간의 이전 결재안과 변경안의 총액 차이도 나눠 확인할 수 있어요."><meta property="og:locale" content="ko_KR"><meta property="og:type" content="website"><meta property="og:url" content="https://afterworkslab.com/tools/parcel-fork/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "택배계약 단가 비교 계산기 · 전월 실적과 월별 분할 | 운임분기표", "url": "https://afterworkslab.com/tools/parcel-fork/", "description": "쇼핑몰 택배 견적 두 개의 규격·전월 실적·반품·지역 가산을 비교하세요. 같은 기간의 이전 결재안과 변경안의 총액 차이도 나눠 확인할 수 있어요.", "inLanguage": "ko-KR", "applicationCategory": "BusinessApplication", "operatingSystem": "Web"}</script></head>
+<body><nav aria-label="운임분기표 탐색"><a class="brand" href="#main"><svg aria-hidden="true" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#12323a"/><path d="M7 17H12Q16 17 16 13T21 8H26M12 17Q16 17 16 21T21 26H26" fill="none" stroke="#90edc6" stroke-width="3"/><circle cx="26" cy="8" r="3" fill="#f67d43"/></svg>운임분기표</a><a class="extra" href="./#work">두 견적 비교 ↓</a></nav>
+<main id="main">
+<section class="lead"><div><div class="eyebrow"><i></i> 셀러 견적 실험실</div>
+<h1>택배계약 두 개,<br>어떻게 나눠야 쌀까?</h1>
+<p>박스별 최저가만 골랐다가 다음 달 할인을 놓칠 수 있어요. 두 단가표와 월별 물량을 넣으면 <b>한 곳에 맡기는 비용</b>과 <b>두 곳에 나누는 비용</b>을 같은 조건에서 비교해요.</p>
+<p class="buyer-note">계약상 두 택배사를 함께 쓸 수 있고, 단가 갱신이나 월별 물량 변동이 잦은 쇼핑몰 운영·물류 담당자용이에요.</p>
+<div class="buttons"><button class="dark" id="mine">내 견적 입력하기 <span>↘</span></button><button id="reset">예시 다시 보기</button></div></div>
+<div class="stamp"><span class="eyebrow"><i></i> 가상 사례 · 3개월</span><svg aria-hidden="true" viewBox="0 0 320 82" fill="none"><path d="M18 39H92C140 39 115 13 166 13H302M92 39C138 39 115 67 166 67H302" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/><circle cx="18" cy="39" r="9" fill="currentColor"/><circle cx="302" cy="13" r="9" fill="#f66b39"/><circle cx="302" cy="67" r="9" fill="#52d4ac"/></svg><b>1월에 9만 원 더 쓰면</b><strong>3개월은 224,500원↓</strong><p>두 계약을 모두 유지할 때, 매달 그달 요금만 최소화한 안과 비교한 가상 결과예요. 실제 운임이나 절감 보장이 아니에요.</p></div></section>
+<section class="rules"><b>견적서 준비</b> 전월·당월 중 언제의 발송량으로 단가가 정해지는지, 반품·제주·도서 가산과 고정비, 부가세 기준과 유효기간을 확인하세요. <a target="_blank" rel="noopener noreferrer" href="./terms/">계약 조건 읽는 법 ↗</a></section>
+<div class="flow" id="work"><form id="form" novalidate autocomplete="off">
+<header class="section"><span>01</span><h2>월별 물량</h2><button type="button" id="copyhead">빈 양식 CSV</button></header>
+<p>엑셀에서 복사해 붙이거나 직접 고쳐 보세요. 이름·주소·송장번호 없이 한 달의 같은 조건을 한 줄로 합쳐요.</p>
+<label for="loads">월, 묶음, 수량, 세변합cm, 무게kg, 지역, 유형, 지정</label>
+<textarea wrap="off" spellcheck="false" id="loads" rows="8" aria-describedby="help"></textarea>
+<div id="help" class="hint">지역 일반 / 제주 / 도서 · 유형 발송 / 회수 · 지정 자유 / A / B<br>2027-01,소형,130,79.5,1.25,일반,발송,자유</div>
+<details><summary>붙여넣기와 회수 처리</summary><p>쉼표 또는 탭, 열 순서 고정, 선택적으로 첫 줄에 위 제목을 넣어요. 묶음명은 달마다 유일해야 해요. 셀 안 쉼표·따옴표·줄바꿈은 지원하지 않아요. 1~24개월 연속, 최대 1,000행, 한 행 10만 건·전체 1천만 건까지. 비는 달도 규격을 넣고 수량을 0으로 입력해요. 세변합은 소수 1자리, kg은 소수 3자리까지.</p><p>회수는 발송 실적에서 빼고 독립 배정해요. 회수사가 정해졌다면 A나 B로 지정하세요. 반품이 원배송을 반드시 따라야 하는데 아직 정해지지 않았다면 이 도구로 비교할 수 없어요.</p></details>
+<header class="section"><span>02</span><h2>두 계약의 단가표</h2></header>
+<p>금액은 원 단위, 구분 쉼표 없이 입력하세요. 전월 발송 건수는 당월 기준·문턱 0이면 생략해도 돼요. 고정 단가는 기본·충족에 같은 금액을 적고 문턱을 0으로 둬요.</p>
+<div class="cards" id="cards"></div>
+<details><summary>단가를 적용하는 순서와 제외 조건</summary><p>세변합·무게가 <b>모두</b> 한도 이내인 첫 행을 찾고, 발송 건수가 문턱 이상이면 그 달 전체 건에 충족 운임을 적용해요. 회수도 같은 규격 운임에 회수 가산을 더해요. 제주와 도서는 중복 합산하지 않아요. 월 고정비는 물량 0건이어도 사용 계약별로 매월 부과해요.</p><p>월 단위 전 기간 유효한 2단계 요금만 지원해요. 누적 구간별 단가, 특수 화물, 최장변 제한, 미달 위약금, 최소 청구액, 일별 용량, 별도 부가세 계산, 계약 전환비·서비스 품질은 반영하지 않아요. <a target="_blank" rel="noopener noreferrer" href="./terms/">모델의 경계 보기 ↗</a></p></details>
+<div class="accept">
+<label><input type="checkbox" id="split"> <span>두 계약을 동시에 유지하고, 같은 묶음 안에서도 건별로 나눌 수 있어요.</span></label>
+<label><input type="checkbox" id="checked"> <span>기간·부가세·가산·고정비와 할인 조건이 맞고, 0원은 실제로 없는 비용이에요.</span></label>
+</div>
+<button class="dark run" type="submit">전체 기간 계산하기 <span>→</span></button><p role="alert" id="err"></p>
+<details id="replay"><summary>저장한 조건 다시 불러오기</summary><label for="json">이 도구로 받은 JSON의 내용을 붙여넣으세요.</label><textarea spellcheck="false" id="json" rows="3"></textarea><button id="load" type="button">현재 입력을 저장본으로 교체</button><p role="alert" id="jsonerr"></p></details>
+</form>
+<aside id="report" tabindex="-1" aria-label="운임 비교 결과"><div id="result" aria-live="polite"></div>
+<section id="approval" class="approval" aria-labelledby="approval-title">
+<h2 id="approval-title">지난 결재안과 새 견적 비교</h2>
+<p>같은 기간과 부가세 기준에서 총액이 바뀐 이유를 물량·계약 조건·선택한 배정 방식으로 나눠 봐요. 원래 최저가 계산과 CSV는 계속 무료예요. <a href="#buyer-fit">팀이 비용을 낼 이유와 무료 대안 보기</a></p>
+<div class="buttons"><button type="button" id="approval-save" disabled>선택안을 결재 기준 JSON으로 저장</button><button type="button" id="approval-demo">가상 비교로 체험</button></div>
+<details id="approval-input"><summary>저장한 기준 JSON 붙여넣기</summary>
+<label for="approval-text">결재 기준 JSON (운임 조건이 있는 내부용 파일)</label><textarea id="approval-text" rows="4" spellcheck="false" autocomplete="off" maxlength="1050000"></textarea>
+<p>내용을 서버에 올리지 않고 이 탭에서만 비교해요. 이름·주소·송장 번호는 넣지 마세요.</p>
+<button type="button" class="dark" id="approval-calc" disabled>선택 변경안과 비교</button>
+</details>
+<p role="alert" id="approval-error"></p><div id="approval-results" tabindex="-1" aria-live="polite"></div>
+<button type="button" id="approval-export" hidden>결재 요약 HTML 저장</button>
+</section></aside></div>
+<section class="buyer-fit" id="buyer-fit" aria-labelledby="buyer-fit-title">
+<h2 id="buyer-fit-title">받은 견적을 비교할 때 쓰세요</h2>
+<p><b>누구에게 맞나요?</b> 이미 계약 중이거나 실제 견적서 두 장을 받은 국내 쇼핑몰 운영·물류 책임자와 여러 브랜드를 맡은 운영팀이에요. 동시 이용·건별 분할이 계약상 허용되고, 기준이 같은 월별 물량과 실제 단가표를 확보했을 때만 비교할 수 있어요. 한 건 발송이나 첫 견적 찾기라면 아래 무료 대안부터 보세요.</p>
+<p id="why-pay"><b>돈을 낼 이유:</b> 견적이 갱신될 때 두 택배사의 월별 배분과 다음 달 할인까지 다시 계산하고, 비용이 오른 이유를 근거와 함께 한 장으로 설명해 재계산과 결재 시간을 줄일 수 있어요.</p>
+<p>지금은 계산·CSV·결재 비교 체험이 무료예요. 팀당 월 9,900원은 반복 사용자를 위한 검증 전 가격 가설이며, 판매·결제 중인 요금제가 아니에요.</p>
+<h3>목적별 무료 대안과 차이</h3>
+<ul class="alternatives">
+<li><b>건별로 저렴하게 보내기:</b> <a href="https://taekbaebi.com/about" target="_blank" rel="noopener noreferrer">택배비교</a>는 공개 개인 운임을 크기·무게·지역별로 비교해요. 실제 두 사업자 계약을 다음 달까지 나눠 쓰는 총액은 운임분기표의 비교 대상이에요.</li>
+<li><b>첫 견적 받기:</b> <a href="https://centerboss.com/parcel" target="_blank" rel="noopener noreferrer">센터장</a>은 월 물량과 출고지를 받아 업체를 찾는 견적 요청이 무료예요. <a href="https://www.takbi.co.kr/" target="_blank" rel="noopener noreferrer">택비</a>는 여러 기사님의 제안을 비교하는 중개 서비스예요. 운임분기표는 업체를 찾거나 견적을 나르지 않고, 받은 조건으로 A 단독·B 단독·분할의 기간 총액을 기기 안에서 계산해요.</li>
+<li><b>특정 택배사 직접 알아보기:</b> <a href="https://parcel.epost.go.kr/parcel/shared/guestGateway.jsp" target="_blank" rel="noopener noreferrer">우체국 계약고객 안내</a>는 소량과 정기 계약 이용을 구분하고, <a href="https://www.lotteglogis-direct-go.com/home/customer/faqList" target="_blank" rel="noopener noreferrer">롯데 다이렉트GO 공식 FAQ</a>는 자격에 따른 단독 견적 체험·전자계약을 안내해요. 이 페이지는 두 업체의 실제 요율을 제공하거나 계약을 중개하지 않아요. 예를 들어 3개월 평균 실적 기준은 현재 계산 모델에서 지원하지 않아요.</li>
+</ul>
+<p class="market-note">위 링크는 독립적인 참고 자료예요. 제휴·수수료·운송사 추천 링크가 아니에요. 청구서 검수나 예외가 많은 견적은 원본 양식과 직접 대조하세요.</p>
+<details id="demand-evidence"><summary>어떤 말로 검색하나요? · 네이버 최근 30일</summary>
+<dl class="keyword-counts">
+<div><dt>택배계약</dt><dd>PC 230회 · 모바일 330회 · 합계 560회</dd></div>
+<div><dt>우체국택배계약</dt><dd>PC 170회 · 모바일 160회 · 합계 330회</dd></div>
+</dl>
+<p class="market-note">2026년 12월 17일 한국시간 조회. <a href="https://keywordcloud.co.kr/tools/search-volume" target="_blank" rel="noopener noreferrer">키워드클라우드</a>가 보여 준 네이버 검색광고의 최근 30일 수치(지역 필터 없음)예요. 견적·신청을 찾는 검색도 섞여 있어요. 두 수치를 합산하지 않으며, 운임분기표 방문이나 결제 수요는 아직 확인하지 않았어요.</p>
+</details>
+<details id="commercial-approval" class="commercial-approval"><summary>유료·제휴 기능 도입 전에 필요한 승인</summary>
+<p><b>현재: 승인 대기 · 접수와 결제 없음.</b> 문의 폼·결제·제휴 추적은 열지 않았어요. 위의 비교 화면은 가상 자료로 체험할 수 있어요.</p>
+<ol>
+<li>운영 승인: 구매 대상·가격·실제 제공 범위를 확정하고, 유료화 전 실제 반복 사용과 지불 의사를 확인해요.</li>
+<li>요금 청구 승인: 사업자·결제 수단 권한을 확인하고 이용약관·취소·환불·정기결제 안내를 검토해요.</li>
+<li>문의·계측 승인: 개인정보를 받기 전 수집 항목·목적·보유 기간·삭제 절차와 처리 권한을 승인받아요. 견적 원문과 개별 발송 정보는 받지 않아요.</li>
+<li>제휴 승인: 파트너 계약 및 허용 주소가 확인된 경우에만 링크와 대가성 표시를 검토해요. 현재 확정된 파트너·수수료는 없어요.</li>
+</ol>
+</details>
+</section>
+<section class="learning"><h2>계약 전, 두 가지만 더</h2><div class="cards"><a target="_blank" rel="noopener noreferrer" href="./threshold/"><b>전월 실적 1건의 값은? ↗</b>다음 달 전체 단가가 달라지는 경계를 예제로 확인하세요.</a><a target="_blank" rel="noopener noreferrer" href="./terms/"><b>같은 80cm인데 왜 더 비쌀까? ↗</b>부피·무게·회수비·유효기간을 표에 옮겨보세요.</a></div></section>
+<noscript>비교 계산은 JavaScript를 켜야 사용할 수 있어요.</noscript></main>
+
+<footer><span>Afterworks Lab · ParcelFork</span><span>개인정보 없이 · 기기 내 계산 · 외부 전송 없음</span></footer><script type="module" src="./app.mjs"></script></body></html>

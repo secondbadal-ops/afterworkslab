@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f7f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>샤오미 X20+·Pro·Max 소모품 세트 호환 확인 | 로봇체크</title>
+<meta name="description" content="X10+, X20+, X20 Pro, X20 Max의 먼지봉투·필터·패드·브러시를 각각 확인하세요. 주문한 옵션과 받은 품번의 차이, 한국과 영국의 제조사 표기를 나눠 비교합니다.">
+<link rel="canonical" href="https://afterworkslab.com/tools/robotcheck/kit/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="샤오미 X20+·Pro·Max 소모품 세트 호환 확인 | 로봇체크"><meta property="og:site_name" content="로봇체크"><meta property="og:locale" content="ko_KR"><meta property="og:type" content="website">
+<meta property="og:description" content="X10+, X20+, X20 Pro, X20 Max의 먼지봉투·필터·패드·브러시를 각각 확인하세요. 주문한 옵션과 받은 품번의 차이, 한국과 영국의 제조사 표기를 나눠 비교합니다."><meta property="og:url" content="https://afterworkslab.com/tools/robotcheck/kit/">
+<link rel="icon" href="../bag.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="kit.css">
+<script defer src="rules.js"></script><script defer src="../guide.js"></script><script defer src="audit.js"></script>
+<link rel="stylesheet" href="../guide.css"></head><body>
+<header><div class="nav wrap"><a href="../" class="brand"><img src="../bag.svg" alt="" width="36" height="36">로봇체크</a><nav aria-label="메뉴"><a href="../#match">봉투 한 종류</a><a href="./" aria-current="page">세트 대조</a><a href="../#bulk">판매자용</a></nav></div></header>
+<main class="wrap"><div class="trail" role="navigation" aria-label="현재 위치"><ol itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="../"><span itemprop="name">로봇체크</span></a><meta itemprop="position" content="1"></li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name" aria-current="page">세트 대조</span><meta itemprop="position" content="2"></li></ol></div>
+<section class="hero">
+<div><div class="eyebrow"><b></b>샤오미 로봇청소기 · 소모품 세트</div>
+<h1>봉투가 맞으면<br><em>필터도 맞을까요?</em></h1>
+<p>같은 세트 안에서도 품번마다 적용 기종이 달라요.<br>판매 옵션과 포장을 하나씩 대조해 보세요.</p></div>
+<svg viewBox="0 0 330 180" aria-hidden="true" class="visual">
+<rect x="3" y="6" width="322" height="166" rx="29" fill="#dcf3ec"/>
+<g transform="translate(35 37) rotate(-8 50 50)" stroke="#113549" stroke-width="3.5" stroke-linejoin="round"><path fill="#fff" d="M15 12h80l10 94H4Z"/><path fill="#f9d681" d="M9 4h92v15H9z"/><circle cx="55" cy="59" r="25" fill="#ebf4ff"/><circle cx="55" cy="59" r="13" fill="#113549"/></g>
+<g transform="translate(184 46) rotate(8 50 40)" stroke="#12394e" stroke-width="3.5">
+<rect width="107" height="84" rx="8" fill="#225ddc"/><rect x="10" y="11" width="87" height="62" rx="4" fill="#fff"/>
+<path stroke="#9fbce0" stroke-width="5" d="M21 16v52m11-52v52m11-52v52m11-52v52m11-52v52m11-52v52m11-52v52"/></g>
+<circle cx="162" cy="92" r="20" fill="#113549"/><path d="M153 88h18m-18 8h18m-4-14-10 20" stroke="#fff" stroke-width="3.3" stroke-linecap="round"/></svg>
+</section>
+<noscript><p>아래 제조사 자료는 바로 읽을 수 있어요. 세트를 대조하려면 자바스크립트를 켜 주세요.</p></noscript>
+<section id="tool" hidden>
+<div class="try"><b>가상 예시로 보기</b><button id="demo1">X20+ · Pro 겸용 세트</button><button id="demo2">받은 필터가 다를 때</button><span id="sample" role="status"></span></div>
+<form id="inspect" class="card" autocomplete="off">
+<div class="row"><h2>내 세트 대조</h2><button type="button" id="reset" class="quiet">처음부터</button></div>
+<div class="segments" role="group" aria-label="대조 시점"><button type="button" id="before" aria-pressed="true">주문 전</button><button type="button" id="after" aria-pressed="false">이미 받았어요</button></div>
+<div class="settings">
+<div><label for="model">내 본체 기종</label><select id="model" required></select></div>
+<div><label for="other">함께 맞는다고 적힌 기종</label><select id="other"></select></div>
+<div><label for="market">본체와 소모품 판매 지역</label><select id="market"></select></div>
+<div><label for="brand">세트 상품 표기</label><select id="brand"></select></div>
+</div><p class="hint">X20과 X20+는 달라요. 정확한 기종이 없으면 비슷한 이름을 고르지 마세요. 직구로 판매 지역이 다르거나 모르면 ‘기타·혼합·미확인’으로 두세요.</p>
+<p class="jump" id="kitHint" hidden><a href="../xiaomi/x20-pro/">X20 Pro 필터·봉투·커버의 한국 품번 보기 →</a></p><div class="row line"><h3>세트에 들어 있는 구성품</h3><button type="button" id="clear" class="quiet">모두 해제</button></div>
+<p class="hint" id="how"></p><div id="choices"></div>
+<p id="error" class="error" role="alert"></p>
+<button class="primary wide" type="submit" id="run">구성품별 근거 확인<span>→</span></button>
+<p class="notice">기기에서만 대조해요. 주문서나 사진은 필요 없어요.</p></form>
+<section id="output" hidden aria-labelledby="summary">
+<div class="summary"><span id="caption"></span><h2 id="summary" tabindex="-1"></h2><p id="totals"></p></div>
+<div id="followup" class="card"><div class="row"><h3>판매자에게 확인할 항목</h3><button id="copy" class="secondary">문의문 복사</button></div>
+<textarea id="request" aria-label="문의문" readonly rows="6"></textarea><p role="status" class="hint" id="copied"></p></div>
+<div class="row subhead"><h3>품번별 대조 결과</h3><button id="download" class="quiet">결과 저장 (.txt)</button></div>
+<p class="hint">‘표기 일치’는 선택한 지역의 제조사 문서와 품번을 대조한 결과예요. 실물 장착이나 정품 여부를 인증하지 않아요. 미기재는 불호환이 아니에요.</p>
+<div id="decisions"></div>
+<a class="back" href="#inspect">↑ 선택 수정하기</a></section>
+</section>
+<section class="card reading tips"><h2>X20+와 X20 Pro, 어떤 번호가 다를까요?</h2>
+<dl><dt>먼지봉투</dt><dd><a href="https://www.mi.com/uk/product/xiaomi-robot-vacuum-x10-plus-accessories/specs/">영국 사양의 B101CN-CHD</a>에는 두 기종이 모두 나와요. 한국 사양의 품번 표에는 X10+만 적혀 있어요.</dd>
+<dt>필터</dt><dd>한국 사양은 <a href="https://www.mi.com/kr/product/xiaomi-robot-vacuum-x10-plus-filter/specs/">X20+에 STLW01ZHM</a>, <a href="https://www.mi.com/kr/product/xiaomi-robot-vacuum-x20-max-x20-pro-accessories/specs/">Pro·Max에 D109GL-GLW</a>를 명시해요. 봉투가 같다고 필터까지 같지는 않아요.</dd>
+<dt>물걸레 패드</dt><dd>영국 표의 X20+ 패드는 B101CN-TB예요. <a href="https://www.mi.com/kr/product/xiaomi-robot-vacuum-s10-plus-mop-pad/specs/">한국 Pro·Max 패드</a>는 B105GL-TB예요. 품번 차이만으로 물리적 호환 여부를 판단하지 않아요.</dd>
+<dt>헤어컷 브러시</dt><dd>X20 Max용으로 한국은 B101GL-ZS, <a href="https://www.mi.com/uk/product/xiaomi-robot-vacuum-x20-max-x20-pro-accessories/specs/">영국은 D109GL-GMZS</a>라고 적혀 있어요. 서로 같은 제품이라고 보지 않아요.</dd></dl>
+<details><summary>자료를 읽는 방법과 범위</summary>
+<p><a href="https://www.mi.com/global/support/faq/details/KA-709864/">샤오미 글로벌 목록 35~41</a>은 기종 이름을 기준으로 써요. 지역 홈페이지로 넘어가면 <a href="https://www.mi.com/tw/support/faq/details/KA-733750/">대만판</a>을 참고하세요. 이 도구는 위 네 기종에 한해 각 나라의 개별 품번 문서만 대조해요. 목록에 A용 부품이 B 기종에도 쓰인다고 적혀 있어도, B용 부품 전부가 A에 쓰인다고 보지 않아요.</p>
+<p><a href="https://www.mi.com/kr/product/xiaomi-robot-vacuum-x10-plus-accessories/specs/">한국 X10+ 사양</a>에서 B101CN-ZSZ는 포장 구성품이 브러시 커버예요. 일반 브러시 B101CN-ZS, 헤어컷 브러시 B101GL-ZS와 구분하세요. 타사품이 이 번호를 인용해도 정품의 적용표를 대신 쓸 수 없어요.</p></details></section>
+<div class="links"><a href="../xiaomi/">샤오미 단품 가이드 →</a><a href="../samsung/">삼성 봉투 구별법 →</a><a href="../seller/">판매자 검수 안내 →</a></div>
+<section class="byModel"><h2>모델별 구매 가이드</h2><div><a href="../samsung/vr90f01aag/"><b>스팀 울트라 VR90F01AAG</b><span>본체와 98C 패키지 구분 →</span></a><a href="../samsung/vr30t85513w/"><b>제트 봇 VR30T85513W</b><span>A·B형과 해외판 확인 →</span></a><a href="../xiaomi/x20-pro/"><b>샤오미 X20 Pro</b><span>필터·봉투·커버 비교 →</span></a></div></section></main>
+<footer class="wrap"><a href="../">로봇체크 홈으로</a><span>근거 기준 2026.12.16 · 제조사와 제휴하지 않은 독립 정보 서비스입니다.</span></footer></body></html>

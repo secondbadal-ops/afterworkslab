@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>웨딩홀 견적 비교 계산기 · 보증인원과 소인 식대 | 두 홀 견적실</title>
+<meta name="description" content="대인 보증과 소인 식대가 별도인 웨딩홀 두 곳을 비교하세요. 같은 가족이 함께 식사하거나 빠질 때 나이 기준, 미달 식대, 예산 초과 가능성을 계산합니다.">
+<link rel="canonical" href="https://afterworkslab.com/tools/guest-clause/">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="웨딩홀 견적 비교 계산기 · 보증인원과 소인 식대 | 두 홀 견적실">
+<meta property="og:description" content="대인 보증과 소인 식대가 별도인 웨딩홀 두 곳을 비교하세요. 같은 가족이 함께 식사하거나 빠질 때 나이 기준, 미달 식대, 예산 초과 가능성을 계산합니다.">
+<meta property="og:url" content="https://afterworkslab.com/tools/guest-clause/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"두 홀 견적실","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"KRW"},"inLanguage":"ko","description":"대인 보증과 소인 식대가 별도인 웨딩홀 두 곳을 비교하세요. 같은 가족이 함께 식사하거나 빠질 때 나이 기준, 미달 식대, 예산 초과 가능성을 계산합니다.","url":"https://afterworkslab.com/tools/guest-clause/"}</script>
+</head>
+<body>
+<header class="wrap"><a href="#top" class="brand"><img src="./mark.svg" width="32" height="32" alt="">두 홀 견적실</a>
+<nav aria-label="도움말"><a href="./guide/">식대 계산법</a> <a href="./planner/">견적 변경 안내서</a></nav></header>
+<main id="top" class="wrap">
+<section class="intro">
+<div><p class="eyebrow">웨딩홀 견적 비교 계산기</p>
+<h1>웨딩홀 견적 비교 · 보증인원과 소인 식대 계산</h1></div>
+<div><p>같은 가족이 오거나 못 오는 두 경우를 두 홀에 똑같이 적용해요. <b>양가 합산, 대인만 보증, 소인 별도</b>일 때 쓰세요.</p>
+<div class="actions"><button class="primary" id="fresh">내 견적 입력</button><button id="demo">예시 다시 보기</button><button id="back" hidden>되돌리기</button></div></div>
+</section>
+<noscript>이 비교에는 자바스크립트가 필요해요. 위 식대 계산법을 열면 직접 계산할 수 있어요.</noscript>
+<div class="summary" aria-live="polite" id="splash"><p>비교표를 준비하고 있어요.</p></div>
+<div class="flow">
+<div>
+<section id="edit" class="sheet">
+<h2><small>01</small> 견적서 두 장</h2>
+<p class="hint">필수 비용은 부가세와 봉사료를 더한 원 단위로 적어요. 견적서마다 포함 여부부터 확인해 주세요.</p>
+<div id="price"></div>
+<div class="rule" id="rule"></div>
+<details><summary>이 계산에 맞지 않는 견적</summary><p>양가 별도 보증, 소인 식대를 보증액에서 차감, 보증 초과 할증, 학년별 또는 주류 별도 요금은 계산하지 않아요. 견적서에서 확인되지 않은 값은 예시로 대신하지 마세요.</p></details>
+</section>
+<section class="sheet">
+<h2><small>02</small> 함께 식사할 사람</h2>
+<div class="duo"><label>확정 대인 수<input id="base" type="text" inputmode="numeric" maxlength="5"></label>
+<label>예산 (0원은 미사용)<input id="budget" inputmode="numeric" maxlength="16" type="text"></label></div>
+<p>가족은 한 묶음으로 적어요. 대인 2명과 아이 2명이 같이 온다면 <b>1묶음 · 대인 2 · 나이 5, 12</b>예요. 확정 대인에 이미 센 사람은 중복으로 적지 마세요.</p>
+<p class="hint">같은 구성의 가족 4팀이면 4묶음이에요. 묶음끼리는 독립, 한 묶음 안에서는 모두 함께 와요. 확정 가족은 100%로 적어요.</p>
+<div id="groups"></div>
+<button id="more">＋ 식사 그룹 추가</button>
+<p class="hint" id="total"></p>
+<button class="primary full" id="jump">두 홀 비교 결과 보기 ↓</button>
+</section>
+<div class="sheet spare"><details id="storage"><summary>입력 보관 · 불러오기</summary>
+<p>내용은 이 화면에서만 계산해요. 새로고침 전에 아래에서 입력 코드를 만들어 개인 메모에 복사하세요. 이름·연락처는 받지 않아요.</p>
+<button id="save">입력 코드 만들기</button><textarea id="backup" aria-label="입력 코드" maxlength="5000" rows="5" spellcheck="false"></textarea>
+<button id="restore">코드로 복원</button><p id="saved" role="status"></p></details></div>
+</div>
+<div>
+<section class="sheet" id="report" tabindex="-1">
+<h2><small>03</small> 비용과 예산</h2>
+<div id="results"></div>
+</section>
+<section class="sheet ticket" id="ticket">
+<h2><small>04</small> 하루를 골라 정산해 보기</h2>
+<p class="hint">같은 가족 구성이어도 소인 나이 구간에 따라 대인 수가 달라져요. 행별 참석 묶음 수를 직접 바꿔 보세요.</p>
+<div class="actions" id="presets"></div>
+<div id="sliders"></div><div id="bill"></div>
+<details><summary>홀에 물어볼 질문</summary><div id="questions"></div></details>
+<div class="actions output"><button class="primary" id="export">비교표 CSV 저장</button><button id="print">인쇄 / PDF</button></div>
+<details id="revision"><summary>플래너용 · 견적 변경 안내서 무료 체험</summary>
+<p>첫 상담 견적을 기준 파일로 저장하세요. 같은 A·B홀의 수정 견적을 다시 계산한 뒤 그 기준을 열면, 가격 조건 변화와 참석 가정 변화를 나눠 고객에게 설명할 수 있어요.</p>
+<label class="rev-check"><input id="revConfirm" type="checkbox"> 고정비와 대인·소인 식대는 두 홀 모두 부가세·봉사료 포함이며, 양가 합산 대인 보증·소인 별도입니다. 미확인 항목과 별도 추가 요금은 비교표에 넣지 않았어요.</label>
+<div class="actions"><button id="revKeep" type="button">개인용 기준 JSON 저장</button><button id="revOpen" type="button">이전 기준 JSON 열기</button><button id="revClear" type="button">이전 기준 지우기</button></div>
+<input id="revFile" type="file" hidden accept=".json,application/json" aria-label="이전 비교 기준 첨부">
+<p id="revBasisLabel">이전 기준 없음</p>
+<label class="rev-check" id="revAlignLabel" hidden><input id="revAlign" type="checkbox"> 같은 상담 건이고, 이전/이번 A홀끼리, B홀끼리 각각 같은 곳입니다.</label>
+<div class="actions"><button id="revCompare" class="primary" type="button">견적 변경 비교</button><button id="revDemo" type="button">가상 변경 예시 보기</button></div>
+<p id="revMsg" role="status"></p>
+<div id="revPreview" hidden><h3>고객용 안내서 미리보기</h3><div id="revBody"></div><button id="revExport" type="button" disabled>고객용 안내서 HTML 저장</button>
+<p class="hint">고객용 파일에는 이름·연락처·하객 묶음·아이별 나이·참석률을 넣지 않아요. 가격과 총 인원은 남습니다. 파일로 직접 전달하세요. 인쇄로 PDF를 만들 수 있어요.</p></div>
+</details>
+</section>
+</div>
+</div>
+<section class="foot"><h2>계약 전에 확인하세요</h2>
+<p>소인이 몇 살부터인지, 무료인 아이도 자리에 앉는지, 보증을 초과하면 단가가 달라지는지 물어보세요. 회신 예상치와 입력한 고정비·식대만 비교하며 좌석 확보나 실제 청구액은 보장하지 않아요.</p>
+<a href="./guide/">대인 보증 미달과 소인 식대 계산 예시</a> · <a href="./planner/">웨딩플래너 견적 변경 검토</a></section>
+</main>
+<footer class="wrap">두 홀 견적실 · AfterWorks Lab</footer>
+<script type="module" src="./app.js"></script>
+</body></html>

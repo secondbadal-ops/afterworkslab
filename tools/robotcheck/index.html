@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="삼성 비스포크 스팀·제트 봇과 샤오미 로봇청소기의 본체 모델명과 먼지봉투 품번을 대조하세요. 판매 지역과 정품 표기를 확인하고 묶음별 배송비까지 비교합니다.">
+<meta name="theme-color" content="#f6f6f0"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>로봇체크 | 삼성·샤오미 로봇청소기 먼지봉투 호환 확인</title>
+<link rel="icon" href="bag.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="engine.js"></script><script defer src="batch.js"></script><script defer src="guide.js"></script><script defer src="purchase.js"></script><script defer src="screen.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://afterworkslab.com/tools/robotcheck/#app",
+  "url": "https://afterworkslab.com/tools/robotcheck/",
+  "name": "로봇체크",
+  "alternateName": "삼성·샤오미 로봇청소기 먼지봉투 호환 확인",
+  "description": "삼성 비스포크 스팀·제트 봇과 샤오미 로봇청소기의 본체 모델명과 먼지봉투 품번을 대조하세요. 판매 지역과 정품 표기를 확인하고 묶음별 배송비까지 비교합니다.",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+<link rel="canonical" href="https://afterworkslab.com/tools/robotcheck/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="로봇체크"><meta property="og:title" content="로봇체크 | 삼성·샤오미 로봇청소기 먼지봉투 호환 확인">
+<meta property="og:description" content="삼성 비스포크 스팀·제트 봇과 샤오미 로봇청소기의 본체 모델명과 먼지봉투 품번을 대조하세요. 판매 지역과 정품 표기를 확인하고 묶음별 배송비까지 비교합니다."><meta property="og:url" content="https://afterworkslab.com/tools/robotcheck/"><link rel="stylesheet" href="./guide.css"></head><body>
+<header><div class="nav wrap"><a href="#match" class="brand" aria-label="로봇체크 홈"><img src="bag.svg" alt="" width="36" height="36">로봇체크</a>
+<nav aria-label="메뉴"><a href="#match">호환 확인</a><a href="#bulk">여러 건 검사</a><a href="#rules">근거표</a></nav></div></header>
+<main class="wrap">
+<noscript>모델을 대조하려면 자바스크립트를 켜 주세요.</noscript>
+<section id="match" class="view">
+<div class="hero"><div class="eyebrow"><b></b> 제조사 적용표로 대조해요</div>
+<h1>삼성·샤오미 로봇청소기 먼지봉투 호환 확인</h1>
+<p>본체 모델명과 봉투 품번을 비교해요. 한 글자만 달라도 결과가 달라질 수 있어요.</p>
+<div class="quickCheck"><button type="button" id="tryExample" class="primary" aria-controls="result" aria-describedby="exampleHint">예시로 보기</button><span id="exampleHint">모델명 없이 삼성 제트 봇으로 체험하기</span></div>
+<a class="kitLink" href="kit/">샤오미 세트라면? 봉투·필터·물걸레 따로 대조하기 →</a></div>
+<div class="grid">
+<form id="check" class="card" autocomplete="off">
+<div class="row"><h2>라벨 대조</h2><button type="reset" class="quiet">초기화</button></div>
+<div class="pair first"><div><label for="machine">본체 모델명</label><input id="machine" maxlength="50" placeholder="예: VR90F01AAG98C" list="models" required spellcheck="false"><datalist id="models"></datalist></div>
+<div><label for="region">본체 판매 지역</label><select id="region"></select></div></div>
+<div class="hint" id="identify">본체 밑면 또는 앱에서 모델명 전체를 확인하세요.</div>
+<div class="pair"><div><label for="part">먼지봉투 품번</label><input id="part" maxlength="40" placeholder="예: VCA-RDB95B" list="parts" required spellcheck="false"><datalist id="parts"></datalist></div>
+<div><label for="kind">판매처 상품 표기</label><select id="kind"></select></div></div>
+<div id="picks" class="hint"></div><div id="modelHint" class="jump" hidden></div>
+<div class="field"><label for="name">판매 페이지 상품명 <small>선택</small></label><input id="name" maxlength="250" placeholder="품번이 여러 개이거나 호환품 표기가 섞였는지 살펴봐요"></div>
+<button type="submit" class="primary wide">호환 근거 확인하기 <span>→</span></button>
+<div class="examples"><span>예시 채우기</span><button type="button" data-demo="0">삼성 스팀</button><button type="button" data-demo="1">샤오미 X10+</button><button type="button" data-demo="2">품번 혼동</button></div>
+</form>
+<div id="result" role="region" aria-label="호환 확인 결과" tabindex="-1" aria-live="polite" aria-atomic="true">
+<div class="poster">
+<div class="row"><b>딱 한 글자의 차이</b><span class="badge">라벨 읽는 법</span></div>
+<svg width="420" height="220" class="diagram" viewBox="0 0 420 220" aria-hidden="true">
+<g fill="none" stroke="#142f40" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<ellipse fill="#bddfd6" stroke="none" cx="133" cy="178" rx="111" ry="25"/><ellipse fill="#bddfd6" stroke="none" cx="320" cy="168" rx="76" ry="20"/>
+<path fill="#b4c4cf" d="M26 95v34c0 35 49 56 106 56s105-25 105-56V95"/>
+<ellipse cx="132" cy="95" rx="106" ry="56" fill="#fffdf4"/>
+<ellipse cx="132" cy="96" rx="98" ry="49" stroke-width="1.5"/>
+<path fill="#f3f6ec" d="M61 122q70-30 154-45M101 146v36M35 118v30M171 172v-10q26-4 47-18v10q-19 15-47 18z"/>
+<path fill="#14344e" d="M47 145l32 12v10l-26-9-6-4z"/>
+<path fill="#dde6eb" d="M75 70v17c0 20 65 21 65 0V70"/><ellipse fill="#f9f9f1" cx="107.5" cy="70" rx="32.5" ry="15"/>
+<ellipse fill="#2563ee" cx="107.5" cy="70" rx="15" ry="7" stroke-width="1.7"/>
+<ellipse fill="#142f40" cx="158" cy="118" rx="5" ry="2.8"/><ellipse fill="#142f40" cx="173" cy="114" rx="5" ry="2.8"/>
+<path d="M221 63Q246 25 288 36" stroke-dasharray="5 7"/><path d="M280 28l10 8-12 4"/>
+<g transform="translate(272,32) rotate(12,50,72)">
+<path d="M7 14h83l27 13 6 99-10 15H15L1 125z" fill="#fcf4d6"/><path d="M90 14l4 110 19 17m-19-17H1m102-94 3 90 5 5" stroke-width="1.8"/>
+<path d="M-2 4h98v10H-2zM-2 120h98v10H-2z" fill="#fdce4d"/>
+<path d="M9 34h72v64H9z" fill="#fffdf4"/>
+<circle cx="45" cy="65" r="22" fill="#2668f5"/><circle cx="45" cy="65" r="13" fill="#153449"/>
+<path d="M25 107h34m5 0h6"/>
+</g></g></svg>
+<div class="compare"><span>VCA-<strong>R</strong>DB95B</span><span>VCA-<strong>A</strong>DB95B</span></div>
+<p>왼쪽은 삼성 로봇청소기용, 오른쪽은 제트 청정스테이션용이에요. 이름보다 <b>부품 번호 전체</b>를 비교하세요.</p>
+</div></div></div>
+<details id="costbox" class="card cost" hidden>
+<summary>배송비까지 합쳐, 어떤 묶음을 살까?</summary>
+<p id="costnote"></p><form id="shop" autocomplete="off">
+<label for="need">필요 수량 (매)</label><input id="need" type="number" min="1" max="200" required value="8">
+<div class="offer titles"><span>옵션</span><span>매수 / 팩</span><span>한 팩 가격 (원)</span><span>배송비 (원)</span><span></span></div>
+<div id="offers"></div>
+<div class="row packTools"><button type="button" id="more" class="quiet">+ 옵션 추가</button><button type="button" id="mock" class="quiet">예시 가격 넣기</button></div>
+<button type="submit" class="primary">최소 결제액 찾기</button>
+</form><div id="plan" aria-live="polite"></div>
+<p class="hint">동일 품번·동일 사양끼리만 비교하세요. 각 옵션별로 배송비 1회, 수량 제한 없음으로 계산합니다. 주문 합배송·쿠폰·무료배송 문턱은 미반영입니다. 결제액이 같으면 잉여 매수, 그다음 팩 수가 적은 쪽을 택합니다.</p>
+</details>
+</section>
+<section id="bulk" class="view" hidden>
+<div class="hero"><div class="eyebrow"><b></b> 판매자 · 매입 검수용</div><h2 class="masthead">상품 목록을 <em>한 번에 대조해요.</em></h2><p>등록 전 모델명과 품번 오류를 걸러내세요. 다운로드한 결과표를 다시 넣으면 변경점을 볼 수 있어요.</p></div>
+<div class="card"><div class="row"><h2>CSV 검사</h2><button id="template" class="quiet">양식 다운로드 ↓</button></div>
+<p>본체모델, 봉투품번, 판매지역, 상품표기, 상품명 순서로 입력하세요. 상품명은 비워도 마지막 쉼표를 남겨주세요.</p>
+<div class="guide"><b>판매지역</b> KR 한국 · GLOBAL 글로벌 · HK 홍콩 · OTHER 그 외 · UNKNOWN 미확인<br>
+<b>상품표기</b> OEM 제조사 정품 · THIRD 호환품 · UNKNOWN 미확인</div>
+<label for="paste">CSV 붙여넣기 <small>UTF-8 · 파일 3MB 이하 · 최대 500행</small></label>
+<textarea id="paste" rows="6" maxlength="3000000" spellcheck="false" autocomplete="off" placeholder="본체모델,봉투품번,판매지역,상품표기,상품명&#10;VR30T85513W,DJ67-00878B,KR,OEM,"></textarea>
+<div class="actions"><button id="run" class="primary">목록 검사하기</button><button id="sample" class="secondary">예시 8건 검사</button><button id="fromFile" class="secondary">CSV 열기</button><input id="file" type="file" accept=".csv,text/csv" hidden><button id="remove" class="quiet">비우기</button></div>
+<p class="hint">보고서에는 입력한 상품명도 들어갑니다. 개인정보·주문번호는 넣지 마세요. 이전 결과 비교는 행별로 저장된 기존 판정과 다시 계산한 값을 비교하며 파일의 진위는 검증하지 않습니다.</p>
+<div role="alert" id="error"></div>
+</div>
+<div id="tableBox" class="card tableBox" tabindex="-1" hidden>
+<div class="row"><h2 id="total"></h2><button id="save" class="secondary">전체 결과 CSV ↓</button></div>
+<div id="filters" class="actions"></div><div id="rows"></div><div class="row" id="pager"></div>
+</div>
+</section>
+<section id="rules" class="view" hidden>
+<div class="hero"><div class="eyebrow"><b></b> 지원 범위와 한계</div><h2 class="masthead">어디까지 <em>확인했나요?</em></h2><p>직접 명시된 조합, 제조사의 제품군 조건, 다른 시장의 문서를 구분해요.</p></div>
+<div class="card"><h2>라벨을 읽는 기준</h2>
+<div class="ruleGrid">
+<div><h3>01 &nbsp; 이름보다 전체 코드</h3><p>삼성 서비스 적용표는 뒤의 /EU까지 일치해야 합니다. 98C가 붙은 패키지는 본체와 다른 번호로 비교해요. 샤오미 X20과 X20+도 합치지 않아요.</p></div>
+<div><h3>02 &nbsp; 자료가 없으면 보류</h3><p>표에 없는 조합은 불호환으로 단정하지 않아요. 해외 FAQ의 모델명은 한국판 개별 품번을 보장하지 않습니다. 본체나 도크가 바뀌었다면 판매처에 확인하세요.</p></div>
+<div><h3>03 &nbsp; 정품과 호환품 구분</h3><p>판매자가 적은 정품 번호는 별도 제조사 제품의 적합성 증명이 아닙니다. 선택한 모델의 ‘제외·장착 불가’ 문구나 DJ67-00878B + A 같은 혼합 옵션은 주문 전에 판매자에게 확인하세요. 상품명 검사는 보조 수단이며 위조나 누락을 판별할 수 없어요.</p></div>
+</div>
+<details><summary>지원하는 코드와 제품명 보기</summary><div id="catalog"></div></details>
+</div>
+<div class="card tableBox"><div class="row"><h2>근거 자료</h2><button id="data" class="quiet">근거판 저장 ↓</button></div><p id="stamp"></p><div id="sources"></div></div>
+</section>
+<section class="reading"><h2>주문 전 확인 가이드</h2><div><a href="samsung/"><b>부품 번호 한 글자, 어떻게 구분할까요?</b><span>삼성 제트 봇 먼지봉투 VCA-RDB95B와 ADB95B 구분 →</span></a><a href="xiaomi/"><b>X10+ 봉투를 X20+에도 쓸 수 있을까요?</b><span>샤오미 X10+·X20+ 먼지봉투 B101CN-CHD 호환 확인 →</span></a><a href="seller/"><b>상품을 올리기 전에 옵션별로 대조하세요.</b><span>먼지봉투 판매자용 상품명·옵션 품번 CSV 검수 →</span></a></div></section><section class="byModel"><h2>모델별 구매 가이드</h2><div><a href="./samsung/vr90f01aag/"><b>스팀 울트라 VR90F01AAG</b><span>본체와 98C 패키지 구분 →</span></a><a href="./samsung/vr30t85513w/"><b>제트 봇 VR30T85513W</b><span>A·B형과 해외판 확인 →</span></a><a href="./xiaomi/x20-pro/"><b>샤오미 X20 Pro</b><span>필터·봉투·커버 비교 →</span></a></div></section></main>
+<footer class="wrap"><span>로봇체크 · 독립 정보 서비스</span><span>입력값은 이 창에서만 처리해요. 제조사 자료와 판매처 안내는 구분합니다.</span><span>자료 확인 2026.12.16</span></footer>
+<dialog id="note"><div class="row"><h2>확인 메모</h2><button id="close" class="quiet">닫기 ×</button></div><textarea id="copyText" rows="10" readonly aria-label="확인 메모 내용"></textarea><div class="actions"><button id="copy" class="primary">내용 복사</button><button id="txt" class="secondary">텍스트 저장 ↓</button></div><p id="copyMsg" class="hint" role="status"></p></dialog>
+</body></html>
