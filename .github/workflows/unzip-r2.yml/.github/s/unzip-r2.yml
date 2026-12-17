@@ -1,0 +1,21 @@
+name: Unzip r2 tools bundle
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip bundle into tools
+        run: |
+          unzip -o tools/r2-4-tools-1217.zip
+          rm tools/r2-4-tools-1217.zip
+      - name: Commit extracted tools
+        run: |
+          git config user.name "muse-deploy"
+          git config user.email "muse-deploy@users.noreply.github.com"
+          git add tools/
+          git diff --cached --quiet || git commit -m "Deploy r2 4 tools (robotcheck, benefit-check, guest-clause, parcel-fork)"
+          git push
