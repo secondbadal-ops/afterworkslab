@@ -10,7 +10,8 @@ permissions:
   contents: write
 jobs:
   unzip:
-    runs-on: ubuntu-latest    steps:
+    runs-on: ubuntu-latest  
+    steps:
       - uses: actions/checkout@v4
       - name: Unzip bundle
         run: |
