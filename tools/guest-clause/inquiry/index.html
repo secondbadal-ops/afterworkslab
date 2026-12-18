@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko" data-product="guest-clause">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>플래너 플랜 문의 · 두 홀 견적실</title>
+<meta name="description" content="웨딩플래너·상담실 대상 플래너 플랜 검토안과 도입 문의 방법입니다. 두 홀 비교와 고객용 변경 안내서 저장은 무료예요.">
+<link rel="canonical" href="https://afterworkslab.com/tools/guest-clause/inquiry/">
+<link rel="stylesheet" href="form.css">
+<script src="form.js" defer></script>
+</head>
+<body>
+<header><a href="../">← 두 홀 견적실</a><span>웨딩플래너 전용</span></header>
+<main>
+<div class="hero"><span>도입 문의</span><h1>견적이 바뀔 때마다 안내서를 다시 쓰나요?</h1><p>고객용 문구와 사무소 서식을 저장해 두고 수정 견적에 반복 적용하는 플래너 기능을 검토하고 있어요.</p>
+<div class="price"><strong>1인 월 9,900원</strong> 제안가 · 신청해도 결제되지 않아요</div><p class="small">두 홀 비교와 고객용 변경 안내서 저장은 무료예요.</p></div>
+<form id="interest" autocomplete="off" novalidate>
+<fieldset id="questions"><legend>어떻게 쓰실 계획인가요?</legend>
+<label for="scale">한 달에 수정 견적을 몇 건 안내하나요?</label>
+<select id="scale" required><option value="">해당하는 경우 선택</option><option value="0">예비부부 · 1회 비교</option><option value="1">월 1~4건 상담해요</option><option value="2">월 5건 이상 상담해요</option></select>
+<p id="tip" aria-live="polite" hidden></p>
+<label for="goal">어떤 기능이 필요하신가요?</label><select id="goal" required><option value="">가장 중요한 것 하나 선택</option><option value="0">고객 안내 문구 재사용</option><option value="1">사무소 서식 통일</option></select>
+<label for="intent">제안한 가격은 어떠세요?</label><select id="intent" required><option value="">검토 단계 선택</option><option value="0">제안가로 도입 검토</option><option value="1">기능·조건 먼저 확인</option><option value="2">제안가보다 낮은 요금 희망</option></select>
+</fieldset>
+<div id="waiting" aria-live="polite">문의 접수 상태를 확인하고 있어요.</div>
+<noscript>자바스크립트를 켜야 문의 접수 상태를 확인할 수 있어요. 이 화면에서는 접수되지 않습니다.</noscript>
+<section id="closed" hidden><h2>현재는 접수 준비 중이에요</h2>
+<p>연락처를 받지 않아요. 선택한 항목을 여기에서만 정리해 볼 수 있어요.</p>
+<button class="quiet" type="button" id="preview">내 선택 정리하기</button>
+<div id="summary" role="status" hidden></div></section>
+<fieldset id="active" hidden disabled><legend>문의 답변을 받을 곳</legend>
+<label for="email">답장 받을 이메일</label>
+<input type="email" id="email" inputmode="email" maxlength="254" spellcheck="false" autocapitalize="none" placeholder="name@example.com" autocomplete="off" required>
+<p class="small">하객 명단·예식일·홀 이름·견적서 등은 받지 않아요. 문의가 제휴사에 전달되거나 결제로 이어지지 않습니다.</p>
+<div class="notice">
+<p><b>처리자</b> <span id="controller"></span> · <a id="policy" target="_blank" rel="noopener noreferrer">개인정보 처리방침 ↗</a></p>
+<p><b>목적</b> 도입 조건 검토 및 이번 문의에 대한 답변</p>
+<p><b>항목</b> 이메일, 제품·제안가와 위 세 가지 선택, 동의 시각·안내 버전, 접수번호</p>
+<p><b>보유</b> 접수일부터 14일 이내 삭제 · 철회·삭제 문의 <span id="contact"></span></p>
+<p>동의하지 않으면 문의를 보낼 수 없지만 무료 계산기는 그대로 쓸 수 있어요.</p>
+</div>
+<label class="tick"><input type="checkbox" id="agree" required><span>위 내용을 읽고 문의 답변을 위한 개인정보 수집·이용에 동의합니다. (필수)</span></label>
+<button id="send" type="submit">도입 문의 보내기 →</button>
+</fieldset>
+<p id="problem" role="alert" hidden></p>
+</form>
+<section id="done" tabindex="-1" hidden><h2>도입 문의를 받았어요.</h2><p>접수번호 <strong id="ticket"></strong></p><p>남긴 이메일로 답변을 드려요. 결제나 가입은 진행되지 않았어요.</p></section>
+<footer><a href="../">무료 계산기로 돌아가기</a><p>기존에 입력한 내용은 원래 계산기 탭에 남아 있어요.</p></footer>
+<template id="tips">["한 번만 비교한다면 무료 비교표로 충분해요. 홀 예약이나 상담 중개는 하지 않아요.", "한 상담에서 되풀이하는 문구부터 비교해 보세요.", "고객별 견적을 공유하지 않고도 통일할 수 있는 서식을 먼저 확인하세요."]</template>
+</main>
+</body></html>

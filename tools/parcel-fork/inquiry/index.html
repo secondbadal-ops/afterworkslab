@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko" data-product="parcel-fork">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>물류팀 플랜 문의 · 운임분기표</title>
+<meta name="description" content="택배 계약을 관리하는 물류팀 대상 물류팀 플랜 검토안과 도입 문의 방법입니다. 두 계약 비교와 변경안 결재 요약은 무료예요.">
+<link rel="canonical" href="https://afterworkslab.com/tools/parcel-fork/inquiry/">
+<link rel="stylesheet" href="form.css">
+<script src="form.js" defer></script>
+</head>
+<body>
+<header><a href="../">← 운임분기표</a><span>물류 운영팀 전용</span></header>
+<main>
+<div class="hero"><span>도입 문의</span><h1>운임이 바뀔 때마다 결재표를 다시 만드나요?</h1><p>브랜드별 계약 갱신 시점과 결재 변경 이력을 한 번에 관리하는 팀 기능을 검토하고 있어요.</p>
+<div class="price"><strong>팀당 월 9,900원</strong> 제안가 · 신청해도 결제되지 않아요</div><p class="small">두 계약 비교와 변경안 결재 요약은 무료예요.</p></div>
+<form id="interest" autocomplete="off" novalidate>
+<fieldset id="questions"><legend>어떻게 쓰실 계획인가요?</legend>
+<label for="scale">한 달 발송량이 어느 정도인가요?</label>
+<select id="scale" required><option value="">해당하는 경우 선택</option><option value="0">500건 미만</option><option value="1">500~2,999건</option><option value="2">3,000건 이상</option></select>
+<p id="tip" aria-live="polite" hidden></p>
+<label for="goal">어떤 관리가 필요하신가요?</label><select id="goal" required><option value="">가장 중요한 것 하나 선택</option><option value="0">갱신 시점 관리</option><option value="1">브랜드별 결재 이력 관리</option></select>
+<label for="intent">제안한 가격은 어떠세요?</label><select id="intent" required><option value="">검토 단계 선택</option><option value="0">제안가로 도입 검토</option><option value="1">기능·조건 먼저 확인</option><option value="2">제안가보다 낮은 요금 희망</option></select>
+</fieldset>
+<div id="waiting" aria-live="polite">문의 접수 상태를 확인하고 있어요.</div>
+<noscript>자바스크립트를 켜야 문의 접수 상태를 확인할 수 있어요. 이 화면에서는 접수되지 않습니다.</noscript>
+<section id="closed" hidden><h2>현재는 접수 준비 중이에요</h2>
+<p>연락처를 받지 않아요. 선택한 항목을 여기에서만 정리해 볼 수 있어요.</p>
+<button class="quiet" type="button" id="preview">내 선택 정리하기</button>
+<div id="summary" role="status" hidden></div></section>
+<fieldset id="active" hidden disabled><legend>문의 답변을 받을 곳</legend>
+<label for="email">답장 받을 이메일</label>
+<input type="email" id="email" inputmode="email" maxlength="254" spellcheck="false" autocapitalize="none" placeholder="name@example.com" autocomplete="off" required>
+<p class="small">계약서·발송지·송장·업체별 단가·계산 결과 등은 받지 않아요. 문의가 제휴사에 전달되거나 결제로 이어지지 않습니다.</p>
+<div class="notice">
+<p><b>처리자</b> <span id="controller"></span> · <a id="policy" target="_blank" rel="noopener noreferrer">개인정보 처리방침 ↗</a></p>
+<p><b>목적</b> 도입 조건 검토 및 이번 문의에 대한 답변</p>
+<p><b>항목</b> 이메일, 제품·제안가와 위 세 가지 선택, 동의 시각·안내 버전, 접수번호</p>
+<p><b>보유</b> 접수일부터 14일 이내 삭제 · 철회·삭제 문의 <span id="contact"></span></p>
+<p>동의하지 않으면 문의를 보낼 수 없지만 무료 계산기는 그대로 쓸 수 있어요.</p>
+</div>
+<label class="tick"><input type="checkbox" id="agree" required><span>위 내용을 읽고 문의 답변을 위한 개인정보 수집·이용에 동의합니다. (필수)</span></label>
+<button id="send" type="submit">도입 문의 보내기 →</button>
+</fieldset>
+<p id="problem" role="alert" hidden></p>
+</form>
+<section id="done" tabindex="-1" hidden><h2>도입 문의를 받았어요.</h2><p>접수번호 <strong id="ticket"></strong></p><p>남긴 이메일로 답변을 드려요. 결제나 가입은 진행되지 않았어요.</p></section>
+<footer><a href="../">무료 계산기로 돌아가기</a><p>기존에 입력한 내용은 원래 계산기 탭에 남아 있어요.</p></footer>
+<template id="tips">["단발성 견적이라면 무료 계산기를 먼저 써보세요. 택배 계약을 중개하지 않아요.", "월 500건이면 건당 약 20원 차이가 1만 원이에요. 절감이 보장되지는 않아요.", "브랜드별 결재 이력을 찾는 데 걸리는 시간을 먼저 비교하세요."]</template>
+</main>
+</body></html>

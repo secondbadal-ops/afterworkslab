@@ -1,0 +1,5 @@
+.awl-offer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-sizing:border-box;padding:clamp(15px,2.5vw,26px);margin:22px auto;background:#dff1e7;color:#122f38;border-radius:14px;text-align:left;max-width:100%;position:static;box-shadow:none;max-height:none;overflow:visible}
+.awl-offer>div{flex:1 1 330px;min-width:0}.awl-offer>div>b{font-size:1.07rem}.awl-offer>div>p{color:#122f38;font-size:.94rem;margin:.45rem 0 0;line-height:1.6}
+body a.awl-open{display:inline-flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;box-sizing:border-box;max-width:100%;min-height:46px;color:white;background:#006147;padding:11px 17px;border-radius:9px;text-decoration:none;font-size:.96rem;font-weight:750;line-height:1.45}
+body a.awl-open span{font-size:.8rem;color:white;font-weight:500}body a.awl-open:hover{text-decoration:underline}body a.awl-open:focus-visible{outline:3px solid #006147;outline-offset:4px}
+@media print{body .awl-offer,body a.awl-open{display:none!important}}

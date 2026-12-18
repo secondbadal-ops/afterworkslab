@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko" data-product="benefit-check">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>월마감 팀 도입 문의 · 혜택대사실</title>
+<meta name="description" content="스마트스토어 정산 담당자 대상 월마감 팀 검토안과 도입 문의 방법입니다. 정산 대사, 이전 기준 비교와 검토표 저장은 무료예요.">
+<link rel="canonical" href="https://afterworkslab.com/tools/benefit-check/inquiry/">
+<link rel="stylesheet" href="form.css">
+<script src="form.js" defer></script>
+</head>
+<body>
+<header><a href="../">← 혜택대사실</a><span>정산팀 전용</span></header>
+<main>
+<div class="hero"><span>도입 문의</span><h1>마감이 끝난 뒤, 또 수정 전표가 왔나요?</h1><p>점포별로 열과 부호 규칙을 재사용하고, 미해결 날짜만 다음 담당자에게 넘기는 팀 기능을 검토하고 있어요.</p>
+<div class="price"><strong>팀당 월 29,000원</strong> 제안가 · 신청해도 결제되지 않아요</div><p class="small">정산 대사, 이전 기준 비교와 검토표 저장은 무료예요.</p></div>
+<form id="interest" autocomplete="off" novalidate>
+<fieldset id="questions"><legend>어떻게 쓰실 계획인가요?</legend>
+<label for="scale">한 달에 몇 번 다시 대사하나요?</label>
+<select id="scale" required><option value="">해당하는 경우 선택</option><option value="0">첫 마감만 해요</option><option value="1">수정 전표를 1~2번 받아요</option><option value="2">3번 이상 다시 맞춰요</option></select>
+<p id="tip" aria-live="polite" hidden></p>
+<label for="goal">어디에 시간이 더 드나요?</label><select id="goal" required><option value="">가장 중요한 것 하나 선택</option><option value="0">점포별 열·부호 맞추기</option><option value="1">미해결 내역 인계</option></select>
+<label for="intent">제안한 가격은 어떠세요?</label><select id="intent" required><option value="">검토 단계 선택</option><option value="0">제안가로 도입 검토</option><option value="1">기능·조건 먼저 확인</option><option value="2">제안가보다 낮은 요금 희망</option></select>
+</fieldset>
+<div id="waiting" aria-live="polite">문의 접수 상태를 확인하고 있어요.</div>
+<noscript>자바스크립트를 켜야 문의 접수 상태를 확인할 수 있어요. 이 화면에서는 접수되지 않습니다.</noscript>
+<section id="closed" hidden><h2>현재는 접수 준비 중이에요</h2>
+<p>연락처를 받지 않아요. 선택한 항목을 여기에서만 정리해 볼 수 있어요.</p>
+<button class="quiet" type="button" id="preview">내 선택 정리하기</button>
+<div id="summary" role="status" hidden></div></section>
+<fieldset id="active" hidden disabled><legend>문의 답변을 받을 곳</legend>
+<label for="email">답장 받을 이메일</label>
+<input type="email" id="email" inputmode="email" maxlength="254" spellcheck="false" autocapitalize="none" placeholder="name@example.com" autocomplete="off" required>
+<p class="small">정산 파일·전표·점포명·주문번호 등은 받지 않아요. 문의가 제휴사에 전달되거나 결제로 이어지지 않습니다.</p>
+<div class="notice">
+<p><b>처리자</b> <span id="controller"></span> · <a id="policy" target="_blank" rel="noopener noreferrer">개인정보 처리방침 ↗</a></p>
+<p><b>목적</b> 도입 조건 검토 및 이번 문의에 대한 답변</p>
+<p><b>항목</b> 이메일, 제품·제안가와 위 세 가지 선택, 동의 시각·안내 버전, 접수번호</p>
+<p><b>보유</b> 접수일부터 14일 이내 삭제 · 철회·삭제 문의 <span id="contact"></span></p>
+<p>동의하지 않으면 문의를 보낼 수 없지만 무료 계산기는 그대로 쓸 수 있어요.</p>
+</div>
+<label class="tick"><input type="checkbox" id="agree" required><span>위 내용을 읽고 문의 답변을 위한 개인정보 수집·이용에 동의합니다. (필수)</span></label>
+<button id="send" type="submit">도입 문의 보내기 →</button>
+</fieldset>
+<p id="problem" role="alert" hidden></p>
+</form>
+<section id="done" tabindex="-1" hidden><h2>도입 문의를 받았어요.</h2><p>접수번호 <strong id="ticket"></strong></p><p>남긴 이메일로 답변을 드려요. 결제나 가입은 진행되지 않았어요.</p></section>
+<footer><a href="../">무료 계산기로 돌아가기</a><p>기존에 입력한 내용은 원래 계산기 탭에 남아 있어요.</p></footer>
+<template id="tips">["첫 점검은 무료 대사와 검토표 저장으로 시작하세요.", "한 점포의 열 규칙 하나를 다시 쓰는 경우부터 시간을 비교해 보세요.", "규칙 재사용과 담당자 인계 중 더 오래 걸리는 쪽부터 검토하세요."]</template>
+</main>
+</body></html>
