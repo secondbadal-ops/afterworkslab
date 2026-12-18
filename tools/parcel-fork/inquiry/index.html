@@ -13,26 +13,26 @@
 <script src="form.js" defer></script>
 </head>
 <body>
-<header><a href="../">← 운임분기표</a><span>물류 운영팀 전용</span></header>
+<header><a href="../">← 택배계약 나눠 쓰기</a><span>물류 운영팀 전용</span></header>
 <main>
-<div class="hero"><span>도입 문의</span><h1>운임이 바뀔 때마다 결재표를 다시 만드나요?</h1><p>브랜드별 계약 갱신 시점과 결재 변경 이력을 한 번에 관리하는 팀 기능을 검토하고 있어요.</p>
-<div class="price"><strong>팀당 월 9,900원</strong> 제안가 · 신청해도 결제되지 않아요</div><p class="small">두 계약 비교와 변경안 결재 요약은 무료예요.</p></div>
+<div class="hero"><span>도입 문의</span><h1>운임이 바뀔 때마다 결재표를 다시 만드나요?</h1><p>쇼핑몰 물류팀이 브랜드별 택배계약 갱신일과 지난 결재 내역을 한곳에서 볼 수 있는 기능을 검토 중이에요.</p>
+<div class="price"><strong>팀당 월 9,900원</strong> 검토 중인 요금이에요. 문의해도 결제되지 않아요.</div><p class="small">월별 물량 배분 비교와 결재용 요약 저장은 무료예요.</p></div>
 <form id="interest" autocomplete="off" novalidate>
-<fieldset id="questions"><legend>어떻게 쓰실 계획인가요?</legend>
-<label for="scale">한 달 발송량이 어느 정도인가요?</label>
-<select id="scale" required><option value="">해당하는 경우 선택</option><option value="0">500건 미만</option><option value="1">500~2,999건</option><option value="2">3,000건 이상</option></select>
+<fieldset id="questions"><legend>세 가지만 알려 주세요</legend>
+<label for="scale">한 달에 택배를 몇 건 보내시나요?</label>
+<select id="scale" required><option value="">해당하는 항목을 선택하세요</option><option value="0">500건 미만</option><option value="1">500~2,999건</option><option value="2">3,000건 이상</option></select>
 <p id="tip" aria-live="polite" hidden></p>
-<label for="goal">어떤 관리가 필요하신가요?</label><select id="goal" required><option value="">가장 중요한 것 하나 선택</option><option value="0">갱신 시점 관리</option><option value="1">브랜드별 결재 이력 관리</option></select>
-<label for="intent">제안한 가격은 어떠세요?</label><select id="intent" required><option value="">검토 단계 선택</option><option value="0">제안가로 도입 검토</option><option value="1">기능·조건 먼저 확인</option><option value="2">제안가보다 낮은 요금 희망</option></select>
+<label for="goal">어떤 정보를 한곳에서 관리하고 싶으세요?</label><select id="goal" required><option value="">가장 필요한 기능을 선택하세요</option><option value="0">갱신 시점 관리</option><option value="1">브랜드별 결재 이력 관리</option></select>
+<label for="intent">이 요금이라면 이용하실 생각이 있으신가요?</label><select id="intent" required><option value="">가까운 답을 선택하세요</option><option value="0">이 가격에 도입을 검토할게요</option><option value="1">기능과 이용 조건을 먼저 확인하고 싶어요</option><option value="2">더 저렴하면 검토할게요</option></select>
 </fieldset>
-<div id="waiting" aria-live="polite">문의 접수 상태를 확인하고 있어요.</div>
+<div id="waiting" aria-live="polite">지금 문의를 보낼 수 있는지 확인하고 있어요.</div>
 <noscript>자바스크립트를 켜야 문의 접수 상태를 확인할 수 있어요. 이 화면에서는 접수되지 않습니다.</noscript>
-<section id="closed" hidden><h2>현재는 접수 준비 중이에요</h2>
-<p>연락처를 받지 않아요. 선택한 항목을 여기에서만 정리해 볼 수 있어요.</p>
-<button class="quiet" type="button" id="preview">내 선택 정리하기</button>
+<section id="closed" hidden><h2>아직 문의를 받지 않아요</h2>
+<p>선택한 내용은 이 화면에서만 확인할 수 있어요. 이메일을 받거나 답변을 전송하지 않아요.</p>
+<button class="quiet" type="button" id="preview">선택한 내용 확인하기</button>
 <div id="summary" role="status" hidden></div></section>
-<fieldset id="active" hidden disabled><legend>문의 답변을 받을 곳</legend>
-<label for="email">답장 받을 이메일</label>
+<fieldset id="active" hidden disabled><legend>답변을 받을 이메일</legend>
+<label for="email">연락받을 이메일 주소</label>
 <input type="email" id="email" inputmode="email" maxlength="254" spellcheck="false" autocapitalize="none" placeholder="name@example.com" autocomplete="off" required>
 <p class="small">계약서·발송지·송장·업체별 단가·계산 결과 등은 받지 않아요. 문의가 제휴사에 전달되거나 결제로 이어지지 않습니다.</p>
 <div class="notice">
@@ -47,8 +47,8 @@
 </fieldset>
 <p id="problem" role="alert" hidden></p>
 </form>
-<section id="done" tabindex="-1" hidden><h2>도입 문의를 받았어요.</h2><p>접수번호 <strong id="ticket"></strong></p><p>남긴 이메일로 답변을 드려요. 결제나 가입은 진행되지 않았어요.</p></section>
-<footer><a href="../">무료 계산기로 돌아가기</a><p>기존에 입력한 내용은 원래 계산기 탭에 남아 있어요.</p></footer>
+<section id="done" tabindex="-1" hidden><h2>도입 문의를 받았어요.</h2><p>접수번호 <strong id="ticket"></strong></p><p>남겨 주신 이메일로 답변을 드려요. 가입이나 결제는 되지 않았어요.</p></section>
+<footer><a href="../">무료 계산기로 돌아가기</a><p>계산기에서 열었다면 원래 탭으로 돌아가 비교를 이어 가세요.</p></footer>
 <template id="tips">["단발성 견적이라면 무료 계산기를 먼저 써보세요. 택배 계약을 중개하지 않아요.", "월 500건이면 건당 약 20원 차이가 1만 원이에요. 절감이 보장되지는 않아요.", "브랜드별 결재 이력을 찾는 데 걸리는 시간을 먼저 비교하세요."]</template>
 </main>
 </body></html>

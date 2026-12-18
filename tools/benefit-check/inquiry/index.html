@@ -13,26 +13,26 @@
 <script src="form.js" defer></script>
 </head>
 <body>
-<header><a href="../">← 혜택대사실</a><span>정산팀 전용</span></header>
+<header><a href="../">← 스마트스토어 정산 맞추기</a><span>정산팀 전용</span></header>
 <main>
-<div class="hero"><span>도입 문의</span><h1>마감이 끝난 뒤, 또 수정 전표가 왔나요?</h1><p>점포별로 열과 부호 규칙을 재사용하고, 미해결 날짜만 다음 담당자에게 넘기는 팀 기능을 검토하고 있어요.</p>
-<div class="price"><strong>팀당 월 29,000원</strong> 제안가 · 신청해도 결제되지 않아요</div><p class="small">정산 대사, 이전 기준 비교와 검토표 저장은 무료예요.</p></div>
+<div class="hero"><span>도입 문의</span><h1>마감한 정산을 다시 맞추고 계신가요?</h1><p>점포별 열과 금액 부호 설정을 저장하고, 아직 확인하지 못한 날짜만 다음 담당자에게 넘기는 기능을 검토 중이에요.</p>
+<div class="price"><strong>팀당 월 29,000원</strong> 검토 중인 요금이에요. 문의해도 결제되지 않아요.</div><p class="small">정산 비교와 이전 마감 내역 확인, 검토표 저장은 무료예요.</p></div>
 <form id="interest" autocomplete="off" novalidate>
-<fieldset id="questions"><legend>어떻게 쓰실 계획인가요?</legend>
-<label for="scale">한 달에 몇 번 다시 대사하나요?</label>
-<select id="scale" required><option value="">해당하는 경우 선택</option><option value="0">첫 마감만 해요</option><option value="1">수정 전표를 1~2번 받아요</option><option value="2">3번 이상 다시 맞춰요</option></select>
+<fieldset id="questions"><legend>세 가지만 알려 주세요</legend>
+<label for="scale">한 달에 정산을 몇 번 다시 확인하시나요?</label>
+<select id="scale" required><option value="">해당하는 항목을 선택하세요</option><option value="0">첫 마감만 해요</option><option value="1">수정 전표를 1~2번 받아요</option><option value="2">3번 이상 다시 맞춰요</option></select>
 <p id="tip" aria-live="polite" hidden></p>
-<label for="goal">어디에 시간이 더 드나요?</label><select id="goal" required><option value="">가장 중요한 것 하나 선택</option><option value="0">점포별 열·부호 맞추기</option><option value="1">미해결 내역 인계</option></select>
-<label for="intent">제안한 가격은 어떠세요?</label><select id="intent" required><option value="">검토 단계 선택</option><option value="0">제안가로 도입 검토</option><option value="1">기능·조건 먼저 확인</option><option value="2">제안가보다 낮은 요금 희망</option></select>
+<label for="goal">어떤 작업에 시간이 더 걸리나요?</label><select id="goal" required><option value="">가장 필요한 기능을 선택하세요</option><option value="0">점포별 열·부호 맞추기</option><option value="1">미해결 내역 인계</option></select>
+<label for="intent">이 요금이라면 이용하실 생각이 있으신가요?</label><select id="intent" required><option value="">가까운 답을 선택하세요</option><option value="0">이 가격에 도입을 검토할게요</option><option value="1">기능과 이용 조건을 먼저 확인하고 싶어요</option><option value="2">더 저렴하면 검토할게요</option></select>
 </fieldset>
-<div id="waiting" aria-live="polite">문의 접수 상태를 확인하고 있어요.</div>
+<div id="waiting" aria-live="polite">지금 문의를 보낼 수 있는지 확인하고 있어요.</div>
 <noscript>자바스크립트를 켜야 문의 접수 상태를 확인할 수 있어요. 이 화면에서는 접수되지 않습니다.</noscript>
-<section id="closed" hidden><h2>현재는 접수 준비 중이에요</h2>
-<p>연락처를 받지 않아요. 선택한 항목을 여기에서만 정리해 볼 수 있어요.</p>
-<button class="quiet" type="button" id="preview">내 선택 정리하기</button>
+<section id="closed" hidden><h2>아직 문의를 받지 않아요</h2>
+<p>선택한 내용은 이 화면에서만 확인할 수 있어요. 이메일을 받거나 답변을 전송하지 않아요.</p>
+<button class="quiet" type="button" id="preview">선택한 내용 확인하기</button>
 <div id="summary" role="status" hidden></div></section>
-<fieldset id="active" hidden disabled><legend>문의 답변을 받을 곳</legend>
-<label for="email">답장 받을 이메일</label>
+<fieldset id="active" hidden disabled><legend>답변을 받을 이메일</legend>
+<label for="email">연락받을 이메일 주소</label>
 <input type="email" id="email" inputmode="email" maxlength="254" spellcheck="false" autocapitalize="none" placeholder="name@example.com" autocomplete="off" required>
 <p class="small">정산 파일·전표·점포명·주문번호 등은 받지 않아요. 문의가 제휴사에 전달되거나 결제로 이어지지 않습니다.</p>
 <div class="notice">
@@ -47,8 +47,8 @@
 </fieldset>
 <p id="problem" role="alert" hidden></p>
 </form>
-<section id="done" tabindex="-1" hidden><h2>도입 문의를 받았어요.</h2><p>접수번호 <strong id="ticket"></strong></p><p>남긴 이메일로 답변을 드려요. 결제나 가입은 진행되지 않았어요.</p></section>
-<footer><a href="../">무료 계산기로 돌아가기</a><p>기존에 입력한 내용은 원래 계산기 탭에 남아 있어요.</p></footer>
+<section id="done" tabindex="-1" hidden><h2>도입 문의를 받았어요.</h2><p>접수번호 <strong id="ticket"></strong></p><p>남겨 주신 이메일로 답변을 드려요. 가입이나 결제는 되지 않았어요.</p></section>
+<footer><a href="../">무료 계산기로 돌아가기</a><p>계산기에서 열었다면 원래 탭으로 돌아가 비교를 이어 가세요.</p></footer>
 <template id="tips">["첫 점검은 무료 대사와 검토표 저장으로 시작하세요.", "한 점포의 열 규칙 하나를 다시 쓰는 경우부터 시간을 비교해 보세요.", "규칙 재사용과 담당자 인계 중 더 오래 걸리는 쪽부터 검토하세요."]</template>
 </main>
 </body></html>
