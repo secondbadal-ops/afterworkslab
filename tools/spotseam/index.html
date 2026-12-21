@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast ad volume checker &amp; LUFS test | SpotSeam</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com; worker-src 'self'; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Check loudness jumps on both sides of podcast ads, rehearse the cut and export a gain-adjusted WAV. Local analysis for up to 12 mid-roll cues.">
+<meta property="og:title" content="Podcast ad volume checker &amp; LUFS test | SpotSeam"><meta property="og:description" content="Check loudness jumps on both sides of podcast ads, rehearse the cut and export a gain-adjusted WAV. Local analysis for up to 12 mid-roll cues.">
+<link rel="canonical" href="https://afterworkslab.com/tools/spotseam/"><meta property="og:url" content="https://afterworkslab.com/tools/spotseam/">
+<meta property="og:type" content="website"><meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-RK33Z9GQX3"></script><script defer src="./measurement.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Podcast ad volume checker & LUFS test | SpotSeam","description":"Check loudness jumps on both sides of podcast ads, rehearse the cut and export a gain-adjusted WAV. Local analysis for up to 12 mid-roll cues.","url":"https://afterworkslab.com/tools/spotseam/","inLanguage":"en","operatingSystem":"Web","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body>
+<a class="skip" href="#main">Skip to checker</a>
+<header class="rail wrap"><a class="word" href="./"><img src="mark.svg" alt="" width="36" height="36">SpotSeam</a>
+<nav><a href="./why-ads-sound-louder/">Ad levels</a><a href="./lufs-test/">LUFS test</a></nav></header>
+<main class="wrap" id="main">
+<div class="lede"><div><h1>Podcast Ad Volume &amp; LUFS Checker</h1>
+<p>Measure both sides of every break. Find one trim for a sponsor read, or split it into the fewest workable versions.</p></div>
+<span class="privacy">Audio stays on this device. No account.</span></div>
+<noscript>JavaScript is required to read audio on this device.</noscript>
+<div class="app">
+<section class="card settings">
+<div class="line"><h2>Source mix</h2><button id="reset" class="link">Reset demo</button></div>
+<form id="settings">
+<p id="mode" class="tag">Demo · synthetic tones</p>
+<div class="sources"><label class="source"><span>Episode · select WAV</span><input id="file0" type="file" accept=".wav,audio/wav,audio/x-wav" aria-describedby="format-tip"><strong id="name0">Choose WAV</strong><b aria-hidden="true">↑</b></label><label class="source"><span>Spot · select WAV</span><input id="file1" type="file" accept=".wav,audio/wav,audio/x-wav" aria-describedby="format-tip"><strong id="name1">Choose WAV</strong><b aria-hidden="true">↑</b></label></div>
+<p class="tip" id="format-tip">Matching mono or stereo WAV at 44.1 or 48 kHz. Sponsor spot: 6–180 seconds.</p>
+<label for="marks">Ad cues <span>up to 12</span></label>
+<textarea id="marks" rows="2" required maxlength="280" spellcheck="false" placeholder="04:20, 11:15.300" aria-describedby="marks-tip"></textarea>
+<p class="tip" id="marks-tip">Enter times on the clean episode, before any ads. Allow 3 seconds on each side.</p>
+<div class="pair"><label>Max jump <span>LU</span><input id="limit" type="number" min="0.5" max="6" step="0.1" value="2" required></label><label>Sample peak ceiling <span>dBFS</span><input id="ceiling" type="number" min="-6" max="-1" step="0.1" value="-2" required></label></div>
+<label>Full spot target <span>LUFS</span><select id="target"><option value="">Off · match the breaks</option><option value="-16">−16 ±1</option><option value="-18">−18 ±1</option><option value="-19">−19 ±1</option><option value="-23">−23 ±1</option></select></label>
+<button class="primary full" id="scan">Check breaks</button>
+</form>
+<button class="link" hidden id="back">← Restore all cues</button>
+<p class="tip" id="policy">Peak means sample peak, not true peak. −2 dBFS or lower is recommended to leave headroom for true peaks. Always check the final encoded master. Anonymous usage counts (no audio or file names) help decide whether to build the batch version.</p>
+</section>
+<div class="right">
+<p id="notice" role="status" aria-live="polite">Measuring demo…</p>
+<section id="results" hidden>
+<div class="card report">
+<div class="line"><h2>Break report</h2><span class="tag" id="source"></span></div>
+<div class="summary"><div><span>Cues in range</span><strong id="fits"></strong></div><div><span>Shared trim</span><strong id="gain"></strong></div><div><span>Worst jump</span><strong id="worst"></strong></div></div>
+<div id="note" role="status"></div>
+<div id="groups" class="actions"></div>
+<div class="row legend" aria-hidden="true"><span>Cue</span><span>Into ad · LU</span><span>Return · LU</span><span>After</span></div>
+<div id="rows"></div>
+<p class="tip">Original → trimmed. Positive is louder. Both jumps must fit. Select a cue to listen. * Over the limit before rounding.</p>
+<details><summary>Show measured levels</summary><div id="levels"></div></details>
+<div class="actions"><button class="primary" id="download">Save spot WAV</button><button class="secondary" id="json">Save report</button></div>
+</div>
+<section class="card player"><div class="line"><h2 id="hear">Audition</h2><span class="mini">Monitor −9 dB</span></div>
+<div class="pair"><label>Boundary<select id="side"><option value="in">Show → ad</option><option value="out">Ad → show</option></select></label><label>Version<select id="dry"><option value="wet">Trimmed</option><option value="raw">Original</option></select></label></div>
+<div class="plot"><canvas width="1000" height="114" id="wave" aria-hidden="true"></canvas><div id="head"></div></div>
+<div class="axis"><span id="left"></span><span>3s · cut</span><span id="right"></span></div>
+<audio id="player" controls preload="metadata" aria-label="Six-second preview"></audio>
+<p class="tip">The same monitor pad is applied to both versions. Start at a low listening level. Never applied to the saved WAV.</p>
+</section>
+</section>
+</div></div>
+<section class="explain"><h2>Before you deliver</h2>
+<details><summary>What do these numbers mean?</summary><p>Each cue represents a potential mid-roll, not a sequence of stacked ads. The checker compares the last three seconds of the show to the ad’s opening and its closing to the first three seconds back. A positive number means the next segment gets louder. Each window starts from rest and uses a gated LUFS estimate. Quiet edges without a reading need a manual check.</p></details>
+<details><summary>How are trims and alternate versions chosen?</summary><p>On a −18 to +12 dB grid in 0.1 dB steps, enforce the sponsor peak ceiling and optional integrated target. Pick the trim fitting the most cues, then the smallest worst measurable jump and least gain change. If one version fails, the checker finds the minimum number of trims covering all individually workable cues on the same grid. Open each group and check the actual encoded version again. Trim does not fix clipping in the original mix.</p></details>
+<details><summary>What gets saved?</summary><p>Export the sponsor spot only, as a 24-bit PCM WAV with no metadata or dither. The episode never changes. The JSON report records times, levels and the split plan, without audio or source names. Check it before sharing. Edits are cleared on refresh. For the source, use a standard WAV with a PCM 16/24/32 or float32 format header and the first data chunk within the first MiB. RF64, extensible WAV and compressed formats are not supported.</p></details>
+<p>Read <a href="why-ads-sound-louder/">why podcast ads sound louder</a> or see <a href="lufs-test/">how to run a LUFS test</a>.</p>
+</section>
+<section class="explain" id="interest"><h2>Batch checks for podcast networks</h2><p>Checking every sponsor read across many shows by hand? A batch version is in preparation. The checker above is free, runs locally and needs no account.</p><p><button type="button" disabled aria-disabled="true">Batch interest — coming soon</button></p></section>
+</main>
+<footer class="wrap">SpotSeam · Local audio tools by Afterwork Lab</footer>
+<script type="module" src="./app.js"></script>
+</body></html>
