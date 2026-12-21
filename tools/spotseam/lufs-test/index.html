@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUFS test for podcast sponsor reads | SpotSeam</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.googletagmanager.com; worker-src 'self'; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Run a local LUFS test with a WAV spot and podcast episode. Understand gated three-second windows, sample peaks, gain limits and a release checklist.">
+<meta property="og:title" content="LUFS test for podcast sponsor reads | SpotSeam"><meta property="og:description" content="Run a local LUFS test with a WAV spot and podcast episode. Understand gated three-second windows, sample peaks, gain limits and a release checklist.">
+<link rel="canonical" href="https://afterworkslab.com/tools/spotseam/lufs-test/"><meta property="og:url" content="https://afterworkslab.com/tools/spotseam/lufs-test/">
+<meta property="og:type" content="article"><meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="./../mark.svg"><link rel="stylesheet" href="./../style.css"><script async src="https://www.googletagmanager.com/gtag/js?id=G-RK33Z9GQX3"></script><script defer src="../measurement.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"LUFS test for podcast sponsor reads | SpotSeam","description":"Run a local LUFS test with a WAV spot and podcast episode. Understand gated three-second windows, sample peaks, gain limits and a release checklist.","url":"https://afterworkslab.com/tools/spotseam/lufs-test/","inLanguage":"en","headline":"LUFS test for podcast sponsor reads","author":{"@type":"Organization","name":"Afterwork Lab"},"publisher":{"@type":"Organization","name":"Afterwork Lab"},"datePublished":"2026-12-20","mainEntityOfPage":"https://afterworkslab.com/tools/spotseam/lufs-test/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to article</a>
+<header class="rail wrap"><a class="word" href="../"><img src="../mark.svg" alt="" width="36" height="36">SpotSeam</a>
+<nav><a href="../why-ads-sound-louder/">Ad levels</a><a href="../lufs-test/" aria-current="page">LUFS test</a></nav></header>
+<main class="wrap" id="main"><article class="reading">
+<span class="tag">Field notes · Podcast production</span><h1>How to run a LUFS test at a podcast cut</h1>
+<p>Use a clean episode WAV with no baked-in ad and a separate sponsor read. Export both at the same sample rate and channel count. SpotSeam reads only the header and the cue neighborhoods of the episode, plus the sponsor recording in full.</p>
+<ol><li>Choose both WAVs. Type one to twelve insertion times such as 07:05.250 or 01:11:40. Keep at least three seconds of context on either side. Do not add earlier ad durations.</li>
+<li>Set a maximum jump. The default 2 LU is an editorial starting point, not a distribution rule. Set a sample ceiling and, if the brief specifies an average, a full-spot target. A target may make a local match impossible.</li>
+<li>Check the loudest transition and switch between original and trimmed playback. If all cues fit, save the adjusted WAV. A report records both readings as well as any places needing review.</li></ol>
+<h2>What does a window measure?</h2>
+<p>The calculation uses the K-weighting and gating principles in <a href="https://www.itu.int/rec/R-REC-BS.1770/en">ITU-R BS.1770</a>. It sums the channel energies over 400 ms blocks starting every 100 ms, excludes readings below the absolute and relative gates, then measures the surviving energy. A three-second window has 27 overlapping blocks. Each window starts with fresh filter states; this is not an ungated rolling short-term meter or whole-episode measurement.</p>
+<h2>What if there is no number?</h2>
+<p>Silence or a very low-level side may have no blocks above the gate. It is never treated as zero LUFS. Listen to the pacing, inspect the source, and try another marker. A long fade or padding can also hide a later jump, so check the complete spot.</p>
+<h2>Check the deliverable</h2>
+<p>The output WAV retains its sample rate and channels and is measured again after 24-bit conversion. A sample peak below −2 dBFS does not guarantee a true peak below −2 dBTP. Check true peaks and the final delivery encoding in a calibrated tool. This is an editing aid, not a technical acceptance certificate.</p>
+<p><a href="../why-ads-sound-louder/">Why an ad can still sound loud at the same average</a></p>
+<a class="primary" href="../">Check an ad break →</a>
+</article></main>
+<footer class="wrap">SpotSeam · Local audio tools by Afterwork Lab. Anonymous usage counts (no audio or file names) help decide whether to build the batch version.</footer>
+</body></html>
