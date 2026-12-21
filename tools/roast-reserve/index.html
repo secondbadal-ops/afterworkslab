@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원두 납품·후블렌드 생산계획 계산기 | 로스트리저브</title>
+<meta name="description" content="로스터리의 생두 재고와 수율, 남은 배치로 출고 가능한 주문 조합을 계산합니다. 필수 주문을 지키면서 보류 주문 교체안과 생두 부족량, 배합 작업표를 확인하세요.">
+<link rel="canonical" href="https://afterworkslab.com/tools/roast-reserve/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="원두 납품·후블렌드 생산계획 계산기 | 로스트리저브"><meta property="og:type" content="website">
+<meta property="og:url" content="https://afterworkslab.com/tools/roast-reserve/">
+<meta property="og:description" content="필수 주문 · 후블렌드 배합 · 고정 투입량을 반영한 로스터리 출고 계획 도구">
+<meta name="theme-color" content="#233f36">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"로스트리저브 — 원두 납품·후블렌드 생산계획 계산기","url":"https://afterworkslab.com/tools/roast-reserve/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ko","description":"로스터리의 생두 재고와 수율, 남은 배치로 출고 가능한 원두 납품 주문 조합을 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RK33Z9GQX3"></script><script defer src="/tools/roast-reserve/measurement.js"></script><link rel="stylesheet" href="./style.css"><link rel="icon" href="./bean.svg">
+<script type="module" src="./app.js"></script>
+</head><body>
+<header class="shell nav"><a class="brand" href="./"><img src="./bean.svg" alt="" width="34" height="34">로스트리저브</a><a href="./guide/">배합 계산 가이드 ↗</a></header>
+<main class="shell">
+<section class="intro">
+<div><p class="micro">ROAST RESERVE &nbsp; / &nbsp; 납품 전 점검</p>
+<h1>원두 납품·후블렌드<br>생산계획 계산기</h1>
+<p class="micro">생두가 부족할 때, 오늘은 어디까지 납품할 수 있을까?</p>
+<p>후블렌드 주문과 생두 재고를 대조해<br>지킬 수 있는 주문과 보류할 주문을 나눠요.</p></div>
+<div class="setup">
+<div class="row"><b id="state">예시 데이터</b><div class="act"><button type="button" class="text" id="reset">예시 복원</button><button class="text" id="blank">비우기</button></div></div>
+<div class="dual"><label>남은 총 배치 수<input id="batches" inputmode="numeric" aria-label="남은 총 배치 수"></label><label>수율 하락 가정 (%p)<input id="risk" inputmode="decimal" aria-label="수율 하락 가정"></label></div>
+<label>필수 주문 외에 우선할 기준<select id="aim"><option value="orders">출고 건수 우선 → 무게</option><option value="grams">납품 무게 우선 → 건수</option></select></label>
+<a href="#editor" class="primary block">내 재고·주문 입력하기 ↓</a>
+</div></section>
+<noscript>계산하려면 브라우저의 자바스크립트 설정을 켜세요.</noscript>
+<section id="output" aria-labelledby="review">
+<div class="row"><h2 id="review" tabindex="-1">출고안</h2><div class="switch" role="group" aria-label="수율 시나리오"><button id="base" aria-pressed="true">기준 수율</button><button id="stress" aria-pressed="false">수율 하락</button></div></div>
+<div id="announce" role="status" class="sr"></div>
+<div id="result"><p>예시 주문을 대조하고 있어요.</p></div></section>
+<section id="editor">
+<div class="row"><h2>재고와 주문</h2><a href="#output">출고안 보기 ↑</a></div>
+<p class="sub">무게는 g 단위예요. 입력 즉시 다시 계산해요. 이 창을 닫거나 새로고침하면 입력이 사라지니 필요한 경우 아래에서 백업하세요.</p>
+<article><div class="row"><h3>01 &nbsp; 원두별 재고</h3><button id="addLot">+ 원두 추가</button></div>
+<p>보호량은 남겨둘 생두, 볶은 재고는 배합 전 사용 가능한 원두예요. 같은 산지도 로스팅 프로필이 다르면 별도 행으로 구분하세요.</p>
+<div id="lots" class="fields"></div></article>
+<article><div class="row"><h3>02 &nbsp; 납품 주문</h3><button id="addOrder">+ 주문 추가</button></div>
+<p>한 행은 쪼갤 수 없는 한 주문이에요. 배합률은 볶은 뒤 무게 기준으로 합계 100%. 꼭 지켜야 할 주문은 ‘필수’를 켜세요.</p>
+<div id="orders" class="fields"></div>
+</article>
+<div class="row under"><span id="feedback"></span><a href="#output" class="primary">출고안 보기 ↑</a></div>
+<details id="backup"><summary>입력값 백업 · 다시 불러오기</summary>
+<p>‘입력값 가져오기’로 현재 내용을 아래에 담고 개인 파일에 복사해 두세요. 다음에 붙여 넣고 ‘적용’을 누르면 기존 입력을 교체해요.</p>
+<div class="act"><button id="fill">입력값 가져오기</button><button id="restore">붙여 넣은 값 적용</button></div>
+<textarea id="payload" aria-label="백업 JSON" maxlength="60000" rows="5" spellcheck="false" placeholder="여기에 백업한 JSON을 붙여 넣으세요."></textarea>
+<span role="status" id="loaded"></span></details>
+</section>
+<aside><h3>결과를 읽을 때</h3>
+<p>같은 원두의 주문량을 합친 뒤 볶은 재고부터 쓰고, 부족분만 고정 배치로 채워요. 건수와 무게가 모두 같으면 배치 수, 새로 볶아 남는 양이 적은 안, 그다음엔 입력이 앞선 주문 순이에요.</p>
+<p>새로 볶은 원두가 납기까지 준비된다는 가정이에요. 숙성·품질·포장 손실과 설비 가동 시간은 직접 확인하세요. 선블렌드나 일부 출고는 계산하지 않아요. <a href="./guide/">예시와 산식 보기 →</a></p>
+</aside>
+<aside id="interest"><h3>로스터리 도입 문의</h3><p>재고·주문 백업과 반복 생산계획이 필요하면 도입 문의를 남길 수 있게 준비 중이에요. 지금 계산기는 가입 없이 바로 쓸 수 있고, 입력값은 서버로 보내지 않아요.</p><p><button type="button" disabled aria-disabled="true">도입 문의 준비 중</button></p></aside>
+</main>
+<footer class="shell">Afterwork Lab &nbsp; / &nbsp; 이 페이지는 입력한 재고와 주문을 서버로 보내지 않아요.</footer>
+</body></html>
