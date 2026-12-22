@@ -30,3 +30,7 @@ nav.pages{margin:22px 0}
 nav.pages a{display:inline-block;margin:0 10px 8px 0;padding:8px 2px}
 footer{color:var(--muted);font-size:.88rem;margin-top:36px}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
+
+/* CTA 순서·스타일 패치 1222: 주제 규격 강조·나머지 보조 */
+a.affiliate-slot--primary{padding:16px 13px;font-size:1.08rem;font-weight:800;box-shadow:0 2px 8px rgba(47,111,78,.35)}
+a.affiliate-slot--secondary{background:#fff;color:var(--accent)}

@@ -50,3 +50,7 @@ article :is(h1,.masthead){font-size:clamp(1.8rem,4vw,2.35rem);margin:15px 0 27px
 .purchaseNotice p{margin:5px 0 13px;line-height:1.6}
 .purchaseNotice a{display:inline-block;background:#17384b;color:white;font-weight:750;padding:12px 15px;border-radius:10px;min-height:46px}
 @media(max-width:560px){#match .hero{padding:19px 0 17px}.quickCheck{gap:10px;margin-top:12px}#exampleHint{flex:1;min-width:128px;font-size:.81rem}.kitLink{font-size:.85rem}}
+
+/* CTA 순서·스타일 패치 1222: 제휴 링크 버튼형 (이불 style.css와 같은 규격) */
+a.affiliate-slot{display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;border:1px solid #17384b;border-radius:10px;background:#17384b;color:#fff;font-size:1rem;font-weight:750;text-align:center;text-decoration:none;cursor:pointer}
+a.affiliate-slot:focus-visible{outline:3px solid #b3541e;outline-offset:2px}
