@@ -1,6 +1,6 @@
 // 먼지봉투 맞나? 측정 — GA4 초기화 + 제휴 링크 클릭 이벤트 위임
 (function () {
-  var MEASUREMENT_ID = 'G-RK33Z9GQX3';
+  var MEASUREMENT_ID = 'G-TNNYVBCH7Q';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;

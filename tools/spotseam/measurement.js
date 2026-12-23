@@ -3,7 +3,7 @@
 // The auto-running demo is reported with source_type 'demo' so weekly metrics can count
 // only real local-file checks (source_type 'local_wav').
 (function () {
-  var MEASUREMENT_ID = 'G-RK33Z9GQX3';
+  var MEASUREMENT_ID = 'G-TNNYVBCH7Q';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;

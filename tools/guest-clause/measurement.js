@@ -1,6 +1,6 @@
 // guest-clause 측정 — GA4 초기화 (입력값·식별정보 미수집)
 (function () {
-  var MEASUREMENT_ID = 'G-RK33Z9GQX3';
+  var MEASUREMENT_ID = 'G-TNNYVBCH7Q';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
