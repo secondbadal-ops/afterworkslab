@@ -1,41 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://afterworkslab.com/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/mm-mh/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/project-estimate/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/samsung/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/samsung/vr90f01aag/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/samsung/vr30t85513w/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/xiaomi/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/xiaomi/x20-pro/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/kit/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/robotcheck/seller/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/benefit-check/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/benefit-check/benefits/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/benefit-check/files/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/benefit-check/month-end/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/guest-clause/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/guest-clause/guide/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/guest-clause/planner/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/parcel-fork/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/parcel-fork/terms/</loc></url>
-  <url><loc>https://afterworkslab.com/tools/parcel-fork/threshold/</loc></url>
-  <url>
-    <loc>https://afterworkslab.com/tools/roast-reserve/</loc>
-  </url>
-  <url>
-    <loc>https://afterworkslab.com/tools/roast-reserve/guide/</loc>
-  </url>
-  <url>
-    <loc>https://afterworkslab.com/tools/spotseam/</loc>
-  </url>
-  <url>
-    <loc>https://afterworkslab.com/tools/spotseam/lufs-test/</loc>
-  </url>
-  <url>
-    <loc>https://afterworkslab.com/tools/spotseam/why-ads-sound-louder/</loc>
-  </url>
+<url><loc>https://afterworkslab.com/</loc></url>
+<url><loc>https://afterworkslab.com/tools/mm-mh/</loc></url>
+<url><loc>https://afterworkslab.com/tools/project-estimate/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/samsung/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/samsung/vr90f01aag/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/samsung/vr30t85513w/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/xiaomi/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/xiaomi/x20-pro/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/kit/</loc></url>
+<url><loc>https://afterworkslab.com/tools/robotcheck/seller/</loc></url>
+<url><loc>https://afterworkslab.com/tools/benefit-check/</loc></url>
+<url><loc>https://afterworkslab.com/tools/benefit-check/benefits/</loc></url>
+<url><loc>https://afterworkslab.com/tools/benefit-check/files/</loc></url>
+<url><loc>https://afterworkslab.com/tools/benefit-check/month-end/</loc></url>
+<url><loc>https://afterworkslab.com/tools/guest-clause/</loc></url>
+<url><loc>https://afterworkslab.com/tools/guest-clause/guide/</loc></url>
+<url><loc>https://afterworkslab.com/tools/guest-clause/planner/</loc></url>
+<url><loc>https://afterworkslab.com/tools/parcel-fork/</loc></url>
+<url><loc>https://afterworkslab.com/tools/parcel-fork/terms/</loc></url>
+<url><loc>https://afterworkslab.com/tools/parcel-fork/threshold/</loc></url>
+<url><loc>https://afterworkslab.com/tools/roast-reserve/</loc></url>
+<url><loc>https://afterworkslab.com/tools/roast-reserve/guide/</loc></url>
+<url><loc>https://afterworkslab.com/tools/spotseam/</loc></url>
+<url><loc>https://afterworkslab.com/tools/spotseam/lufs-test/</loc></url>
+<url><loc>https://afterworkslab.com/tools/spotseam/why-ads-sound-louder/</loc></url>
 <url><loc>https://afterworkslab.com/tools/blanket-check/</loc></url>
 <url><loc>https://afterworkslab.com/tools/blanket-check/super-single/</loc></url>
 <url><loc>https://afterworkslab.com/tools/blanket-check/single/</loc></url>
@@ -50,4 +40,6 @@
 <url><loc>https://afterworkslab.com/tools/airfilter-check/ac-m10-sc/</loc></url>
 <url><loc>https://afterworkslab.com/tools/airfilter-check/ac-m17-sc/</loc></url>
 <url><loc>https://afterworkslab.com/tools/airfilter-check/ax90r7580wbd/</loc></url>
+<url><loc>https://afterworkslab.com/tools/airfilter-check/az4m500-lmk/</loc></url>
+<url><loc>https://afterworkslab.com/tools/airfilter-check/azse430-lmk/</loc></url>
 </urlset>
