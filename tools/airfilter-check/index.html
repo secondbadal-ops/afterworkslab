@@ -143,12 +143,15 @@ function showResult(m){
   if(m.unconfirmed){
     document.getElementById("buyBox").innerHTML='<div class="cta">품번 출처가 상충해 구매 안내를 중단했습니다. 제조사 확인 후 다시 안내합니다.</div>';
   }else{
-    var AFF={"CFX-D100D":"https://link.coupang.com/a/jJR8DZC31E","CFX-G100D":"https://link.coupang.com/a/jJSgWzzWuG","CFX-K100D":"https://link.coupang.com/a/jJSnVLHbbw","CFX-C100D":"https://link.coupang.com/a/jJSvxvYObc","CFX-H170D":"https://link.coupang.com/a/jJSBCyXwsu","M8R-FLH":"https://link.coupang.com/a/jKblG4bISy","PFSAJC01":"https://link.coupang.com/a/jKbtAcctgW","M17-FLP-GL":"https://link.coupang.com/a/jKbxH1tcDA","CAF-P0S3":"https://link.coupang.com/a/jKkmjJSIhw","CAF-I0S3":"https://link.coupang.com/a/jKkA0FyT6q","965432-01":"https://link.coupang.com/a/jKqarMwcj6","965432-01 (360 글라스 헤파+탄소)":"https://link.coupang.com/a/jKqarMwcj6"};
+    var AFF={"CFX-D100D":"https://link.coupang.com/a/jJR8DZC31E","CFX-G100D":"https://link.coupang.com/a/jJSgWzzWuG","CFX-K100D":"https://link.coupang.com/a/jJSnVLHbbw","CFX-C100D":"https://link.coupang.com/a/jJSvxvYObc","CFX-H170D":"https://link.coupang.com/a/jJSBCyXwsu","M8R-FLH":"https://link.coupang.com/a/jKblG4bISy","PFSAJC01":"https://link.coupang.com/a/jKbtAcctgW","PFSAHC01":"https://link.coupang.com/a/jKsg0UsIvs","M17-FLP-GL":"https://link.coupang.com/a/jKbxH1tcDA","CAF-P0S3":"https://link.coupang.com/a/jKkmjJSIhw","CAF-I0S3":"https://link.coupang.com/a/jKkA0FyT6q","965432-01":"https://link.coupang.com/a/jKqarMwcj6","965432-01 (360 글라스 헤파+탄소)":"https://link.coupang.com/a/jKqarMwcj6"};
     var aff=AFF[m.filter_code]||AFF[m.filter_code.split("/")[0].trim()];
+    var isLG360=m.filter_code.indexOf("PFSAJC01")>-1&&m.filter_code.indexOf("PFSAHC01")>-1;
     document.getElementById("buyBox").innerHTML=
       '<p>쿠팡에서 아래 검색어로 찾아보세요. 정품인지 호환품인지 상품 표기를 꼭 확인하세요.</p>'
       +'<div class="search-term">'+m.coupang_search_term+'</div>'
-      +(aff?'<p><a class="cta" data-affiliate="coupang" data-filter="'+m.filter_code.split(" ")[0]+'" data-model="'+m.model+'" href="'+aff+'" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 호환 필터 보기</a></p><p class="hint">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'<div class="cta">구매 링크 준비 중 — 위 검색어를 복사해 검색해 주세요</div>');
+      +(aff?'<p><a class="cta" data-affiliate="coupang" data-filter="'+m.filter_code.split(" ")[0]+'" data-model="'+m.model+'" href="'+aff+'" target="_blank" rel="nofollow sponsored noopener">'+(isLG360?'쿠팡에서 V2(PFSAJC01) 호환 필터 보기':'쿠팡에서 호환 필터 보기')+'</a></p>':'<div class="cta">구매 링크 준비 중 — 위 검색어를 복사해 검색해 주세요</div>')
+      +(isLG360?'<p><a class="cta" data-affiliate="coupang" data-filter="PFSAHC01" data-model="'+m.model+'" href="'+AFF["PFSAHC01"]+'" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 H(PFSAHC01) 정품 필터 보기'+(m.qty>1?' — '+m.qty+'개 필요':'')+'</a></p><p class="hint">H와 V2는 함께 쓰는 세트가 아니라 둘 중 하나를 고르는 대체 선택지입니다. AS181DAW는 품피(일체형) 확인이 필요합니다.</p>':'')
+      +(aff?'<p class="hint">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
   }
   calcCost(); calcDate();
   if(!m.unconfirmed && window.gtag) gtag('event','compatibility_result',{tool:'airfilter-check',brand:m.brand,filter_code:m.filter_code});
