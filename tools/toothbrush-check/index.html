@@ -202,6 +202,9 @@ function showResult(m){
   } else if(m.series==="iO"){
     bb.innerHTML='<p>오랄비 정품 iO 얼티밋 클린 화이트 4개입입니다. iO 전용이라 일반형 EB 칫솔모와는 다르고, 일반형 본체에는 맞지 않습니다.</p>'
       +'<p><a class="cta" href="https://link.coupang.com/a/jKD9WtkVR6" target="_blank" rel="sponsored nofollow noopener" data-product="IO_ULTIMATE_CLEAN" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'IO_ULTIMATE_CLEAN\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 iO 얼티밋 클린 4개입 보기</a></p>';
+  } else if(m.series==="소닉케어 클릭온"){
+    bb.innerHTML='<p>필립스 소닉케어 W2 옵티멀 화이트 정품 HX6064/14 화이트 4개입입니다. 클릭온 계열 전용이라 필립스 원·에센스·파워업에는 맞지 않습니다.</p>'
+      +'<p><a class="cta" href="https://link.coupang.com/a/jKGW7pFGGO" target="_blank" rel="sponsored nofollow noopener" data-product="HX6064/14" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'HX6064/14\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 W2 옵티멀 화이트 4개입 보기</a></p>';
   } else {
     bb.innerHTML='<p>쿠팡에서 아래 검색어로 찾아보세요. 정품인지 호환품인지, 적용 모델이 맞는지 상품 표기를 꼭 확인하세요.</p>'
       +'<div class="search-term">'+esc(m.coupang_search)+'</div>'
