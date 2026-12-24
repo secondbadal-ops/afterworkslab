@@ -41,7 +41,46 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{word-break:break
 .search-term{background:#eef4f8;border-radius:8px;padding:8px 12px;font-family:monospace;word-break:break-all}
 footer{color:#5b7484;font-size:14px;margin-top:28px}
 [hidden]{display:none!important}
-</style></head><body>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style id="awl-design-1225">
+:root{--ink:#101828;--ink2:#344054;--muted:#667085;--paper:#f4f6f8;--surface:#fff;--line:#d9e1e8;--teal:#0e7c66;--teal-d:#0a5f4f;--amber:#f2b705;--red:#d92d20;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0!important;background:var(--paper)!important;color:var(--ink)!important;font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif!important;line-height:1.65!important;letter-spacing:0!important;-webkit-font-smoothing:antialiased}
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--teal) 0 62%,var(--amber) 62% 82%,var(--ink) 82%)}
+.wrap,main,.container{max-width:880px!important;margin:0 auto!important;padding:28px 20px 72px!important}
+.brand{font-weight:800!important;letter-spacing:-.02em!important;color:var(--teal-d)!important}
+h1{font-size:clamp(30px,5.4vw,46px)!important;line-height:1.16!important;letter-spacing:-.035em!important;font-weight:850!important;margin:18px 0 12px!important;text-wrap:balance}
+h2{font-size:clamp(20px,3vw,26px)!important;line-height:1.3!important;letter-spacing:-.025em!important;font-weight:800!important;margin:0 0 12px!important}
+h3{letter-spacing:-.02em!important}
+p{margin:10px 0}
+.sub,.hint,small{color:var(--muted)!important}
+.sub{font-size:17px!important;line-height:1.65!important;max-width:38em}
+.card,section.card,form.card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;padding:24px!important;margin:18px 0!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 12px 32px -24px rgba(16,24,40,.35)!important}
+label{font-weight:700!important;color:var(--ink2)!important}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px!important;border:1.5px solid #cbd5e1!important;border-radius:12px!important;background:#fff!important;color:var(--ink)!important;font:inherit!important;font-size:16px!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(14,124,102,.22)!important;border-color:var(--teal)!important}
+button,.primary,input[type=submit]{min-height:50px;padding:13px 20px!important;border:0!important;border-radius:12px!important;background:var(--ink)!important;color:#fff!important;font:inherit!important;font-weight:800!important;cursor:pointer;transition:background .15s ease,transform .15s ease}
+button:hover,.primary:hover{background:var(--teal-d)!important}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(242,183,5,.65)!important;outline-offset:2px}
+a{color:var(--teal-d);font-weight:700}
+.cta,a.cta{display:block!important;text-align:center!important;padding:16px 18px!important;border:0!important;border-radius:14px!important;background:var(--teal)!important;color:#fff!important;font-weight:850!important;font-size:17px!important;text-decoration:none!important;margin-top:14px!important;transition:background .15s ease}
+.cta:hover{background:var(--teal-d)!important}
+.badge{display:inline-block!important;padding:5px 11px!important;border:1.5px solid var(--teal)!important;border-radius:999px!important;color:var(--teal-d)!important;background:#e6f4f0!important;font-weight:800!important;font-size:13px!important;transform:rotate(-1deg)}
+.badge.warn{border-color:var(--red)!important;color:var(--red)!important;background:#fef3f2!important}
+.code{font-size:clamp(24px,4.5vw,36px)!important;font-weight:900!important;letter-spacing:-.02em!important;color:var(--ink)!important;background:#fff8db!important;border:1.5px dashed #d9a400!important;border-radius:14px!important;padding:14px 16px!important;text-align:center;font-variant-numeric:tabular-nums}
+.big{font-size:21px!important;font-weight:800!important;letter-spacing:-.02em!important}
+.search-term{font-weight:800!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:13px 15px!important}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px!important;border-bottom:1px solid var(--line)!important;text-align:left;vertical-align:top}
+th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
+.notice{background:#fff8db!important;border:1px solid #ecd27a!important;border-radius:14px!important;padding:16px 18px!important}
+.pick{width:100%;text-align:left;background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--line)!important}
+.pick:hover{border-color:var(--teal)!important;background:#e6f4f0!important}
+@media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
 <div class="wrap">
 <header><a class="brand" href="./">공기청정기 필터 맞나?</a></header>
 <main>
