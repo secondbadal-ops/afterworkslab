@@ -1,0 +1,6 @@
+<!-- 라이브 sitemap.xml의 </urlset> 앞에 아래 5줄을 삽입한다. 이미 있으면 중복 삽입 금지. -->
+  <url><loc>https://afterworkslab.com/tools/toothbrush-check/oral-b-eb/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/toothbrush-check/oral-b-io/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/toothbrush-check/philips-sonicare/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/toothbrush-check/xiaomi/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/toothbrush-check/replace-cycle/</loc></url>
