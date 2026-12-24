@@ -143,12 +143,12 @@ function showResult(m){
   if(m.unconfirmed){
     document.getElementById("buyBox").innerHTML='<div class="cta">품번 출처가 상충해 구매 안내를 중단했습니다. 제조사 확인 후 다시 안내합니다.</div>';
   }else{
-    var AFF={"CFX-D100D":"https://link.coupang.com/a/jJR8DZC31E","CFX-G100D":"https://link.coupang.com/a/jJSgWzzWuG","CFX-K100D":"https://link.coupang.com/a/jJSnVLHbbw","CFX-C100D":"https://link.coupang.com/a/jJSvxvYObc","CFX-H170D":"https://link.coupang.com/a/jJSBCyXwsu","M8R-FLH":"https://link.coupang.com/a/jKblG4bISy","PFSAJC01":"https://link.coupang.com/a/jKbtAcctgW","M17-FLP-GL":"https://link.coupang.com/a/jKbxH1tcDA","CAF-P0S3":"https://link.coupang.com/a/jKkmjJSIhw","CAF-I0S3":"https://link.coupang.com/a/jKkA0FyT6q"};
+    var AFF={"CFX-D100D":"https://link.coupang.com/a/jJR8DZC31E","CFX-G100D":"https://link.coupang.com/a/jJSgWzzWuG","CFX-K100D":"https://link.coupang.com/a/jJSnVLHbbw","CFX-C100D":"https://link.coupang.com/a/jJSvxvYObc","CFX-H170D":"https://link.coupang.com/a/jJSBCyXwsu","M8R-FLH":"https://link.coupang.com/a/jKblG4bISy","PFSAJC01":"https://link.coupang.com/a/jKbtAcctgW","M17-FLP-GL":"https://link.coupang.com/a/jKbxH1tcDA","CAF-P0S3":"https://link.coupang.com/a/jKkmjJSIhw","CAF-I0S3":"https://link.coupang.com/a/jKkA0FyT6q","965432-01":"https://link.coupang.com/a/jKqarMwcj6","965432-01 (360 글라스 헤파+탄소)":"https://link.coupang.com/a/jKqarMwcj6"};
     var aff=AFF[m.filter_code]||AFF[m.filter_code.split("/")[0].trim()];
     document.getElementById("buyBox").innerHTML=
       '<p>쿠팡에서 아래 검색어로 찾아보세요. 정품인지 호환품인지 상품 표기를 꼭 확인하세요.</p>'
       +'<div class="search-term">'+m.coupang_search_term+'</div>'
-      +(aff?'<p><a class="cta" data-affiliate="coupang" data-filter="'+m.filter_code+'" href="'+aff+'" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 호환 필터 보기</a></p><p class="hint">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'<div class="cta">구매 링크 준비 중 — 위 검색어를 복사해 검색해 주세요</div>');
+      +(aff?'<p><a class="cta" data-affiliate="coupang" data-filter="'+m.filter_code.split(" ")[0]+'" data-model="'+m.model+'" href="'+aff+'" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 호환 필터 보기</a></p><p class="hint">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'<div class="cta">구매 링크 준비 중 — 위 검색어를 복사해 검색해 주세요</div>');
   }
   calcCost(); calcDate();
   if(!m.unconfirmed && window.gtag) gtag('event','compatibility_result',{tool:'airfilter-check',brand:m.brand,filter_code:m.filter_code});
@@ -236,5 +236,5 @@ document.getElementById("modelTable").innerHTML='<table><tr><th>브랜드</th><t
   +MODELS.map(function(m){return '<tr><td>'+m.brand+'</td><td>'+m.series+' '+m.model+(m.unconfirmed?' <span class="badge warn">확인 중</span>':'')+'</td><td>'+m.filter_code+'</td><td>'+m.replace_cycle+'</td></tr>';}).join("")
   +'</table>';
 </script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&window.gtag)gtag('event','affiliate_click',{tool:'airfilter-check',filter_code:a.getAttribute('data-filter')});});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&window.gtag)gtag('event','affiliate_click',{tool:'airfilter-check',filter_code:a.getAttribute('data-filter'),model:a.getAttribute('data-model')});});</script>
 </body></html>
