@@ -144,7 +144,7 @@ function showResult(m){
     document.getElementById("buyBox").innerHTML='<div class="cta">품번 출처가 상충해 구매 안내를 중단했습니다. 제조사 확인 후 다시 안내합니다.</div>';
   }else{
     var AFF={"CFX-D100D":"https://link.coupang.com/a/jJR8DZC31E","CFX-G100D":"https://link.coupang.com/a/jJSgWzzWuG","CFX-K100D":"https://link.coupang.com/a/jJSnVLHbbw","CFX-C100D":"https://link.coupang.com/a/jJSvxvYObc","CFX-H170D":"https://link.coupang.com/a/jJSBCyXwsu","M8R-FLH":"https://link.coupang.com/a/jKblG4bISy","PFSAJC01":"https://link.coupang.com/a/jKbtAcctgW","M17-FLP-GL":"https://link.coupang.com/a/jKbxH1tcDA","CAF-P0S3":"https://link.coupang.com/a/jKkmjJSIhw","CAF-I0S3":"https://link.coupang.com/a/jKkA0FyT6q"};
-    var aff=AFF[m.filter_code];
+    var aff=AFF[m.filter_code]||AFF[m.filter_code.split("/")[0].trim()];
     document.getElementById("buyBox").innerHTML=
       '<p>쿠팡에서 아래 검색어로 찾아보세요. 정품인지 호환품인지 상품 표기를 꼭 확인하세요.</p>'
       +'<div class="search-term">'+m.coupang_search_term+'</div>'
@@ -157,6 +157,7 @@ document.getElementById("check").addEventListener("submit",function(e){
   e.preventDefault();
   var q=document.getElementById("model").value.trim();
   var brand=document.getElementById("brand").value;
+  resetResult();
   var hits=findModels(q,brand);
   var r=document.getElementById("result");
   var exact=hits.filter(function(m){return norm(m.model)===norm(q)||norm(m.filter_code)===norm(q);});
@@ -209,12 +210,17 @@ function calcDate(){
     +'<p class="hint">하루 '+hours+'시간 사용 기준, 실효 주기 약 '+effMonths.toFixed(1)+'개월로 계산했습니다.</p>';
 }
 function resetResult(){
-  if(!current) return;
   current=null;
-  var r=document.getElementById("result"); r.innerHTML=""; r.hidden=true;
+  var r=document.getElementById("result");
+  r.innerHTML="";
+  r.hidden=true;
   document.getElementById("buyBox").innerHTML='<div class="cta">모델 확인 후 검색어가 여기에 표시됩니다</div>';
+  document.getElementById("genuinePrice").value="";
   document.getElementById("compatPrice").value="";
+  document.getElementById("cycleMonths").value="9";
+  document.getElementById("qty").value="1";
   document.getElementById("lastDate").value="";
+  document.getElementById("hoursPerDay").value="24";
   document.getElementById("costResult").innerHTML="";
   document.getElementById("dateResult").innerHTML="";
 }
