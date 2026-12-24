@@ -175,6 +175,8 @@ function showResult(m){
   "<p class='hint'>출처: <a href='"+esc(m.source_url)+"' rel='noopener' target='_blank'>"+esc(m.source_url)+"</a></p>";
   if(m.system==="네스프레소 오리지널"||m.system==="네스프레소 오리지널 호환 머신"){
     document.getElementById("buyBox").innerHTML="<p>스타벅스 by 네스프레소 하우스 블렌드 룽고 오리지널 규격 50캡슐(10개입×5)입니다. 버츄오·돌체구스토·일리 전용 머신에는 맞지 않습니다.</p><a class='cta' href='https://link.coupang.com/a/jKJOUlhbB6' target='_blank' rel='sponsored nofollow noopener' data-product='STARBUCKS_HOUSE_BLEND_ORIGINAL' data-model='"+esc(m.model)+"' onclick=\"if(typeof gtag==='function'){gtag('event','affiliate_click',{tool_id:'capsule-check',product:'STARBUCKS_HOUSE_BLEND_ORIGINAL',model:'"+esc(m.model)+"',placement:'result'});}\">쿠팡에서 스타벅스 하우스 블렌드 50캡슐 보기</a><p class='hint'>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>";
+  }else if(m.system==="돌체구스토 오리지널"){
+    document.getElementById("buyBox").innerHTML="<p>네스카페 돌체구스토 아메리카노 대용량팩 30캡슐(오리지널 규격)입니다. 돌체구스토 네오·네스프레소 오리지널/버츄오·일리 전용 머신에는 맞지 않습니다.</p><a class='cta' href='https://link.coupang.com/a/jKRrP5IYeG' target='_blank' rel='sponsored nofollow noopener' data-product='DOLCE_GUSTO_AMERICANO_ORIGINAL' data-model='"+esc(m.model)+"' onclick=\"if(typeof gtag==='function'){gtag('event','affiliate_click',{tool_id:'capsule-check',product:'DOLCE_GUSTO_AMERICANO_ORIGINAL',model:'"+esc(m.model)+"',placement:'result'});}\">쿠팡에서 돌체구스토 아메리카노 30캡슐 보기 · 18,530원</a><p class='hint'>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>";
   }else{
     document.getElementById("buyBox").innerHTML="<p>쿠팡에서 아래 검색어를 복사해 검색하세요.</p><div class='search-term'>"+esc(m.coupang_search_term)+"</div><div class='cta'>구매 링크 준비 중</div>";
   }
