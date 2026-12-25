@@ -202,8 +202,10 @@ document.getElementById("check").addEventListener("submit",function(e){
   resetResult();
   var hits=findModels(q,brand);
   var r=document.getElementById("result");
-  var exact=hits.filter(function(m){return norm(m.model)===norm(q)||norm(m.filter_code)===norm(q);});
-  if(exact.length===1){ showResult(exact[0]); return; }
+  var exactModel=hits.filter(function(m){return norm(m.model)===norm(q);});
+  if(exactModel.length===1){ showResult(exactModel[0]); return; }
+  var exactFilter=hits.filter(function(m){return norm(m.filter_code)===norm(q);});
+  if(exactFilter.length>=1){ hits=exactFilter; }
   if(hits.length>=1){
     r.innerHTML='<p class="big">후보가 '+hits.length+'개 있어요. 내 모델을 골라 주세요.</p>'
       +hits.map(function(m,i){return '<p><button type="button" class="pick" data-i="'+MODELS.indexOf(m)+'" style="padding:10px 14px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;cursor:pointer;font-size:15px">'+m.brand+' '+m.series+' · '+m.model+' → '+m.filter_code+'</button></p>';}).join("");
