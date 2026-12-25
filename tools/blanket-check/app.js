@@ -2,7 +2,7 @@ import { BEDS, BLANKETS, judge, recommendedWidth, bedById, blanketById } from '.
 
 const $ = id => document.getElementById(id);
 const bedSel = $('bed'), blkSel = $('blanket');
-const bedW = $('bedW'), bedL = $('bedL'), blkW = $('blkW'), blkL = $('blkL');
+const bedW = $('bedW'), bedL = $('bedL'), blkW = $('blkW'), blkL = $('blkL'), bedHeight = $('bedHeight');
 const result = $('result');
 
 for (const b of BEDS) bedSel.add(new Option(`${b.label} · ${b.width}×${b.length}cm`, b.id));
@@ -27,6 +27,14 @@ function syncFromPreset() { syncBed(); syncBlanket(); }
 
 function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, ''); }
 
+function floorText(drop){
+  const h=bedHeight?parseFloat(bedHeight.value):NaN;
+  if(!isFinite(h)||h<5||h>150) return drop>35?' 침대가 낮으면 바닥에 끌릴 수 있어요. 높이를 넣으면 바닥 여유를 계산해요.':'';
+  const gap=h-drop;
+  if(gap>0) return ` 바닥까지 약 ${fmt(gap)}cm 여유가 있어요(예상치).`;
+  if(gap===0) return ' 바닥에 닿을 수 있어요(예상치).';
+  return ` 바닥에 약 ${fmt(-gap)}cm 끌릴 수 있어요(예상치).`;
+}
 function render() {
   const bw = parseFloat(bedW.value), bl = parseFloat(bedL.value);
   const kw = parseFloat(blkW.value), kl = parseFloat(blkL.value);
@@ -37,8 +45,7 @@ function render() {
       ? `이불이 침대보다 ${fmt(-r.dropEach * 2)}cm 좁아서 양옆이 덮이지 않아요.`
       : r.dropEach === 0
         ? '이불 폭이 침대와 같아서 양옆으로 내려오는 부분이 없어요.'
-        : `가운데에 맞춰 덮으면 양옆으로 ${fmt(r.dropEach)}cm씩 내려와요.` +
-          (r.dropEach > 35 ? ' 침대가 낮으면 바닥에 끌릴 수 있어요.' : '');
+        : `가운데에 맞춰 덮으면 양옆으로 ${fmt(r.dropEach)}cm씩 내려와요.` + floorText(r.dropEach);
     const footText = r.footExtra < 0
       ? `길이는 침대보다 ${fmt(-r.footExtra)}cm 짧아요.`
       : r.footExtra === 0
@@ -56,7 +63,7 @@ function render() {
 bedSel.addEventListener('change', syncBed);
 blkSel.addEventListener('change', syncBlanket);
 let judgeTimer;
-for (const el of [bedW, bedL, blkW, blkL]) el.addEventListener('input', () => {
+for (const el of [bedW, bedL, blkW, blkL, bedHeight].filter(Boolean)) el.addEventListener('input', () => {
   $('bedNote').textContent = '직접 입력한 실측 cm 기준으로 판정해요.';
   render();
   clearTimeout(judgeTimer);
