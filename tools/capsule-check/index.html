@@ -163,6 +163,24 @@ function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").
 var dl=document.getElementById("models");
 MODELS.forEach(function(m){var o=document.createElement("option");o.value=m.model;o.label=m.brand+" · "+m.system;dl.appendChild(o);});
 function findModels(q,brand){var nq=norm(q);if(!nq)return[];var pool=MODELS.filter(function(m){return !brand||m.brand===brand;});var exact=pool.filter(function(m){return norm(m.model)===nq;});if(exact.length)return exact;return pool.filter(function(m){return norm(m.model).indexOf(nq)>=0||norm(m.brand+m.model).indexOf(nq)>=0;});}
+var offerObserver=null, seenOffers={};
+function trackOfferView(){
+  if(offerObserver){offerObserver.disconnect();offerObserver=null;}
+  var a=document.querySelector("#buyBox a[data-product]");
+  if(!a||!("IntersectionObserver" in window))return;
+  var key=a.dataset.model+"|"+a.dataset.product;
+  if(seenOffers[key])return;
+  offerObserver=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&e.intersectionRatio>=0.5&&!seenOffers[key]){
+        seenOffers[key]=1;
+        if(typeof gtag==="function"){gtag("event","affiliate_offer_view",{tool_id:"capsule-check",product:a.dataset.product,model:a.dataset.model,placement:"result"});}
+        if(offerObserver){offerObserver.disconnect();offerObserver=null;}
+      }
+    });
+  },{threshold:[0.5]});
+  offerObserver.observe(a);
+}
 function showResult(m){
   var r=document.getElementById("result");r.hidden=false;
   var nots=(NOT_USABLE[m.system]||[]).map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
@@ -186,6 +204,7 @@ function showResult(m){
   }else{
     document.getElementById("buyBox").innerHTML="<p>쿠팡에서 아래 검색어를 복사해 검색하세요.</p><div class='search-term'>"+esc(m.coupang_search_term)+"</div><div class='cta'>구매 링크 준비 중</div>";
   }
+  trackOfferView();
   if(typeof gtag==="function"){gtag("event","capsule_judge",{brand:m.brand,system:m.system,page_path:location.pathname});}
   r.scrollIntoView({behavior:"smooth",block:"start"});
 }
