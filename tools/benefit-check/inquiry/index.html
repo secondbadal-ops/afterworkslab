@@ -11,12 +11,14 @@
 <link rel="canonical" href="https://afterworkslab.com/tools/benefit-check/inquiry/">
 <link rel="stylesheet" href="form.css">
 <script src="form.js" defer></script>
+<script src="roi.js" defer></script>
 </head>
 <body>
 <header><a href="../">← 스마트스토어 정산 맞추기</a><span>정산팀 전용</span></header>
 <main>
 <div class="hero"><span>도입 문의</span><h1>마감한 정산을 다시 맞추고 계신가요?</h1><p>점포별 열과 금액 부호 설정을 저장하고, 아직 확인하지 못한 날짜만 다음 담당자에게 넘기는 기능을 검토 중이에요.</p>
 <div class="price"><strong>팀당 월 29,000원</strong> 검토 중인 요금이에요. 문의해도 결제되지 않아요.</div><p class="small">정산 비교와 이전 마감 내역 확인, 검토표 저장은 무료예요.</p></div>
+<section class="roi" aria-labelledby="roi-title"><h2 id="roi-title">월 29,000원, 몇 분을 아끼면 본전일까요?</h2><p>월 재대사 횟수와 담당자 시간당 인건비를 넣으면 손익분기 절약 시간을 계산해요. 입력값은 전송·저장하지 않으며 실제 절약 효과나 수익을 보장하지 않아요.</p><label for="roi-count">월 재대사 횟수</label><input id="roi-count" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 4"><label for="roi-wage">담당자 시간당 인건비(원)</label><input id="roi-wage" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 30000"><p id="roi-result" role="status" aria-live="polite"></p></section>
 <form id="interest" autocomplete="off" novalidate>
 <fieldset id="questions"><legend>세 가지만 알려 주세요</legend>
 <label for="scale">한 달에 정산을 몇 번 다시 확인하시나요?</label>
