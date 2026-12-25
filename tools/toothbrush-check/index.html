@@ -262,7 +262,34 @@ function calcDate(){
   var today=new Date(); today.setHours(0,0,0,0);
   var diff=Math.round((d-today)/86400000);
   var when=diff>0?diff+"일 남았어요":(diff===0?"오늘이 교체일이에요":(-diff)+"일 지났어요. 지금 교체를 권합니다");
-  box.innerHTML='<p>다음 교체 시기: <span class="big">'+d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일</span> ("+when+")</p>";
+  box.innerHTML='<p>다음 교체 시기: <span class="big">'+d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일</span> ("+when+")</p>"
+    +'<p><button type="button" class="primary" onclick="downloadIcs()">교체일 캘린더에 저장 (.ics)</button></p>';
+  window._nextReplace=d;
+}
+function downloadIcs(){
+  var d=window._nextReplace; if(!d) return;
+  function pad(n){return (n<10?"0":"")+n;}
+  function fmt(x){return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate());}
+  var end=new Date(d); end.setDate(end.getDate()+1);
+  var brand=(document.getElementById("brand")||{}).value||"";
+  var model=((document.getElementById("model")||{}).value||"").trim();
+  var path=""; var label="전동칫솔모";
+  if(brand==="오랄비" && /iO/i.test(model)){path="oral-b-io/";label="오랄비 iO 칫솔모";}
+  else if(brand==="오랄비"){path="oral-b-eb/";label="오랄비 일반형 칫솔모";}
+  else if(brand==="필립스"){path="philips-sonicare/";label="필립스 소닉케어 칫솔모";}
+  var url="https://afterworkslab.com/tools/toothbrush-check/"+path+"?utm_source=calendar&utm_medium=reminder&utm_campaign=toothbrush_replacement";
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AfterworkLab//toothbrush-check//KO","BEGIN:VEVENT",
+    "UID:toothbrush-"+fmt(d)+"-"+Date.now()+"@afterworkslab.com",
+    "DTSTAMP:"+fmt(new Date())+"T000000Z",
+    "DTSTART;VALUE=DATE:"+fmt(d),
+    "DTEND;VALUE=DATE:"+fmt(end),
+    "SUMMARY:"+label+" 교체일",
+    "DESCRIPTION:칫솔모 교체 시기입니다. 맞는 칫솔모 확인: "+url,
+    "URL:"+url,
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  var blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="toothbrush-replacement.ics"; document.body.appendChild(a); a.click(); a.remove();
+  if(window.gtag)gtag('event','calendar_download',{tool_id:'toothbrush-check'});
 }
 ["genuineBundle","genuineCount","compatBundle","compatCount"].forEach(function(id){
   document.getElementById(id).addEventListener("input",calcCost);
