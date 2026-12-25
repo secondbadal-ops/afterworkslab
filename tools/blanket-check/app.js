@@ -13,12 +13,17 @@ if (preset && bedById(preset)) bedSel.value = preset;
 blkSel.value = document.body.dataset.blanket && blanketById(document.body.dataset.blanket)
   ? document.body.dataset.blanket : 'ss-quilt';
 
-function syncFromPreset() {
-  const bed = bedById(bedSel.value), blk = blanketById(blkSel.value);
+function syncBed() {
+  const bed = bedById(bedSel.value);
   if (bed) { bedW.value = bed.width; bedL.value = bed.length; $('bedNote').textContent = bed.note; }
+  render();
+}
+function syncBlanket() {
+  const blk = blanketById(blkSel.value);
   if (blk) { blkW.value = blk.width; blkL.value = blk.length; }
   render();
 }
+function syncFromPreset() { syncBed(); syncBlanket(); }
 
 function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, ''); }
 
@@ -48,8 +53,8 @@ function render() {
   }
 }
 
-bedSel.addEventListener('change', syncFromPreset);
-blkSel.addEventListener('change', syncFromPreset);
+bedSel.addEventListener('change', syncBed);
+blkSel.addEventListener('change', syncBlanket);
 let judgeTimer;
 for (const el of [bedW, bedL, blkW, blkL]) el.addEventListener('input', () => {
   $('bedNote').textContent = '직접 입력한 실측 cm 기준으로 판정해요.';
