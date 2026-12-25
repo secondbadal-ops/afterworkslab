@@ -169,6 +169,8 @@ function findModels(q,brandSel){
     if(parts[1] && m.series!==parts[1]) return false;
     return true;
   });
+  var ALIASES={"ORALBPRO3":"프로 3","ORALBIO6":"iO 6","PHILIPSSONICARE4100":"소닉케어 4100"};
+  if(ALIASES[nq]){ var am=pool.filter(function(m){return m.model===ALIASES[nq];}); if(am.length) return am; }
   var exact=pool.filter(function(m){return norm(m.model)===nq||norm(m.brand+m.model)===nq;});
   if(exact.length) return exact;
   return pool.filter(function(m){
