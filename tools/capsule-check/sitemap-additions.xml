@@ -1,0 +1,7 @@
+<!-- 라이브 sitemap.xml의 </urlset> 앞에 아래 6줄을 삽입한다. 이미 있으면 중복 삽입 금지. -->
+  <url><loc>https://afterworkslab.com/tools/capsule-check/nespresso-original/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/capsule-check/nespresso-vertuo/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/capsule-check/dolce-gusto/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/capsule-check/illy/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/capsule-check/kanu/</loc></url>
+  <url><loc>https://afterworkslab.com/tools/capsule-check/starbucks/</loc></url>
