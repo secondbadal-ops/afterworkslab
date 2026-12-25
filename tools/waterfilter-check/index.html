@@ -113,7 +113,11 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <div><label for="genuineCap">정품 유효정수량 (L, 선택)</label><input id="genuineCap" type="number" min="0" step="100" placeholder="제품 표기값"></div>
 <div><label for="compatCap">호환 유효정수량 (L, 선택)</label><input id="compatCap" type="number" min="0" step="100" placeholder="제품 표기값"></div>
 </div>
-<p class="hint">유효정수량을 넣으면 세트 가격 ÷ 유효정수량으로 1,000L당 비용을 따로 계산합니다. 시험에서는 호환 필터의 유효정수량이 전 브랜드에서 정품보다 500L 이상 낮았으니, 세트 가격만 보고 고르면 실제 비용이 달라질 수 있어요.</p>
+<div class="pair">
+<div><label for="genuineCapPrice">정품 유효정수량과 같은 제품·세트 가격 (원, 선택)</label><input id="genuineCapPrice" type="number" min="0" step="100" placeholder="같은 구성 가격"></div>
+<div><label for="compatCapPrice">호환 유효정수량과 같은 제품·세트 가격 (원, 선택)</label><input id="compatCapPrice" type="number" min="0" step="100" placeholder="같은 구성 가격"></div>
+</div>
+<p class="hint">유효정수량과 그 정수량에 해당하는 같은 제품·세트 가격을 함께 넣으면 비교용 가격 ÷ 유효정수량으로 1,000L당 비용을 따로 계산합니다. 시험에서는 호환 필터의 유효정수량이 전 브랜드에서 정품보다 500L 이상 낮았으니, 세트 가격만 보고 고르면 실제 비용이 달라질 수 있어요.</p>
 <div id="costResult" aria-live="polite"></div>
 </section>
 
@@ -179,7 +183,7 @@ function bindLgYear(){
   });
 }
 
-function renderResult(m){
+function renderResult(m){["genuineCap","compatCap","genuineCapPrice","compatCapPrice"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});
   current=m;
   var sec=document.getElementById("result");sec.hidden=false;
   var rows=m.filters.map(function(f){
@@ -225,6 +229,8 @@ function updateCost(){
   var daily=+document.getElementById("dailyUse").value||0;
   var gCap=+document.getElementById("genuineCap").value||0;
   var cCap=+document.getElementById("compatCap").value||0;
+  var gCapPrice=+document.getElementById("genuineCapPrice").value||0;
+  var cCapPrice=+document.getElementById("compatCapPrice").value||0;
   var out=document.getElementById("costResult");
   var last=document.getElementById("lastDate").value;
   document.querySelectorAll("[data-next]").forEach(function(td){
@@ -239,14 +245,14 @@ function updateCost(){
   if(!g&&!c){out.innerHTML="<p class='hint'>가격을 넣으면 1년 비용과 1,000L당 비용을 계산합니다.</p>";return;}
   var yearlyL=daily*365;
   var rows="";
-  if(g)rows+="<tr><td>정품</td><td>"+won(g)+"</td><td>"+(yearlyL?won(g/yearlyL*1000):"-")+"</td><td>"+(gCap?won(g/gCap*1000):"유효정수량 입력 시")+"</td></tr>";
-  if(c)rows+="<tr><td>호환</td><td>"+won(c)+"</td><td>"+(yearlyL?won(c/yearlyL*1000):"-")+"</td><td>"+(cCap?won(c/cCap*1000):"유효정수량 입력 시")+"</td></tr>";
+  if(g)rows+="<tr><td>정품</td><td>"+won(g)+"</td><td>"+(yearlyL?won(g/yearlyL*1000):"-")+"</td><td>"+(gCap>0&&gCapPrice>0?won(gCapPrice/gCap*1000):"같은 구성 가격·유효정수량 입력 시")+"</td></tr>";
+  if(c)rows+="<tr><td>호환</td><td>"+won(c)+"</td><td>"+(yearlyL?won(c/yearlyL*1000):"-")+"</td><td>"+(cCap>0&&cCapPrice>0?won(cCapPrice/cCap*1000):"같은 구성 가격·유효정수량 입력 시")+"</td></tr>";
   var diff=(g&&c)?"<p class='big'>1년 차이 <span class='save'>"+won(Math.abs(g-c))+"</span> "+(g>c?"호환이 쌉니다":(g<c?"정품이 쌉니다":"가격이 같습니다"))+"</p>":"";
   var note=(current&&current.compat_price_note)?"<p class='hint'>호환 가격 기준: "+esc(current.compat_price_note)+"</p>":"";
   out.innerHTML=diff+"<table><tr><th>구분</th><th>1년 비용</th><th>사용량 기준 1,000L당</th><th>유효정수량 기준 1,000L당</th></tr>"+rows+"</table>"+note+
     "<p class='hint'>사용량 기준은 하루 "+daily+"L × 365일 = 연 "+Math.round(yearlyL).toLocaleString("ko-KR")+"L로 계산했습니다. 유효정수량 기준이 실제 필터 수명을 반영하니, 두 숫자가 다르면 유효정수량 쪽을 보세요.</p>";
 }
-["genuinePrice","compatPrice","dailyUse","lastDate","genuineCap","compatCap"].forEach(function(id){
+["genuinePrice","compatPrice","dailyUse","lastDate","genuineCap","compatCap","genuineCapPrice","compatCapPrice"].forEach(function(id){
   document.getElementById(id).addEventListener("input",updateCost);
 });
 updateCost();
