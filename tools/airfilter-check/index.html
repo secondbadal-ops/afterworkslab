@@ -195,6 +195,7 @@ function showResult(m){
   calcCost(); calcDate();
   if(!m.unconfirmed && window.gtag) gtag('event','compatibility_result',{tool:'airfilter-check',brand:m.brand,filter_code:m.filter_code});
 }
+function trackOutcome(outcome,brand){ if(window.gtag) gtag('event','model_search_outcome',{tool:'airfilter-check',brand_filter:brand||'all',outcome:outcome}); }
 document.getElementById("check").addEventListener("submit",function(e){
   e.preventDefault();
   var q=document.getElementById("model").value.trim();
@@ -207,7 +208,7 @@ document.getElementById("check").addEventListener("submit",function(e){
     if(exactAll.length===1 && exactAll[0].brand!==brand){
       var mm=exactAll[0];
       r.innerHTML='<p class="big">선택한 브랜드와 모델이 달라요.</p><p>'+mm.model+'은(는) '+mm.brand+' 모델로 등록돼 있습니다. 브랜드를 '+mm.brand+'(으)로 바꿔 확인할까요?</p><p><button type="button" id="brandFix" style="padding:10px 14px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;cursor:pointer;font-size:15px">'+mm.brand+'(으)로 바꿔 확인하기</button></p>';
-      r.hidden=false;
+      r.hidden=false; trackOutcome('brand_conflict',brand);
       document.getElementById("brandFix").addEventListener("click",function(){
         document.getElementById("brand").value=mm.brand;
         document.getElementById("model").value=mm.model;
@@ -217,20 +218,20 @@ document.getElementById("check").addEventListener("submit",function(e){
     }
   }
   var exactModel=hits.filter(function(m){return norm(m.model)===norm(q);});
-  if(exactModel.length===1){ showResult(exactModel[0]); return; }
+  if(exactModel.length===1){ trackOutcome(exactModel[0].unconfirmed?'exact_unconfirmed':'exact_confirmed',brand); showResult(exactModel[0]); return; }
   var exactFilter=hits.filter(function(m){return norm(m.filter_code)===norm(q);});
   if(exactFilter.length>=1){ hits=exactFilter; }
   if(hits.length>=1){
     r.innerHTML='<p class="big">후보가 '+hits.length+'개 있어요. 내 모델을 골라 주세요.</p>'
       +hits.map(function(m,i){return '<p><button type="button" class="pick" data-i="'+MODELS.indexOf(m)+'" style="padding:10px 14px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;cursor:pointer;font-size:15px">'+m.brand+' '+m.series+' · '+m.model+' → '+m.filter_code+'</button></p>';}).join("");
-    r.hidden=false;
+    r.hidden=false; trackOutcome('candidates',brand);
     Array.prototype.forEach.call(r.querySelectorAll(".pick"),function(b){
       b.addEventListener("click",function(){ showResult(MODELS[+b.getAttribute("data-i")]); });
     });
     return;
   }
   r.innerHTML='<p class="big">아직 등록되지 않은 모델이에요.</p><p>추측해서 안내하지 않겠습니다. 본체 뒷면·밑면 라벨에서 모델명 전체를 확인한 뒤, 앞부분(예: AS181, AX60)만 넣어 다시 검색해 보세요. 필터 품번(CFX-G100D 같은 코드)을 알아도 검색할 수 있습니다.</p>';
-  r.hidden=false;
+  r.hidden=false; trackOutcome('not_found',brand);
   current=null;
   document.getElementById("buyBox").innerHTML='<div class="cta">모델 확인 후 검색어가 여기에 표시됩니다</div>';
   document.getElementById("compatPrice").value="";
