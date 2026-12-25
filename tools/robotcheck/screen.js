@@ -49,7 +49,9 @@ function sourceChanged(e){
 function readForm(){
   return {model:machine.value,part:part.value,market:region.value,label:kind.value,title:title.value};
 }
+function setSamsungOffer(enabled){const a=document.getElementById('samsungOfferLink');if(!a)return;a.setAttribute('aria-disabled',enabled?'false':'true');a.style.pointerEvents=enabled?'':'none';a.style.opacity=enabled?'':'.45';}
 function invalidate(){
+  setSamsungOffer(false);
   clearPurchase();
   if(active){active=null;$('result').replaceChildren(original);$('costbox').hidden=true;$('costbox').open=false;resetOffers();}
   const m=E.identify(machine.value), candidates=E.recommendations(machine.value,region.value),picks=$('picks');
@@ -82,6 +84,7 @@ function inquiry(r){
     '본체 모델 전체와 기본 스테이션 기준으로 장착할 수 있을까요? 고정부 사진과 미개봉 반품 조건도 알려주시면 감사하겠습니다.';
 }
 function draw(r,example=false){
+  setSamsungOffer(!example&&r.part==='VCA-RDB95B'&&r.market==='KR'&&r.label==='OEM'&&r.state==='line');
   clearPurchase();
   if(!active||active.model!==r.model||active.part!==r.part||active.market!==r.market||active.label!==r.label){resetOffers();$('costbox').open=false;}
   active=r;
