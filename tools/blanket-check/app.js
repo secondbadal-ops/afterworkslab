@@ -1,4 +1,5 @@
 import { BEDS, BLANKETS, judge, recommendedWidth, bedById, blanketById } from './core.js';
+import { AFFILIATE_OPTIONS } from './affiliate-options.js';
 
 const $ = id => document.getElementById(id);
 const bedSel = $('bed'), blkSel = $('blanket');
@@ -35,6 +36,24 @@ function floorText(drop){
   if(gap===0) return ' 바닥에 닿을 수 있어요(예상치).';
   return ` 바닥에 약 ${fmt(-gap)}cm 끌릴 수 있어요(예상치).`;
 }
+function renderAffiliateOptions(bw, bl) {
+  document.querySelectorAll('[data-affiliate-option-result]').forEach(el => el.remove());
+  document.querySelectorAll('a[data-product]').forEach(a => {
+    const note = document.createElement('p');
+    note.className = 'note';
+    note.dataset.affiliateOptionResult = a.dataset.product;
+    const options = AFFILIATE_OPTIONS[a.dataset.product];
+    if (!Array.isArray(options) || !options.length || !Number.isFinite(bw) || !Number.isFinite(bl)) {
+      note.textContent = '이 상품 옵션의 실측 cm는 아직 확인되지 않아 현재 침대 적합 결과를 표시하지 않아요. 상품 상세에서 가로×세로를 확인해 주세요.';
+    } else {
+      note.textContent = options.map(o => {
+        const r = judge(bw, bl, o.width, o.length);
+        return `${o.label} ${o.width}×${o.length}cm: ${r.label}, 양쪽 ${fmt(r.dropEach)}cm`;
+      }).join(' · ');
+    }
+    a.insertAdjacentElement('afterend', note);
+  });
+}
 function render() {
   const bw = parseFloat(bedW.value), bl = parseFloat(bedL.value);
   const kw = parseFloat(blkW.value), kl = parseFloat(blkL.value);
@@ -51,11 +70,13 @@ function render() {
       : r.footExtra === 0
         ? '길이는 침대와 같아서 발쪽으로 남는 부분이 없어요.'
         : `머리쪽을 맞추면 발쪽으로 ${fmt(r.footExtra)}cm가 남아요.`;
+    renderAffiliateOptions(bw, bl);
     result.innerHTML =
       `<p class="verdict ${r.level}">${r.label}</p>` +
       `<p>${dropText} ${footText}</p>` +
       `<p class="rec">이 침대에는 폭 ${rec.min}~${rec.max}cm 이불이 무난해요 (양쪽 드롭 15~25cm).</p>`;
   } catch (e) {
+    renderAffiliateOptions(NaN, NaN);
     result.innerHTML = `<p class="verdict short">${e.message}</p>`;
   }
 }
