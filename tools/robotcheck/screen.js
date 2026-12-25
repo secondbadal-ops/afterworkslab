@@ -63,7 +63,11 @@ function invalidate(){
   $('identify').textContent=!m.r?'본체 밑면 또는 앱에서 모델명 전체를 확인하세요.':m.station?'도크 번호예요. 본체 라벨을 확인하세요.':m.known?m.sm?(Object.hasOwn(D.packages,m.r)?'삼성 · '+D.packages[m.r]+' 패키지':'삼성 · 적용표의 전체 코드'):'샤오미 · '+m.xn:'등록된 전체 모델명과 다릅니다. 접미사도 확인하세요.';
   if(candidates.length){
     picks.append(el('div','관련 품번 · 선택 후 지역과 상품 표기까지 대조하세요.'));
-    for(const p of candidates)picks.append(btn(p,()=>{part.value=p;sourceChanged({target:part});kind.focus();}));
+    for(const p of candidates){
+      const v=E.assess({model:machine.value,part:p,market:region.value,label:'OEM',title:''});
+      const label=p+(v&&v.state==='exact'?' · 적용표 일치':v&&v.state==='line'?' · 제품군 기준, 확인 필요':' · 확인 필요');
+      picks.append(btn(label,()=>{part.value=p;sourceChanged({target:part});kind.focus();}));
+    }
   }else if(m.r)picks.append(el('span','관련 품번을 찾지 못했어요. 입력한 조합의 근거를 확인해 보세요.'));
 }
 $('check').addEventListener('input',sourceChanged);
