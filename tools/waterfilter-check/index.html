@@ -223,5 +223,7 @@ function updateCost(){
   document.getElementById(id).addEventListener("input",updateCost);
 });
 updateCost();
+
+(function(){var q=new URLSearchParams(location.search).get('model');if(!q)return;var m=MODELS.find(function(x){return x.model===q;});if(!m)return;brandEl.value=m.brand;refreshList();modelEl.value=m.model;renderResult(m);var r=document.getElementById('result');if(r)r.scrollIntoView();})();
 </script>
 <nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9"><strong>소모품 맞나? 다른 도구</strong><br><a href="/tools/airfilter-check/">공기청정기 필터 맞나?</a> · <a href="/tools/waterfilter-check/">정수기 필터 맞나?</a> · <a href="/tools/capsule-check/">캡슐커피 호환 맞나?</a> · <a href="/tools/toothbrush-check/">전동칫솔모 맞나?</a> · <a href="/tools/robotcheck/">먼지봉투 맞나?</a> · <a href="/tools/blanket-check/">이불 맞나?</a> · <a href="/">홈</a></nav></body></html>
