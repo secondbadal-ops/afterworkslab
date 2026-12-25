@@ -185,7 +185,9 @@ function renderResult(m){
   var rows=m.filters.map(function(f){
     var cyc=f.replace_months?f.replace_months+"개월":'<span class="badge warn">확인 중</span>';
     var name=f.name==="미확인"?'<span class="badge warn">필터명 확인 중</span>':esc(f.name);
-    return "<tr><td>"+name+"</td><td>"+cyc+"</td><td data-next='"+(f.replace_months||"")+"'>-</td></tr>";
+    var cap=(m.brand==="브리타"&&f.name.indexOf("막스트라")>=0)?150:((m.brand==="삼성"&&f.name.indexOf("HAF-HIN")>=0)?2500:0);
+    var days=(m.brand==="브리타"&&f.name.indexOf("막스트라")>=0)?28:0;
+    return "<tr><td>"+name+"</td><td>"+cyc+"</td><td data-next='"+(f.replace_months||"")+"' data-cap='"+cap+"' data-days='"+days+"'>-</td></tr>";
   }).join("");
   var warn=isUnconfirmed(m)?' <span class="badge warn">일부 확인 중</span>':"";
   sec.innerHTML="<span class='badge'>"+esc(m.brand)+"</span>"+warn+
@@ -226,8 +228,13 @@ function updateCost(){
   var out=document.getElementById("costResult");
   var last=document.getElementById("lastDate").value;
   document.querySelectorAll("[data-next]").forEach(function(td){
-    var mo=+td.dataset.next;
-    td.textContent=(last&&mo)?fmtDate(addMonths(last,mo)):"-";
+    var mo=+td.dataset.next,cap=+td.dataset.cap||0,days=+td.dataset.days||0;
+    if(!last||(!mo&&!days)){td.textContent="-";return;}
+    var base=new Date(last+"T00:00:00");if(isNaN(base.getTime())){td.textContent="-";return;}
+    var period=days?new Date(base.getTime()+days*86400000):addMonths(last,mo);
+    var chosen=period,basis=days?("기간 기준 약 "+days+"일"):("기간 기준 "+mo+"개월");
+    if(cap&&daily>0){var usage=new Date(base.getTime()+Math.ceil(cap/daily)*86400000);if(usage<chosen){chosen=usage;basis="정수량 "+cap.toLocaleString("ko-KR")+"L ÷ 하루 "+daily+"L";}}
+    td.textContent=fmtDate(chosen)+" ("+basis+" 예상, 기기 교체 알림 우선)";
   });
   if(!g&&!c){out.innerHTML="<p class='hint'>가격을 넣으면 1년 비용과 1,000L당 비용을 계산합니다.</p>";return;}
   var yearlyL=daily*365;
