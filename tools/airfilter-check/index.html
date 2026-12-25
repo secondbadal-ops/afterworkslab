@@ -202,6 +202,20 @@ document.getElementById("check").addEventListener("submit",function(e){
   resetResult();
   var hits=findModels(q,brand);
   var r=document.getElementById("result");
+  if(brand && hits.length===0){
+    var exactAll=MODELS.filter(function(m){return norm(m.model)===norm(q);});
+    if(exactAll.length===1 && exactAll[0].brand!==brand){
+      var mm=exactAll[0];
+      r.innerHTML='<p class="big">선택한 브랜드와 모델이 달라요.</p><p>'+mm.model+'은(는) '+mm.brand+' 모델로 등록돼 있습니다. 브랜드를 '+mm.brand+'(으)로 바꿔 확인할까요?</p><p><button type="button" id="brandFix" style="padding:10px 14px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;cursor:pointer;font-size:15px">'+mm.brand+'(으)로 바꿔 확인하기</button></p>';
+      r.hidden=false;
+      document.getElementById("brandFix").addEventListener("click",function(){
+        document.getElementById("brand").value=mm.brand;
+        document.getElementById("model").value=mm.model;
+        showResult(mm);
+      });
+      return;
+    }
+  }
   var exactModel=hits.filter(function(m){return norm(m.model)===norm(q);});
   if(exactModel.length===1){ showResult(exactModel[0]); return; }
   var exactFilter=hits.filter(function(m){return norm(m.filter_code)===norm(q);});
