@@ -12,7 +12,8 @@ const fields=[
 const numeric=(label,attr,placeholder='')=>'<input type="text" inputmode="numeric" maxlength="16" autocomplete="off" aria-label="'+label+'" '+attr+' placeholder="'+placeholder+'">';
 $('price').innerHTML='<div class="price head"><span>원 · 명 · 세</span><strong>A홀</strong><strong>B홀</strong></div>'+
   fields.map(([k,label,desc])=>'<div class="price"><span>'+label+'<small>'+desc+'</small></span>'+
-  [0,1].map(i=>numeric('AB'[i]+'홀 '+label,'id="q'+i+k+'"')).join('')+'</div>').join('');
+  [0,1].map(i=>numeric('AB'[i]+'홀 '+label,'id="q'+i+k+'"')).join('')+'</div>').join('')+
+  '<div class="price"><span>유료 소인 보증 포함<small>체크하면 소인도 보증인원에 포함</small></span>'+[0,1].map(i=>'<label><input type="checkbox" id="q'+i+'countChild"> 포함</label>').join('')+'</div>';
 const parse=s=>{
   const t=s.trim();
   return /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(t)?Number(t.replaceAll(',','')):NaN;
@@ -24,7 +25,7 @@ const rev=bindRevision({byId:$,getCurrent:()=>res?{form,count,example:exampleOri
 function read(){
   return validate({
     base:number('base'),budget:$('budget').value.trim()?number('budget'):0,
-    venues:[0,1].map(i=>Object.fromEntries(fields.map(([k])=>[k,k==='extraAdult'&&!$('q'+i+k).value.trim()?'':number('q'+i+k)]))),
+    venues:[0,1].map(i=>({...Object.fromEntries(fields.map(([k])=>[k,k==='extraAdult'&&!$('q'+i+k).value.trim()?'':number('q'+i+k)])),countChild:$('q'+i+'countChild').checked})),
     groups:[...$('groups').children].map((_,i)=>({
       n:number('g'+i+'n'),adults:number('g'+i+'adults'),ages:$('g'+i+'ages').value,p:number('g'+i+'p')
     }))
