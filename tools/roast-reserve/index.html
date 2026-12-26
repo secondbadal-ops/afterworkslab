@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로스트리저브 — 원두 납품·후블렌드 생산계획 계산기</title>
+<meta name="description" content="생두 재고·배치 수·남은 작업시간으로 오늘 납품 가능한 주문 조합을 계산합니다.">
+<link rel="canonical" href="https://afterworkslab.com/tools/roast-reserve/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script defer src="/tools/roast-reserve/measurement.js"></script>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./bean.svg"></head><body>
+<header class="shell nav"><a class="brand" href="./">로스트리저브</a><a href="./guide/">가이드</a></header>
+<main class="shell"><h1>오늘 보낼 수 있는 주문, 재고와 시간으로 계산하세요</h1>
+<p>생두·볶은 재고·배치 수와 남은 작업시간을 넣으면 납품 가능한 조합을 골라 드립니다. <span id="state">예시 데이터</span> <span id="loaded"></span></p>
+<section id="editor"><div class="row">
+<label>남은 배치 <input id="batches" type="number" min="0" max="200"></label>
+<label>수율 하락 %p <input id="risk" type="number" step="0.1" min="0" max="15"></label>
+<label>남은 작업시간 분 (선택) <input id="workMinutes" type="number" min="0" placeholder="예: 60"></label>
+<label>목표 <select id="aim"><option value="orders">주문 건수</option><option value="grams">납품 무게</option><option value="margin">공헌이익</option></select></label></div>
+<h2>원두</h2><div id="lots"></div><button id="addLot">원두 추가</button>
+<h2 id="orders">주문</h2><div id="orders"></div><button id="addOrder">주문 추가</button>
+<p><button id="reset">예시로 되돌리기</button> <button id="blank">빈 입력으로 시작</button></p>
+<p id="feedback" aria-live="polite"></p></section>
+<section id="output"><h2 id="review" tabindex="-1">결과</h2>
+<p><button id="base" aria-pressed="true">기준 수율</button> <button id="stress" aria-pressed="false">수율 하락</button></p>
+<p id="announce" aria-live="polite"></p><div id="result"></div></section>
+<p><a href="./guide/">계산법 가이드</a> · <a href="/">Afterwork Lab 홈</a></p></main>
+<script type="module" src="./app.js"></script></body></html>

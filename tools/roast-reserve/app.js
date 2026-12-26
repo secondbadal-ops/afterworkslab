@@ -5,7 +5,7 @@ const g=n=>fmt(n)+'g'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const spaces=(list)=>list.join(' · ')||'없음'
 let data=sample(),mode='base',report,userEdited=false,calcTimer
-const labels={name:'이름',green:'생두 g',keep:'보호량 g',ready:'볶은 재고 g',readyKeep:'볶은 재고 보호량 g',load:'회당 투입 g',yield:'수율 %',grams:'주문량 g',margin:'예상 공헌이익 원'}
+const labels={name:'이름',green:'생두 g',keep:'보호량 g',ready:'볶은 재고 g',readyKeep:'볶은 재고 보호량 g',load:'회당 투입 g',yield:'수율 %',minutes:'배치당 시간 분',grams:'주문량 g',margin:'예상 공헌이익 원'}
 function field(group,i,key,val,k){
   const label=k==null?labels[key]:'원두 '+(k+1)+' %'
   const title=(group==='lots'?'원두 ':'주문 ')+(i+1)+' '+label
@@ -17,8 +17,8 @@ function del(group,i){
   return '<button aria-label="'+(group==='lots'?'원두':'주문')+' '+(i+1)+' 삭제" class="remove" data-del="'+group+':'+i+'" '+(data[group].length===1?'disabled':'')+'>삭제</button>'
 }
 function edit(){
-  for(const id of ['batches','risk','aim'])$(id).value=data[id]
-  $('lots').innerHTML=data.lots.map((l,i)=>'<div class="entry lot"><strong>'+(i+1)+'</strong>'+['name','green','keep','ready','readyKeep','load','yield'].map(key=>field('lots',i,key,l[key])).join('')+del('lots',i)+'</div>').join('')
+  for(const id of ['batches','risk','aim','workMinutes'])if($(id))$(id).value=data[id]??''
+  $('lots').innerHTML=data.lots.map((l,i)=>'<div class="entry lot"><strong>'+(i+1)+'</strong>'+['name','green','keep','ready','readyKeep','load','yield','minutes'].map(key=>field('lots',i,key,l[key])).join('')+del('lots',i)+'</div>').join('')
   $('orders').innerHTML=data.orders.map((o,i)=>'<div class="entry ord"><label class="pin"><input type="checkbox" data-lock="'+i+'" aria-label="주문 '+(i+1)+' 필수" '+(o.lock?'checked':'')+'>필수</label>'+field('orders',i,'name',o.name)+field('orders',i,'grams',o.grams)+field('orders',i,'margin',o.margin??'')+'<div class="ratios">'+o.ratios.map((v,k)=>field('orders',i,'ratios',v,k)).join('')+'</div><small id="sum'+i+'"></small>'+del('orders',i)+'</div>').join('')
   $('addLot').disabled=data.lots.length>=6
   $('addOrder').disabled=data.orders.length>=16
@@ -27,6 +27,7 @@ function edit(){
 function message(p,d){
   const parts=p.rows.flatMap((x,i)=>x.shortage?[esc(d.lots[i].name)+' 생두 '+g(x.shortage)]:[])
   if(p.over)parts.push('추가 '+p.over+'배치')
+  if(p.overTime)parts.push('작업시간 '+p.overTime+'분 초과')
   return parts.length?parts.join(' + ')+' 필요':'현재 재고와 배치로 가능'
 }
 const diff=(first,second,d)=>spaces(d.orders.flatMap((o,i)=>has(first,i)&&!has(second,i)?[esc(o.name)]:[]))
@@ -105,7 +106,7 @@ document.addEventListener('input',e=>{
     if(key==='ratios')data.orders[i].ratios[k]=t.value
     else data[group][i][key]=t.value
   }else if(t.dataset.lock!==undefined)data.orders[t.dataset.lock].lock=t.checked
-  else if(['batches','risk','aim'].includes(t.id))data[t.id]=t.value
+  else if(['batches','risk','aim','workMinutes'].includes(t.id))data[t.id]=t.value
   else return
   changed();update()
 })
