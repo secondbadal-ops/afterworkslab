@@ -82,7 +82,7 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <div class="actions"><button id="closeRun" type="button" class="primary">지난 마감과 비교하기</button></div>
 <div id="closeResults" hidden><p id="closeStats" role="status"></p>
 <div class="close-overflow"><table><thead><tr><th scope="col">예정일</th><th scope="col">날짜별 변화 (일별 / 상세 / 전표)</th><th scope="col">이번 검토 결과</th></tr></thead><tbody id="closeList"></tbody></table></div>
-<div class="actions"><button id="closeSaveBasis" type="button">다음 비교용 기준 JSON 저장</button><button id="closeSaveReview" type="button">검토 기록 XLSX 저장</button></div>
+<div class="actions"><button id="closeSaveBasis" type="button">다음 비교용 기준 JSON 저장</button><button id="closeSaveReview" type="button">검토 기록 XLSX 저장</button><button id="closeSaveProgress" type="button">검토 진행 JSON 저장</button><button id="closeLoadProgress" type="button">검토 진행 JSON 불러오기</button><input id="closeProgressInput" type="file" accept=".json,application/json" hidden aria-label="검토 진행 JSON"></div>
 <p class="micro">날짜별 합계·행 수·확인 신호만 비교합니다. 다른 주문이 같은 숫자로 바뀌거나 두 자료에 같이 빠진 건은 알 수 없습니다. 결재나 실제 입금을 확인하는 기능이 아닙니다.</p>
 </div></div></details></section>
 <aside class="awl-offer" aria-label="정산팀 요금제 문의"><div><b>수정 전표가 올 때마다 같은 열을 다시 맞추시나요?</b><p>점포별 열과 금액 부호 설정을 저장하고, 아직 확인하지 못한 날짜만 다음 담당자에게 넘기는 기능을 검토 중이에요. 팀당 월 29,000원 제안가 · 문의해도 결제되지 않아요.</p></div><a class="awl-open" rel="noopener noreferrer" target="_blank" href="/tools/benefit-check/inquiry/">정산팀 요금제 문의 <span>↗ 새 창</span></a></aside><section id="input" tabindex="-1"><div class="sectionHead"><div><span class="eyebrow">자료 불러오기</span><h2>같은 점포의 정산예정일을 기준으로 맞춰 주세요.</h2></div><button id="template">예시 엑셀 받기</button></div>
