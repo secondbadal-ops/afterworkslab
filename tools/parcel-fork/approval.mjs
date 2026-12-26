@@ -3,7 +3,7 @@ export const names=Object.freeze({A:'A 단독',B:'B 단독',AB:'A+B 분할'});
 export const model='parcel-fork-approval-v1';
 export const segments=['물량·규격·구성','계약 조건·전월 실적','배정 방식'];
 const assert=(v,msg)=>{if(!v)throw Error(msg);};
-const keys=['basis','tax','start','end','min','prev','fixed','switch','jeju','island','back','rates'];
+const keys=['basis','tax','start','end','min','prev','cap','fixed','switch','jeju','island','back','rates'];
 const own=(id)=>typeof id==='string'&&Object.hasOwn(names,id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=n=>n.toLocaleString('ko-KR')+'원';
