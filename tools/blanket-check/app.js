@@ -71,9 +71,12 @@ function render() {
         ? '길이는 침대와 같아서 발쪽으로 남는 부분이 없어요.'
         : `머리쪽을 맞추면 발쪽으로 ${fmt(r.footExtra)}cm가 남아요.`;
     renderAffiliateOptions(bw, bl);
+    const rot=judge(bw,bl,kl,kw);
+    const rotText=kw===kl?'정사각형 이불이라 두 방향 결과가 같아요.':`90도 돌리면: ${rot.label}, 양옆 ${fmt(rot.dropEach)}cm씩, 발쪽 ${fmt(rot.footExtra)}cm. 무늬·방향성이 있는 이불은 돌려 덮을 수 있는지 별도로 확인하세요.`;
     result.innerHTML =
       `<p class="verdict ${r.level}">${r.label}</p>` +
       `<p>${dropText} ${footText}</p>` +
+      `<p>${rotText}</p>` +
       `<p class="rec">이 침대에는 폭 ${rec.min}~${rec.max}cm 이불이 무난해요 (양쪽 드롭 15~25cm).</p>`;
   } catch (e) {
     renderAffiliateOptions(NaN, NaN);
