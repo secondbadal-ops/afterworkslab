@@ -50,7 +50,7 @@ export function measure(anchor,raw,mode,example){
  if(beforeRoute===null)blocks.push('현재 조건에서는 이전의 분할 방식을 허용하지 않아요.');
  else if(beforeRoute.cost===null)blocks.push('새 계약 조건에서 이전 선택 방식으로 전부 보낼 수 없어요.');
  const rows=now.months.map((month,i)=>{
-   const v=[from.path[i].cost,beforeRates.path?.[i].cost??null,beforeRoute?.path?.[i].cost??null,after.path[i].cost];
+   const mc=step=>step?step.cost+(step.switchCost??0):null;const v=[mc(from.path[i]),mc(beforeRates.path?.[i]),mc(beforeRoute?.path?.[i]),mc(after.path[i])];
    return {month:month.month,before:v[0],after:v[3],change:v[3]-v[0],effects:feasible?[v[1]-v[0],v[2]-v[1],v[3]-v[2]]:null};
  });
  const amounts=[from.cost,beforeRates.cost,beforeRoute?.cost??null,after.cost];
