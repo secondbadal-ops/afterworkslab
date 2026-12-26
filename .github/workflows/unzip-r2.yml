@@ -21,7 +21,7 @@ jobs:
       - name: Preflight
         run: |
           files=$(git status --porcelain --untracked-files=all | sed 's/^...//' | grep -E '\.(html|js|mjs)$' | grep -v '^checks/' || true)
-          if [ -n "$files" ]; then node checks/deploy-preflight.mjs $files; fi      
+                    node checks/deploy-preflight.mjs $files
       - name: Commit extracted
         run: |
           
