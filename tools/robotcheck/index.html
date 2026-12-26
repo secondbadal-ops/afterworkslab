@@ -88,12 +88,12 @@
 <summary>배송비까지 합쳐, 어떤 묶음을 살까?</summary>
 <p id="costnote"></p><form id="shop" autocomplete="off">
 <label for="need">필요 수량 (매)</label><input id="need" type="number" min="1" max="200" required value="8">
-<div class="offer titles"><span>옵션</span><span>매수 / 팩</span><span>한 팩 가격 (원)</span><span>배송비 (원)</span><span></span></div>
+<div class="offer titles"><span>옵션</span><span>매수 / 팩</span><span>한 팩 가격 (원)</span><span>배송비 (원)</span><span>무료배송 기준 (원, 선택)</span><span></span></div>
 <div id="offers"></div>
 <div class="row packTools"><button type="button" id="more" class="quiet">+ 옵션 추가</button><button type="button" id="mock" class="quiet">예시 가격 넣기</button></div>
 <button type="submit" class="primary">배송비 포함 최저가 보기</button>
 </form><div id="plan" aria-live="polite"></div>
-<p class="hint">동일 품번·동일 사양끼리만 비교하세요. 각 옵션별로 배송비 1회, 수량 제한 없음으로 계산합니다. 주문 합배송·쿠폰·무료배송 문턱은 미반영입니다. 결제액이 같으면 잉여 매수, 그다음 팩 수가 적은 쪽을 택합니다.</p>
+<p class="hint">동일 품번·동일 사양끼리만 비교하세요. 각 옵션별로 배송비 1회, 수량 제한 없음으로 계산합니다. 옵션별 무료배송 기준을 입력하면 그 옵션 소계가 기준 이상일 때 배송비를 0원으로 계산합니다. 서로 다른 판매처 소계는 합산하지 않으며 쿠폰은 미반영입니다. 결제액이 같으면 잉여 매수, 그다음 팩 수가 적은 쪽을 택합니다.</p>
 </details>
 </section>
 <section class="purchaseNotice modelOffer" aria-labelledby="main-offer-title">
