@@ -228,7 +228,18 @@ function updateCost(){
     var mo=+td.dataset.next;
     var own=td.parentNode.querySelector(".filterDate");
     var base=(own&&own.value)?own.value:last;
-    td.textContent=(base&&mo)?fmtDate(addMonths(base,mo)):"-";
+    if(!base||!mo){td.textContent="-";return;}
+    var byTime=addMonths(base,mo);
+    if(current&&current.brand==="브리타"){
+      var bd=new Date(base+"T00:00:00");bd.setDate(bd.getDate()+28);
+      if(daily>0&&isFinite(daily)){var bu=new Date(base+"T00:00:00");bu.setDate(bu.getDate()+Math.ceil(150/daily));if(bu<bd)bd=bu;}
+      td.textContent=fmtDate(bd);return;
+    }
+    if(current&&current.brand==="삼성"&&daily>0&&isFinite(daily)){
+      var su=new Date(base+"T00:00:00");su.setDate(su.getDate()+Math.ceil(2500/daily));
+      td.textContent=fmtDate(su<byTime?su:byTime);return;
+    }
+    td.textContent=fmtDate(byTime);
   });
   if(!g&&!c){out.innerHTML="<p class='hint'>가격을 넣으면 1년 비용과 1,000L당 비용을 계산합니다.</p>";return;}
   var yearlyL=daily*365;
