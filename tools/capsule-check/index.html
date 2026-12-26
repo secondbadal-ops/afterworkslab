@@ -164,7 +164,7 @@ function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").
 var dl=document.getElementById("models");
 MODELS.forEach(function(m){var o=document.createElement("option");o.value=m.model;o.label=m.brand+" · "+m.system;dl.appendChild(o);});
 function findModels(q,brand){var nq=norm(q);if(!nq)return[];var pool=MODELS.filter(function(m){return !brand||m.brand===brand;});var exact=pool.filter(function(m){return norm(m.model)===nq;});if(exact.length)return exact;return pool.filter(function(m){return norm(m.model).indexOf(nq)>=0||norm(m.brand+m.model).indexOf(nq)>=0;});}
-function showResult(m){
+function showResult(m,opts){
   var r=document.getElementById("result");r.hidden=false;
   var nots=(NOT_USABLE[m.system]||[]).map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
   r.innerHTML="<span class='badge'>"+esc(m.brand)+"</span> "+(m.badge?"<span class='badge warn'>"+esc(m.badge)+"</span>":"")+
@@ -192,7 +192,8 @@ function showResult(m){
     document.getElementById("buyBox").innerHTML="<p>쿠팡에서 아래 검색어를 복사해 검색하세요.</p><div class='search-term'>"+esc(m.coupang_search_term)+"</div><div class='cta'>구매 링크 준비 중</div>";
   }
   if(typeof gtag==="function"){gtag("event","capsule_judge",{brand:m.brand,system:m.system,page_path:location.pathname});}
-  r.scrollIntoView({behavior:"smooth",block:"start"});
+  (function(){var box=document.createElement("div");box.className="notice";box.innerHTML="<strong>내 머신 저장</strong><p class='hint'>브랜드와 모델명만 이 브라우저에 저장합니다. 상품 링크·가격은 저장하지 않습니다.</p><button type='button' id='saveMachine'>내 머신 저장</button> <button type='button' id='deleteMachine'>저장 삭제</button><p class='hint' id='saveMachineStatus' aria-live='polite'></p>";r.appendChild(box);var st=box.querySelector("#saveMachineStatus");box.querySelector("#saveMachine").addEventListener("click",function(){try{localStorage.setItem("awl-capsule-machine",JSON.stringify({brand:m.brand,model:m.model}));st.textContent="저장했습니다. 다음 방문 때 이 머신으로 바로 판정합니다.";}catch(e){st.textContent="브라우저 저장 공간을 사용할 수 없어 저장하지 못했습니다. 검색과 판정은 그대로 사용할 수 있습니다.";}});box.querySelector("#deleteMachine").addEventListener("click",function(){try{localStorage.removeItem("awl-capsule-machine");st.textContent="저장을 삭제했습니다.";}catch(e){st.textContent="브라우저 저장 공간을 사용할 수 없습니다.";}});})();
+  if(!opts||!opts.noScroll)r.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function clearStale(){var r=document.getElementById("result");r.hidden=true;r.innerHTML="";document.getElementById("buyBox").innerHTML="";document.getElementById("packPrice").value="";document.getElementById("packCount").value="";calcCost();}
 document.getElementById("model").addEventListener("input",clearStale);
@@ -239,5 +240,6 @@ function calcCost(){
 calcCost();
 var rows=MODELS.map(function(m){return "<tr><td>"+esc(m.brand)+"</td><td>"+esc(m.model)+(m.badge?" <span class='badge warn'>"+esc(m.badge)+"</span>":"")+"</td><td>"+esc(m.system)+"</td></tr>";}).join("");
 document.getElementById("modelTable").innerHTML="<table><tr><th>브랜드</th><th>모델</th><th>시스템</th></tr>"+rows+"</table>";
+(function(){try{var saved=JSON.parse(localStorage.getItem("awl-capsule-machine")||"null");if(!saved)return;var found=MODELS.filter(function(m){return m.brand===saved.brand&&m.model===saved.model;});if(found.length!==1)return;document.getElementById("brand").value=found[0].brand;document.getElementById("model").value=found[0].model;showResult(found[0],{noScroll:true});}catch(e){}})();
 </script>
 </body></html>
