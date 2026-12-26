@@ -58,7 +58,7 @@ export function validate(d){
     must(sum===100,name+' 배합 합계가 '+sum+'%예요. 100%로 맞춰 주세요.')
     const shares=split(grams,ratios)
     must(ratios.every((v,k)=>!v||shares[k]),name+'에서 1g 미만 배합이 0g이 돼요. 계량 단위를 확인해 주세요.')
-    const margin=o.margin===''||o.margin==null?null:(/^-?\d+$/.test(String(o.margin).trim())&&Math.abs(+o.margin)<=100000000?+o.margin:(()=>{throw new Error(name+' 공헌이익은 -100000000~100000000 사이 정수로 입력해 주세요.')})())
+    const margin=o.margin===''||o.margin==null?(d.aim==='margin'?(()=>{throw new Error(name+' 공헌이익을 입력해 주세요. 공헌이익 우선에서는 빈칸을 0원으로 보지 않아요.')})():null):(/^-?\d+$/.test(String(o.margin).trim())&&Math.abs(+o.margin)<=100000000?+o.margin:(()=>{throw new Error(name+' 공헌이익은 -100000000~100000000 사이 정수로 입력해 주세요.')})())
     return {name,grams,margin,lock:o.lock,ratios}
   })
   return {batches,risk,aim:d.aim,lots,orders}
