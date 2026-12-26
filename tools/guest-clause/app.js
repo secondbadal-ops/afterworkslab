@@ -6,7 +6,8 @@ const fmt=x=>x.toLocaleString('ko-KR'),won=x=>fmt(x)+'원';
 const less=d=>d===0?'같은 금액':(d<0?'A홀':'B홀')+'이 '+won(Math.abs(d))+' 저렴';
 const fields=[
   ['fixed','고정비 합계','대관료·필수 연출 등'],['min','대인 보증인원','두 집 합산'],['adult','대인 식대','1명당'],
-  ['child','소인 식대','1명당'],['low','소인 시작 나이','이 나이부터'],['high','소인 끝 나이','이 나이까지']
+  ['child','소인 식대','1명당'],['low','소인 시작 나이','이 나이부터'],['high','소인 끝 나이','이 나이까지'],
+  ['deposit','계약금','총액에 포함된 선납'],['mid','중도금','총액에 포함된 선납']
 ];
 const numeric=(label,attr,placeholder='')=>'<input type="text" inputmode="numeric" maxlength="16" autocomplete="off" aria-label="'+label+'" '+attr+' placeholder="'+placeholder+'">';
 $('price').innerHTML='<div class="price head"><span>원 · 명 · 세</span><strong>A홀</strong><strong>B홀</strong></div>'+
@@ -178,7 +179,7 @@ function paint(k){
   $('bill').innerHTML='<p class="hint">'+(k?'해당 조건에서 확률이 가장 큰 인원 조합 중 한 사례예요.':'직접 조정한 상황이에요. 확정·불참 가정도 바꿔 볼 수 있어요.')+' 위 평균은 바뀌지 않아요.</p>'+
     '<div class="stamp"><strong>'+fmt(c.head)+'명 · '+less(c.delta)+'</strong><div>전원 대인이라면 '+less(c.naive)+'</div></div>'+
     table([['실제 대인',a.a,b.a],['소인',a.c,b.c],['무료',a.free,b.free],['미달 대인',a.empty,b.empty],
-      ['식대 (원)',fmt(a.meal),fmt(b.meal)],['고정비 (원)',...form.venues.map(q=>fmt(q.fixed))],['합계 (원)',fmt(a.cost),fmt(b.cost)]]);
+      ['식대 (원)',fmt(a.meal),fmt(b.meal)],['고정비 (원)',...form.venues.map(q=>fmt(q.fixed))],['합계 (원)',fmt(a.cost),fmt(b.cost)],['선납 합계 (원)',...form.venues.map(q=>fmt((q.deposit||0)+(q.mid||0)))],['예상 잔금 (원)',...[a,b].map((x,i)=>{const pre=(form.venues[i].deposit||0)+(form.venues[i].mid||0);return x.cost>=pre?fmt(x.cost-pre):'선납이 총액 초과 — 계약 조건 재확인'})]]);
   $('questions').innerHTML=form.venues.map((q,i)=>{
     const x=c.totals[i];
     return '<p><b>'+('AB'[i])+'홀</b> · '+q.low+'~'+q.high+'세를 소인으로, 그 미만은 무료로 보면 될까요? 대인 '+x.a+'명, 소인 '+x.c+'명, 무료 '+x.free+'명일 때 양가 합산 대인 보증 '+q.min+'명에 소인은 별도인가요? 필수 비용과 세금·봉사료 포함 '+won(x.cost)+'이 맞나요? 좌석 수와 초과 식대도 확인 부탁드립니다.</p>'

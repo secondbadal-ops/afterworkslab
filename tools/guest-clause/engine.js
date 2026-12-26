@@ -2,8 +2,8 @@
 export const sample = {
   base:147, budget:17200000,
   venues:[
-    {fixed:3880000, min:180, adult:70000, child:35000, low:6, high:13},
-    {fixed:4600000, min:185, adult:65000, child:25000, low:5, high:10}
+    {fixed:3880000, min:180, adult:70000, child:35000, low:6, high:13, deposit:1000000, mid:2000000},
+    {fixed:4600000, min:185, adult:65000, child:25000, low:5, high:10, deposit:1000000, mid:2000000}
   ],
   groups:[
     {n:30, adults:1, ages:'', p:65},
@@ -34,9 +34,10 @@ export function validate(raw) {
     need(q&&typeof q==='object',h+'견적을 확인해 주세요.');
     const fixed=natural(q.fixed,0,500000000,h+'고정비'),min=natural(q.min,0,600,h+'보증인원'),
       adult=natural(q.adult,1,1000000,h+'대인 단가'),child=natural(q.child,0,1000000,h+'소인 단가'),
-      low=natural(q.low,0,19,h+'소인 시작'), high=natural(q.high,0,19,h+'소인 끝');
+      low=natural(q.low,0,19,h+'소인 시작'), high=natural(q.high,0,19,h+'소인 끝'),
+      deposit=natural(q.deposit??0,0,500000000,h+'계약금'),mid=natural(q.mid??0,0,500000000,h+'중도금');
     need(high>=low,h+'소인 끝 나이가 시작 나이보다 작아요.');
-    return {fixed,min,adult,child,low,high};
+    return {fixed,min,adult,child,low,high,deposit,mid};
   });
   need(raw.groups.length<=LIMITS.groups,'행은 12개까지만 추가할 수 있어요.');
   const groups=raw.groups.map((g,i)=>{
