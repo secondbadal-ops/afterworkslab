@@ -99,7 +99,7 @@ function render() {
 bedSel.addEventListener('change', syncBed);
 blkSel.addEventListener('change', syncBlanket);
 let judgeTimer;
-for (const el of [bedW, bedL, blkW, blkL, bedHeight, shrinkW, shrinkL].filter(Boolean)) el.addEventListener('input', () => {
+for (const el of [bedW, bedL, blkW, blkL, bedHeight, shrinkW, shrinkL].filter(Boolean)) el.addEventListener('input', () => { if(el===blkW||el===blkL){if(shrinkW)shrinkW.value='';if(shrinkL)shrinkL.value='';}
   $('bedNote').textContent = '직접 입력한 실측 cm 기준으로 판정해요.';
   render();
   clearTimeout(judgeTimer);
