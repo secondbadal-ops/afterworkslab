@@ -41,12 +41,12 @@ export function capture(data,count,sample,priceConfirmed){
 function normalized(x){
  need(own(x,['format','example','price','data','count'])&&x.format===VERSION&&x.price==='input-gross','이 도구에서 저장한 수정 기준 JSON만 열 수 있어요.');
  const {data}=x;
- need(own(data,['base','budget','venues','groups'])&&Array.isArray(data.venues)&&data.venues.every(q=>own(q,['fixed','min','adult','child','low','high'])||own(q,['fixed','min','adult','child','low','high','deposit','mid']))&&Array.isArray(data.groups)&&data.groups.every(g=>own(g,['n','adults','ages','p'])),'기준에 필요한 숫자·나이 가정 이외 항목은 넣을 수 없어요.');
+ need(own(data,['base','budget','venues','groups'])&&Array.isArray(data.venues)&&data.venues.every(q=>q&&typeof q==='object'&&!Array.isArray(q)&&['fixed','min','adult','child','low','high'].every(k=>Object.hasOwn(q,k))&&Object.keys(q).every(k=>['fixed','min','adult','extraAdult','child','low','high','deposit','mid'].includes(k)))&&Array.isArray(data.groups)&&data.groups.every(g=>own(g,['n','adults','ages','p'])),'기준에 필요한 숫자·나이 가정 이외 항목은 넣을 수 없어요.');
  return capture(data,x.count,x.example,true);
 }
 export const readRevision=raw=>normalized(parseStrict(raw,limits.revision));
 export const fields=Object.freeze([
- ['fixed','세금·봉사료 포함 고정비','원'],['min','양가 합산 대인 보증','명'],['adult','세금·봉사료 포함 대인 식대','원'],
+ ['fixed','세금·봉사료 포함 고정비','원'],['min','양가 합산 대인 보증','명'],['adult','세금·봉사료 포함 대인 식대','원'],['extraAdult','보증 초과 대인 식대','원'],
  ['child','세금·봉사료 포함 소인 식대','원'],['low','소인 시작 (포함)','세'],['high','소인 끝 (포함)','세']
 ].map(Object.freeze));
 export function bridge(before,after,aligned){
@@ -70,7 +70,7 @@ const fmt=n=>n.toLocaleString('ko-KR');
 const number=(n,unit='원')=>fmt(n)+unit;
 const diff=n=>(n>0?'+':n<0?'−':'')+number(Math.abs(n));
 const win=d=>d===0?'두 홀 동일':(d<0?'A홀':'B홀')+' '+number(Math.abs(d))+' 낮음';
-const SCOPE='양가 합산 대인 보증 · 소인 별도 · 소인 시작 미만 무료 · 상한 초과 대인 · 초과 대인도 같은 단가 · 부가세·봉사료 포함 입력값';
+const SCOPE='양가 합산 대인 보증 · 소인 별도 · 소인 시작 미만 무료 · 상한 초과 대인 · 보증 초과 대인은 별도 단가(미입력 시 대인 단가) · 부가세·봉사료 포함 입력값';
 function row(values){
  return '<tr><th scope="row">'+values[0]+'</th>'+values.slice(1).map(s=>'<td>'+s+'</td>').join('')+'</tr>';
 }

@@ -35,9 +35,10 @@ export function validate(raw) {
     const fixed=natural(q.fixed,0,500000000,h+'고정비'),min=natural(q.min,0,600,h+'보증인원'),
       adult=natural(q.adult,1,1000000,h+'대인 단가'),child=natural(q.child,0,1000000,h+'소인 단가'),
       low=natural(q.low,0,19,h+'소인 시작'), high=natural(q.high,0,19,h+'소인 끝'),
-      deposit=natural(q.deposit??0,0,500000000,h+'계약금'),mid=natural(q.mid??0,0,500000000,h+'중도금');
+      deposit=natural(q.deposit??0,0,500000000,h+'계약금'),mid=natural(q.mid??0,0,500000000,h+'중도금'),
+      extraAdult=(q.extraAdult==null||q.extraAdult==='')?adult:natural(q.extraAdult,0,1000000,h+'보증 초과 대인 단가');
     need(high>=low,h+'소인 끝 나이가 시작 나이보다 작아요.');
-    return {fixed,min,adult,child,low,high,deposit,mid};
+    return {fixed,min,adult,extraAdult,child,low,high,deposit,mid};
   });
   need(raw.groups.length<=LIMITS.groups,'행은 12개까지만 추가할 수 있어요.');
   const groups=raw.groups.map((g,i)=>{
@@ -59,9 +60,10 @@ function vector(v,g) {
   ])];
 }
 function invoice(v,a,c,head) {
-  const empty=Math.max(0,v.min-a), meal=(a+empty)*v.adult+c*v.child;
+  const empty=Math.max(0,v.min-a), extra=v.extraAdult??v.adult;
+  const meal=v.min*v.adult+Math.max(0,a-v.min)*extra+c*v.child;
   return {a,c,free:head-a-c,empty,meal,cost:v.fixed+meal,idle:empty*v.adult,
-    allAdult:v.fixed+Math.max(v.min,head)*v.adult};
+    allAdult:v.fixed+v.min*v.adult+Math.max(0,head-v.min)*extra};
 }
 function scene(d,v,count) {
   const totals=d.venues.map((q,i)=>invoice(q,v[2*i+1],v[2*i+2],v[0]));
@@ -155,14 +157,14 @@ export function ledger(input,res,count,demo=false) {
     ['확정 대인',d.base,'예산(0=미사용)',d.budget],
     ['행','묶음 수','묶음당 대인','아이 나이','참석률(%)','선택한 참석 묶음'],
     ...d.groups.map((g,i)=>[i+1,g.n,g.adults,g.ages?'나이 '+g.ages:'없음',g.p,count[i]]),
-    ['홀','고정비','보증','대인 단가','소인 단가','소인 시작','소인 끝','기대 총액','P10','P90','예산 초과','보증 미달 기대 비용','상대보다 비싼 부분의 기댓값'],
-    ...d.venues.map((q,i)=>['AB'[i],q.fixed,q.min,q.adult,q.child,q.low,q.high,
+    ['홀','고정비','보증','대인 단가','보증 초과 대인 단가','소인 단가','소인 시작','소인 끝','기대 총액','P10','P90','예산 초과','보증 미달 기대 비용','상대보다 비싼 부분의 기댓값'],
+    ...d.venues.map((q,i)=>['AB'[i],q.fixed,q.min,q.adult,q.extraAdult,q.child,q.low,q.high,
       ...['mean','p10','p90','over','idle','excess'].map(t=>res.halls[i][t]??'미사용')]),
     ['A 저렴','동일','B 저렴','전원 대인 대비 순위 변동','반대 홀 우위'],
     [...res.win,res.changed,res.reverse],
     ['선택한 상황','실제 대인','소인','무료','미달 대인','총액','전원 대인 가정'],
     ...c.totals.map((x,i)=>['AB'[i],x.a,x.c,x.free,x.empty,x.cost,x.allAdult]),
-    ['적용 범위','대인 보증·소인 별도·양가 합산·세금과 봉사료 포함 입력','실제 계약 확인 필요']
+    ['적용 범위','대인 보증·보증 초과 대인 별도 단가(미입력 시 대인 단가)·소인 별도·양가 합산·세금과 봉사료 포함 입력','실제 계약 확인 필요']
   ];
   return '\uFEFF'+lines.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
 }

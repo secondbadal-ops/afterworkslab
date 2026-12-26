@@ -6,7 +6,7 @@ const fmt=x=>x.toLocaleString('ko-KR'),won=x=>fmt(x)+'원';
 const less=d=>d===0?'같은 금액':(d<0?'A홀':'B홀')+'이 '+won(Math.abs(d))+' 저렴';
 const fields=[
   ['fixed','고정비 합계','대관료·필수 연출 등'],['min','대인 보증인원','두 집 합산'],['adult','대인 식대','1명당'],
-  ['child','소인 식대','1명당'],['low','소인 시작 나이','이 나이부터'],['high','소인 끝 나이','이 나이까지'],
+  ['extraAdult','보증 초과 대인 식대','비우면 대인 식대와 같음'],['child','소인 식대','1명당'],['low','소인 시작 나이','이 나이부터'],['high','소인 끝 나이','이 나이까지'],
   ['deposit','계약금','총액에 포함된 선납'],['mid','중도금','총액에 포함된 선납']
 ];
 const numeric=(label,attr,placeholder='')=>'<input type="text" inputmode="numeric" maxlength="16" autocomplete="off" aria-label="'+label+'" '+attr+' placeholder="'+placeholder+'">';
@@ -24,7 +24,7 @@ const rev=bindRevision({byId:$,getCurrent:()=>res?{form,count,example:exampleOri
 function read(){
   return validate({
     base:number('base'),budget:$('budget').value.trim()?number('budget'):0,
-    venues:[0,1].map(i=>Object.fromEntries(fields.map(([k])=>[k,number('q'+i+k)]))),
+    venues:[0,1].map(i=>Object.fromEntries(fields.map(([k])=>[k,k==='extraAdult'&&!$('q'+i+k).value.trim()?'':number('q'+i+k)]))),
     groups:[...$('groups').children].map((_,i)=>({
       n:number('g'+i+'n'),adults:number('g'+i+'adults'),ages:$('g'+i+'ages').value,p:number('g'+i+'p')
     }))
@@ -59,7 +59,7 @@ function fill(d,demo,fresh=false){
   isDemo=demo;exampleOrigin=demo;rev.invalidate(true);
   $('groups').replaceChildren();
   $('base').value=fresh?'':d.base;$('budget').value=!fresh&&d.budget?fmt(d.budget):'';
-  d.venues.forEach((q,i)=>fields.forEach(([k])=>$('q'+i+k).value=fresh?'':fmt(q[k])));
+  d.venues.forEach((q,i)=>fields.forEach(([k])=>$('q'+i+k).value=fresh?'':fmt(q[k]??q.adult)));
   if(!fresh)d.groups.forEach(add);
   labelRows();
   generated=null;$('backup').value='';$('saved').textContent='';
@@ -70,7 +70,7 @@ $('back').onclick=()=>{
   if(!previous)return;
   const saved=previous;previous=null;$('back').hidden=true;
   fill(sample,false,true);
-  for(let i=18;i<saved.length;i+=4)add({n:1,adults:1,ages:'',p:100});
+  for(let i=fields.length*2+2;i<saved.length;i+=4)add({n:1,adults:1,ages:'',p:100});
   [...document.querySelectorAll('#price input,#base,#budget,#groups input')].forEach((e,i)=>e.value=saved[i]);
   isDemo=saved.demo;exampleOrigin=saved.exampleOrigin;calculate();
 };
@@ -182,7 +182,7 @@ function paint(k){
       ['식대 (원)',fmt(a.meal),fmt(b.meal)],['고정비 (원)',...form.venues.map(q=>fmt(q.fixed))],['합계 (원)',fmt(a.cost),fmt(b.cost)],['선납 합계 (원)',...form.venues.map(q=>fmt((q.deposit||0)+(q.mid||0)))],['예상 잔금 (원)',...[a,b].map((x,i)=>{const pre=(form.venues[i].deposit||0)+(form.venues[i].mid||0);return x.cost>=pre?fmt(x.cost-pre):'선납이 총액 초과 — 계약 조건 재확인'})]]);
   $('questions').innerHTML=form.venues.map((q,i)=>{
     const x=c.totals[i];
-    return '<p><b>'+('AB'[i])+'홀</b> · '+q.low+'~'+q.high+'세를 소인으로, 그 미만은 무료로 보면 될까요? 대인 '+x.a+'명, 소인 '+x.c+'명, 무료 '+x.free+'명일 때 양가 합산 대인 보증 '+q.min+'명에 소인은 별도인가요? 필수 비용과 세금·봉사료 포함 '+won(x.cost)+'이 맞나요? 좌석 수와 초과 식대도 확인 부탁드립니다.</p>'
+    return '<p><b>'+('AB'[i])+'홀</b> · '+q.low+'~'+q.high+'세를 소인으로, 그 미만은 무료로 보면 될까요? 대인 '+x.a+'명, 소인 '+x.c+'명, 무료 '+x.free+'명일 때 양가 합산 대인 보증 '+q.min+'명에 소인은 별도인가요? 필수 비용과 세금·봉사료 포함 '+won(x.cost)+'이 맞나요? 보증 초과 대인 식대와 좌석 수도 확인 부탁드립니다.</p>'
   }).join('');
 }
 $('export').onclick=()=>{
