@@ -4,10 +4,10 @@ import {saveAnchor,restoreAnchor,measure,brief,view} from './approval.mjs';
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ko-KR')+'원',num=n=>n.toLocaleString('ko-KR');
 const names={A:'A 단독',B:'B 단독',AB:'A+B 분할'}, modes=x=>x.ties.map(k=>names[k]).join(' · ');
-const cFields=['basis','tax','start','end','min','prev','fixed','jeju','island','back','rates'];
+const cFields=['basis','tax','start','end','min','prev','fixed','switch','jeju','island','back','rates'];
 const card=(tag)=>{
   const input=(id,label,values)=>'<label>'+label+(values?'<select id="'+tag+id+'">'+values.map(x=>'<option value="'+x+'">'+(x||'선택')+'</option>').join('')+'</select>':'<input type="text" id="'+tag+id+'" '+(['start','end'].includes(id)?'placeholder="YYYY-MM" maxlength="7"':'inputmode="numeric" maxlength="9"')+'>')+'</label>';
-  return '<section class="card '+tag.toLowerCase()+'" aria-label="계약 '+tag+'"><h3>계약 '+tag+'</h3><div class="pair">'+input('basis','실적 기준',['전월','당월'])+input('tax','부가세',['','포함','별도'])+input('start','시작월')+input('end','종료월')+input('min','문턱 (발송 건)')+input('prev','시작 전월 발송 건')+input('fixed','월 고정비 (원)')+input('back','회수 가산 / 건')+input('jeju','제주 가산 / 건')+input('island','도서 가산 / 건')+'</div><label>최대cm, 최대kg, 기본원, 충족원<textarea id="'+tag+'rates" rows="5" wrap="off" spellcheck="false"></textarea></label><div class="hint">작은 규격부터 한 줄씩 · 예: 80,2,2600,2300</div></section>'
+  return '<section class="card '+tag.toLowerCase()+'" aria-label="계약 '+tag+'"><h3>계약 '+tag+'</h3><div class="pair">'+input('basis','실적 기준',['전월','당월'])+input('tax','부가세',['','포함','별도'])+input('start','시작월')+input('end','종료월')+input('min','문턱 (발송 건)')+input('prev','시작 전월 발송 건')+input('fixed','월 고정비 (원)')+input('switch','일회성 전환비 (원, 해지·이전)')+input('back','회수 가산 / 건')+input('jeju','제주 가산 / 건')+input('island','도서 가산 / 건')+'</div><label>최대cm, 최대kg, 기본원, 충족원<textarea id="'+tag+'rates" rows="5" wrap="off" spellcheck="false"></textarea></label><div class="hint">작은 규격부터 한 줄씩 · 예: 80,2,2600,2300</div></section>'
 };
 $('#cards').innerHTML=card('A')+card('B');
 let raw,data,out,selected,example=true,training=true,approval=null,approvalRef=null;

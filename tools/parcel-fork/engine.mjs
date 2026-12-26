@@ -61,7 +61,7 @@ export function parse(d){
     if(start>idx[0]||end<idx.at(-1))fail(n+'유효기간에 물량표 전체가 포함되어야 해요. 만료되거나 누락된 달을 확인하세요.');
     const money=(x,name,h=1000000)=>numeric(card[x],n+name,0,h);
     const min=money('min','할인 문턱',10000000),prev=(basis==='당월'||min===0)&&card.prev===''?0:money('prev','직전 월 발송',10000000);
-    const fixed=money('fixed','월 고정비',100000000),jeju=money('jeju','제주 가산'),island=money('island','도서 가산'),back=money('back','회수 가산');
+    const fixed=money('fixed','월 고정비',100000000),switchFee=card.switch===undefined?0:money('switch','일회성 전환비',100000000),jeju=money('jeju','제주 가산'),island=money('island','도서 가산'),back=money('back','회수 가산');
     const rates=[];
     lines(card.rates,RATES,15,n+'단가표',([cm,kg,base,discount],label)=>{
       const mm=numeric(cm,label+' 최대cm',1,10000,1),g=numeric(kg,label+' 최대kg',1,500000,3);
@@ -71,7 +71,7 @@ export function parse(d){
       if(q>b)fail(label+' 충족 운임이 기본 운임보다 높아요. 할증형 계약은 지원하지 않아요.');
       rates.push({mm,g,b,q})
     });
-    return {tag,basis,tax,min,prev,fixed,jeju,island,back,rates,start,end}
+    return {tag,basis,tax,min,prev,fixed,switchFee,switchKnown:card.switch!==undefined,jeju,island,back,rates,start,end}
   });
   if(cards[0].tax!==cards[1].tax)fail('부가세 포함/별도가 달라요. 두 견적의 기준을 통일하세요.');
   if(d.checked!==true)fail('견적 유효기간과 가산·고정비, 적용 방식을 확인해 주세요. 모르는 금액을 0으로 두지 마세요.');
@@ -130,20 +130,24 @@ export function solve(data,mode,greedy=false){
   const seed=Number(cards[0].prev>=cards[0].min)+2*Number(cards[1].prev>=cards[1].min);
   let states=new Map([[seed,{cost:0,path:[]}]]);
   let visited=0;
+  let firstMonth=true;
   for(const month of months){
     const result=new Map();
     for(const [from,prior] of states)for(let to=0;to<4;to++){
       const plan=stage(month,cards,mode,from,to);
       if(!plan)continue;
       visited++;
-      const cost=prior.cost+plan.cost;
+      const switchCost=firstMonth?cards.reduce((t,c)=>t+(mode.includes(c.tag)?c.switchFee:0),0):0;
+      if(firstMonth)plan.switchCost=switchCost;
+      const cost=prior.cost+plan.cost+switchCost;
       if(!result.has(to)||cost<result.get(to).cost)result.set(to,{cost,path:prior.path.concat(plan)})
     }
     if(!result.size){
       const invalid=month.rows.filter(r=>!cards.some(c=>mode.includes(c.tag)&&price(r,c,false))).map(r=>r.id);
       return {mode,cost:null,reason:month.month+' '+invalid.slice(0,3).join(', ')+(invalid.length>3?' 외 '+(invalid.length-3)+'건':'')+' · 지정 또는 규격 불가'}
     }
-    states=greedy?new Map([[...result.entries()].sort((a,b)=>a[1].cost-b[1].cost)[0]]):result
+    states=greedy?new Map([[...result.entries()].sort((a,b)=>a[1].cost-b[1].cost)[0]]):result;
+    firstMonth=false
   }
   return {mode,visited,...[...states.values()].sort((a,b)=>a.cost-b.cost)[0]}
 }
@@ -173,11 +177,11 @@ export function exportLines(data,plan){
   return csv(rows)
 }
 export function exportSummary(data,plan){
-  const rows=[['월','비교안','부가세','계약','기준','기준발송건','문턱','충족운임','발송건','회수건','규격운임','지역가산','회수가산','월고정비','합계원']];
+  const rows=[['월','비교안','부가세','계약','기준','기준발송건','문턱','충족운임','발송건','회수건','규격운임','지역가산','회수가산','월고정비','일회성전환비','합계원']];
   plan.path.forEach((step,k)=>step.side.forEach((s,i)=>{
     if(!s.enabled)return;const c=data.cards[i];
     const count=c.basis==='당월'?s.out:k?plan.path[k-1].side[i].out:c.prev;
-    rows.push([step.month,plan.mode,c.tax,c.tag,c.basis,count,c.min,s.qualified?'예':'아니오',s.out,s.returns,s.base,s.zone,s.back,s.fixed,s.cost])
+    rows.push([step.month,plan.mode,c.tax,c.tag,c.basis,count,c.min,s.qualified?'예':'아니오',s.out,s.returns,s.base,s.zone,s.back,s.fixed,k===0?(c.switchKnown?c.switchFee:'미포함'):0,s.cost+(k===0&&c.switchKnown?c.switchFee:0)])
   }));return csv(rows)
 }
 
