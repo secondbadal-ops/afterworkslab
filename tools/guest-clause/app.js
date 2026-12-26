@@ -70,7 +70,7 @@ $('back').onclick=()=>{
   if(!previous)return;
   const saved=previous;previous=null;$('back').hidden=true;
   fill(sample,false,true);
-  for(let i=14;i<saved.length;i+=4)add({n:1,adults:1,ages:'',p:100});
+  for(let i=18;i<saved.length;i+=4)add({n:1,adults:1,ages:'',p:100});
   [...document.querySelectorAll('#price input,#base,#budget,#groups input')].forEach((e,i)=>e.value=saved[i]);
   isDemo=saved.demo;exampleOrigin=saved.exampleOrigin;calculate();
 };
