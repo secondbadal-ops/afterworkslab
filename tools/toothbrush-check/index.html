@@ -183,7 +183,9 @@ function findModels(q,brandSel){
     return norm(m.series).indexOf(nq)>=0 || norm(m.brand+m.model).indexOf(nq)>=0;
   });
 }
+var confirmedModel=null;
 function showResult(m){
+  confirmedModel=m;
   var r=document.getElementById("result");
   var unconf=m.unverified||(m.note&&m.note.indexOf("미확인")>=0);
   var badge=unconf?'<span class="badge warn">확인 중 — 일부 정보 미확인, 구매 전 확인 필요</span>':'<span class="badge">호환 대조 완료</span>';
@@ -219,6 +221,7 @@ document.getElementById("check").addEventListener("submit",function(e){
   var q=document.getElementById("model").value.trim();
   var brand=document.getElementById("brand").value;
   var hits=findModels(q,brand);
+  confirmedModel=null;
   document.getElementById("buyBox").innerHTML="";
   var r=document.getElementById("result");
   if(hits.length===1){ showResult(hits[0]); return; }
@@ -277,12 +280,11 @@ function downloadIcs(){
   function pad(n){return (n<10?"0":"")+n;}
   function fmt(x){return x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate());}
   var end=new Date(d); end.setDate(end.getDate()+1);
-  var brand=(document.getElementById("brand")||{}).value||"";
-  var model=((document.getElementById("model")||{}).value||"").trim();
   var path=""; var label="전동칫솔모";
-  if(brand==="오랄비" && /iO/i.test(model)){path="oral-b-io/";label="오랄비 iO 칫솔모";}
-  else if(brand==="오랄비"){path="oral-b-eb/";label="오랄비 일반형 칫솔모";}
-  else if(brand==="필립스"){path="philips-sonicare/";label="필립스 소닉케어 칫솔모";}
+  var cm=confirmedModel;
+  if(cm&&cm.brand==="오랄비"&&cm.series==="iO"){path="oral-b-io/";label="오랄비 iO 칫솔모";}
+  else if(cm&&cm.brand==="오랄비"&&cm.series==="일반형 회전식"){path="oral-b-eb/";label="오랄비 일반형 칫솔모";}
+  else if(cm&&cm.brand==="필립스"){path="philips-sonicare/";label="필립스 소닉케어 칫솔모";}
   var url="https://afterworkslab.com/tools/toothbrush-check/"+path+"?utm_source=calendar&utm_medium=reminder&utm_campaign=toothbrush_replacement";
   var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AfterworkLab//toothbrush-check//KO","BEGIN:VEVENT",
     "UID:toothbrush-"+fmt(d)+"-"+Date.now()+"@afterworkslab.com",
