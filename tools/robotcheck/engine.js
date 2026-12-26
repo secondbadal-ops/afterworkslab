@@ -117,15 +117,15 @@ function receipt(r){
 // Minimise delivered cost for one part. Separate fee once per chosen listing; overage, then pack count break ties.
 function plan(target,offers){
   const ok=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
-  if(!ok(target,1,200)||!Array.isArray(offers)||offers.length<1||offers.length>5||!offers.every(o=>ok(o.size,1,100)&&ok(o.price,1,10000000)&&ok(o.fee,0,10000000)&&(o.freeAt==null||ok(o.freeAt,0,10000000))))throw Error('필요량 1~200매, 묶음 1~100매, 가격 1~1천만 원, 배송비 0~1천만 원으로 입력하세요.');
+  if(!ok(target,1,200)||!Array.isArray(offers)||offers.length<1||offers.length>5||!offers.every(o=>ok(o.size,1,100)&&ok(o.price,1,10000000)&&ok(o.fee,0,10000000)&&(o.freeAt==null||ok(o.freeAt,0,10000000))&&(o.maxPacks==null||ok(o.maxPacks,0,1000))))throw Error('필요량 1~200매, 묶음 1~100매, 가격 1~1천만 원, 배송비 0~1천만 원으로 입력하세요.');
   const better=(a,b)=>!b||a.cost<b.cost||a.cost===b.cost&&(a.count<b.count||a.count===b.count&&a.packs<b.packs);
   let dp=[{cost:0,count:0,packs:0,picks:Array(offers.length).fill(0)}];
-  offers.forEach(({size,price,fee,freeAt},i)=>{
+  offers.forEach(({size,price,fee,freeAt,maxPacks},i)=>{
     const next=dp.slice();
     dp.forEach(base=>{
-      const cap=Math.max(1,Math.ceil((target-base.count)/size));
+      const cap=Math.min(maxPacks==null?Infinity:maxPacks,Math.max(1,Math.ceil((target-base.count)/size)));
       const ns=new Set();for(let n=1;n<=cap;n++)ns.add(n);
-      if(freeAt>0)ns.add(Math.ceil(freeAt/price));
+      if(freeAt>0&&Math.ceil(freeAt/price)<= (maxPacks==null?Infinity:maxPacks))ns.add(Math.ceil(freeAt/price));
       for(const n of ns){
         const sub=price*n,ship=freeAt!=null&&sub>=freeAt?0:fee;
         const x={cost:base.cost+sub+ship,count:base.count+size*n,packs:base.packs+n,picks:[...base.picks]};

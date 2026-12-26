@@ -155,14 +155,14 @@ function relabel(){
   $('plan').replaceChildren();$('more').disabled=offers.children.length>=5;
   [...offers.children].forEach((r,i)=>{
     const key='ABCDE'[i];r.firstChild.textContent=key;r.lastChild.disabled=offers.children.length<=1;r.lastChild.setAttribute('aria-label',key+' 옵션 삭제');
-    [...r.querySelectorAll('input')].forEach((n,j)=>n.setAttribute('aria-label',key+' '+['묶음 매수','팩 가격','배송비','무료배송 기준 금액'][j]));
+    [...r.querySelectorAll('input')].forEach((n,j)=>n.setAttribute('aria-label',key+' '+['묶음 매수','팩 가격','배송비','무료배송 기준 금액','최대 구매 팩 수'][j]));
   });
 }
-function addOffer(arr=['','',0,'']){
-  arr=[arr[0]??'',arr[1]??'',arr[2]??0,arr[3]??''];
+function addOffer(arr=['','',0,'','']){
+  arr=[arr[0]??'',arr[1]??'',arr[2]??0,arr[3]??'',arr[4]??''];
   const wrap=node('div','offer',el('b',''));
   arr.forEach((v,i)=>{
-    const n=el('input');n.type='number';n.inputMode='numeric';n.required=i<3;n.min=i>=2?0:1;if(i===3)n.placeholder='선택';n.max=i===0?100:10000000;n.value=v;wrap.append(n);
+    const n=el('input');n.type='number';n.inputMode='numeric';n.required=i<3;n.min=i>=2?0:1;if(i>=3)n.placeholder='선택';n.max=i===0?100:i===4?1000:10000000;n.value=v;wrap.append(n);
   });
   wrap.append(btn('×',()=>{wrap.remove();relabel();},'remove'));offers.append(wrap);relabel();
 }
@@ -176,14 +176,14 @@ const won=n=>n.toLocaleString('ko-KR')+'원';
 $('shop').onsubmit=e=>{
   e.preventDefault();if(!active||$('costbox').hidden)return;
   const need=Number($('need').value);
-  const items=[...offers.children].map(r=>{const v=[...r.querySelectorAll('input')];return {size:Number(v[0].value),price:Number(v[1].value),fee:Number(v[2].value),freeAt:v[3].value===''?null:Number(v[3].value)};});
-  const plan=E.plan(need,items);
-  const singleCost=o=>{const ns=new Set([Math.ceil(need/o.size)]);if(o.freeAt>0)ns.add(Math.ceil(o.freeAt/o.price));return Math.min(...[...ns].map(n=>{const sub=o.price*n;return sub+(o.freeAt!=null&&sub>=o.freeAt?0:o.fee);}));};
+  const items=[...offers.children].map(r=>{const v=[...r.querySelectorAll('input')];return {size:Number(v[0].value),price:Number(v[1].value),fee:Number(v[2].value),freeAt:v[3].value===''?null:Number(v[3].value),maxPacks:v[4].value===''?null:Number(v[4].value)};});
+  let plan;try{plan=E.plan(need,items);}catch(err){$('plan').replaceChildren(el('div',err.message));return;}if(!plan){$('plan').replaceChildren(el('div','최대 구매 수량으로는 필요량을 채울 수 없어요.'));return;}
+  const singleCost=o=>{const cap=o.maxPacks==null?Infinity:o.maxPacks;const ns=new Set();const base=Math.ceil(need/o.size);if(base<=cap)ns.add(base);if(o.freeAt>0&&Math.ceil(o.freeAt/o.price)<=cap)ns.add(Math.ceil(o.freeAt/o.price));return ns.size?Math.min(...[...ns].map(n=>{const sub=o.price*n;return sub+(o.freeAt!=null&&sub>=o.freeAt?0:o.fee);})):Infinity;};
   const minSingle=Math.min(...items.map(singleCost));
   const lines=plan.picks.map((n,i)=>n?'ABCDE'[i]+' '+items[i].size+'매 × '+n+'팩':'').filter(Boolean).join(' + ');
   const pricing='총 '+plan.count+'매 · 여분 '+(plan.count-need)+'매 · 장당 약 '+won(Math.round(plan.cost/plan.count));
   const info=plan.cost===minSingle?'한 옵션만으로도 최저 결제액을 맞출 수 있어요.':'가장 저렴한 단일 옵션보다 '+won(minSingle-plan.cost)+' 저렴해요.';
-  const details=items.map((o,i)=>{const n=plan.picks[i],sub=o.price*n,ship=n?(o.freeAt!=null&&sub>=o.freeAt?0:o.fee):o.fee;return 'ABCDE'[i]+' '+o.size+'매 '+won(o.price)+' + 배송비 '+won(ship)+(o.freeAt!=null?' (무료배송 기준 '+won(o.freeAt)+')':'');}).join('\n');
+  const details=items.map((o,i)=>{const n=plan.picks[i],sub=o.price*n,ship=n?(o.freeAt!=null&&sub>=o.freeAt?0:o.fee):o.fee;return 'ABCDE'[i]+' '+o.size+'매 '+won(o.price)+' + 배송비 '+won(ship)+(o.freeAt!=null?' (무료배송 기준 '+won(o.freeAt)+')':'')+(o.maxPacks!=null?' (최대 '+o.maxPacks+'팩)':'');}).join('\n');
   $('plan').replaceChildren(el('div',won(plan.cost),'money'),el('b',lines),el('div',pricing),el('div',info),
     btn('구매 메모',()=>memo([E.receipt(active),'','직접 입력한 가격 기준 · 필요 '+need+'매',details,lines+' = '+won(plan.cost),pricing,'옵션별 배송비 1회, 결제 전 옵션·쿠폰 확인'].join('\n'))));
 };
