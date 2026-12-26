@@ -261,6 +261,10 @@ function calcCost(){
   if(c) html+='<tr><td>호환'+(cMonths?' ('+cMonths+'개월)':' (주기 미입력)')+'</td><td>'+won(c/cPack*qty)+'</td><td class="big">'+(cMonths?won(cYear):'주기 확인 필요')+'</td></tr>'+(cMonths?'<tr><td>호환 첫 12개월 실제 결제</td><td colspan="2">'+cPacks+'팩 · '+won(cPacks*c)+' · 잔여 '+(cPacks*cPack-cNeed)+'개</td></tr>':'');
   html+='</table><p class="hint">소비 환산액은 팩 가격 ÷ 팩당 수량 × 필요 개수 × 12 ÷ 교체 개월 수입니다. 첫 12개월 실제 결제는 오늘 교체해 12개월 안에 필요한 수량을 팩 단위로 올림했습니다.</p>';
   if(g&&c&&cMonths){
+    var gPay=gPacks*g,cPay=cPacks*c;
+    if(gPay<cPay) html+='<p>첫 12개월 실제 결제액은 정품이 '+won(cPay-gPay)+' 적어요. (정품 '+won(gPay)+' vs 호환 '+won(cPay)+')</p>';
+    else if(cPay<gPay) html+='<p>첫 12개월 실제 결제액은 호환이 '+won(gPay-cPay)+' 적어요. (정품 '+won(gPay)+' vs 호환 '+won(cPay)+')</p>';
+    else html+='<p>첫 12개월 실제 결제액은 '+won(gPay)+'으로 같아요.</p>';
     if(gYear>cYear) html+='<p>호환 필터로 바꾸면 1년에 <span class="save">'+won(gYear-cYear)+'</span> 아낄 수 있어요.</p>';
     else if(cYear>gYear) html+='<p>교체 주기를 반영하면 오히려 정품이 1년에 <span class="save">'+won(cYear-gYear)+'</span> 저렴해요.</p>';
     else html+='<p>교체 주기를 반영한 1년 비용이 같아요.</p>';
