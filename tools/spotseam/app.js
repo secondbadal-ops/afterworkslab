@@ -1,7 +1,7 @@
 import {timeOf} from './wav.js'
 import {example} from './demo.js'
 const $=id=>document.getElementById(id)
-let files=[],demo=false,index=0,worker,report,wav,originalCues='',seq=0,preview=''
+let files=[],demo=false,index=0,worker,report,wav,originalCues='',seq=0,preview='',checklist=new Map(),checkKey=''
 const num=n=>n===null?'—':(Math.abs(n)<.05?'0.0':n.toFixed(1).replace('-','−'))
 const signed=n=>n===null?'—':(n>=.05?'+':'')+num(n)
 function el(tag,txt,cls){const t=document.createElement(tag);t.textContent=txt;if(cls)t.className=cls;return t}
@@ -33,7 +33,7 @@ function scan(group=false){
       if(w!==worker)return
       if(data.job==='error')return invalidate(data.message,true)
       if(data.job==='ready'){
-        report=data.report;wav=data.wav
+        report=data.report;wav=data.wav;recordCheck()
         $('notice').hidden=true;$('scan').disabled=false;index=0
         $('results').hidden=false;render();window.spotseamMeasure?.('spotseam_scan_complete',{source_type:demo?'demo':'local_wav',cue_count:report.actual.rows.length,ready:report.ready})
       }else if(data.job==='audio'&&data.sequence===seq){
@@ -60,6 +60,18 @@ $('settings').onsubmit=e=>{e.preventDefault();scan(Boolean(originalCues))}
 $('settings').oninput=e=>{if(e.target.type!=='file'){if(e.target.id==='marks'){$('back').hidden=true;originalCues=''}invalidate()}}
 $('reset').onclick=reset
 $('back').onclick=()=>{$('marks').value=originalCues;scan()}
+function recordCheck(){
+  const key=report.actual.rows.map(r=>r.ms).join(',')
+  if(!checkKey)checkKey=key
+  if(report.splitPlan?.groups?.length>1&&!originalCues){checkKey=key;checklist=new Map(report.splitPlan.groups.map((ms,i)=>[ms.join(','),{label:String.fromCharCode(65+i),ms,status:'pending'}]))}
+  else if(checklist.has(key))checklist.set(key,{...checklist.get(key),status:report.ready?'pass':'fail',gain:report.gain,peak:report.actual.ad.peak})
+}
+function renderChecklist(box){
+  if(!checklist.size)return
+  const done=[...checklist.values()].filter(x=>x.status==='pass').length
+  box.append(el('p','Split delivery checklist: '+done+' / '+checklist.size+' passed'+(done===checklist.size?' — all groups checked. Manual cues remain separate.':''),'tip'))
+  for(const x of checklist.values())box.append(el('p',x.label+' · '+x.ms.map(timeOf).join(', ')+' · '+(x.status==='pass'?'Pass':x.status==='fail'?'Fail':'Pending')+(x.gain!==undefined?' · gain '+signed(x.gain)+' dB · peak '+num(x.peak)+' dBFS':''),'tip'))
+}
 function render(){
   const {actual,original,ready,splitPlan,conforms,gain,review,rate,channels}=report
   $('source').textContent=(demo?'Demo · ':'')+rate/1000+' kHz · '+(channels===1?'mono':'stereo')
@@ -82,6 +94,7 @@ function render(){
       if(splitPlan.manual.length)box.append(el('p','No workable trim: '+splitPlan.manual.map(timeOf).join(', ')+'. Move those cues or remix the source.','tip'))
     }
   }
+  renderChecklist(box)
   $('rows').replaceChildren()
   actual.rows.forEach((row,i)=>{
     const btn=el('button','','row')
@@ -136,6 +149,7 @@ function save(blob,name){
 function handle(){
   return 'spotseam-'+(demo?'demo-':'')+report.actual.rows[0].ms+'ms-'+(report.gain<0?'minus':report.gain>0?'plus':'')+Math.abs(report.gain).toFixed(1)+'dB'
 }
+$('csv').onclick=()=>{if(!checklist.size)return;const rows=[['cue_time','group','gain_db','sample_peak_dbfs','status'],...[...checklist.values()].flatMap(x=>x.ms.map(ms=>[timeOf(ms),x.label,x.gain??'',x.peak??'',x.status]))];save(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv'}),'spotseam-checklist.csv')}
 $('json').onclick=()=>{if(report){window.spotseamMeasure?.('spotseam_export',{export_type:'json',source_type:demo?'demo':'local_wav'});save(new Blob([JSON.stringify({...report,demo},null,2)+'\n'],{type:'application/json'}),handle()+'.json')}}
 $('download').onclick=()=>{if(wav&&report?.ready){window.spotseamMeasure?.('spotseam_export',{export_type:'wav',source_type:demo?'demo':'local_wav'});save(wav,handle()+'.wav')}}
 reset()
