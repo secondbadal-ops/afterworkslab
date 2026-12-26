@@ -27,5 +27,9 @@ function resolveRef(from,ref){ref=ref.split(/[?#]/)[0];if(!ref||/^(https?:)?\/\/
 const seen=new Set();
 function checkJs(file,from){const key=file;if(seen.has(key))return;seen.add(key);if(!fs.existsSync(file)||fs.statSync(file).size===0){bad.push(from+' -> '+file+' missing/empty');return}const js=fs.readFileSync(file,'utf8');for(const m of js.matchAll(/(?:from\s*|import\s*)["'](\.[^"']+)["']/g)){const r=resolveRef(file,m[1]);if(r)checkJs(r,file)}}
 for(const c of consumables){for(const f of walk('tools/'+c).filter(x=>x.endsWith('.html'))){const s=fs.readFileSync(f,'utf8');for(const m of s.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)){const r=resolveRef(f,m[1]);if(r)checkJs(r,f)}}}
+
+const lgPairs={AGM75449901:'jKNYwntekm',AGM75450001:'jKQnPKHFUi',AGM30040101:'jLcjkwdks0',AGM30063801:'jLh6bQH28O'};
+const lgFiles={'tools/waterfilter-check/index.html':Object.keys(lgPairs),'tools/waterfilter-check/wd100aw/index.html':['AGM75449901','AGM75450001'],'tools/waterfilter-check/wd520acb/index.html':['AGM30040101','AGM30063801']};
+for(const [f,products] of Object.entries(lgFiles)){if(!fs.existsSync(f)){bad.push(f+' missing');continue}const s=fs.readFileSync(f,'utf8');const anchors=[...s.matchAll(/href=["']https:\/\/link\.coupang\.com\/a\/([A-Za-z0-9]+)["'][^>]*data-product=["'](AGM\d+)["']/g)].map(m=>[m[2],m[1]]);for(const product of products){const got=anchors.filter(a=>a[0]===product).map(a=>a[1]);if(got.length!==1||got[0]!==lgPairs[product])bad.push(f+' '+product+' expected '+lgPairs[product]+' got '+JSON.stringify(got))}for(const [product,id] of anchors){if(lgPairs[product]&&lgPairs[product]!==id)bad.push(f+' '+product+' wrong link '+id)}}
 if(bad.length){console.error('preflight FAIL',bad);process.exit(1)}
 console.log('preflight OK');
