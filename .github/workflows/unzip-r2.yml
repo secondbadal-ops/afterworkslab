@@ -22,7 +22,7 @@ jobs:
         run: |
           files=$(git status --porcelain --untracked-files=all | sed 's/^...//' | grep -E '\.(html|js|mjs)$' | grep -v '^checks/' || true)
           if [ -n "$files" ]; then node checks/deploy-preflight.mjs $files; fi      
-            - name: Commit extracted
+      - name: Commit extracted
         run: |
           
           git config user.name "muse-deploy"
