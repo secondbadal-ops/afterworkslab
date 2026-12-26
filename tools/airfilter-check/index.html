@@ -242,6 +242,7 @@ document.getElementById("check").addEventListener("submit",function(e){
   calcCost();
 });
 function calcCost(){
+  var box=document.getElementById("costResult");
   var g=+document.getElementById("genuinePrice").value||0;
   var c=+document.getElementById("compatPrice").value||0;
   var gMonths=Math.max(1,+document.getElementById("cycleMonths").value||9);
@@ -250,8 +251,7 @@ function calcCost(){
   var qty=Math.max(1,+document.getElementById("qty").value||1);
   var gPackRaw=document.getElementById("genuinePackQty").value,cPackRaw=document.getElementById("compatPackQty").value;
   var gPack=Number(gPackRaw),cPack=Number(cPackRaw);
-  if((g&&(!Number.isInteger(gPack)||gPack<1))||(c&&(!Number.isInteger(cPack)||cPack<1))){box.innerHTML="<p>팩당 구성 수량은 1 이상의 정수로 입력하세요.</p>";return;}
-  var box=document.getElementById("costResult");
+  if((g&&(!Number.isInteger(gPack)||gPack<1||gPack>20))||(c&&(!Number.isInteger(cPack)||cPack<1||cPack>20))){box.innerHTML="<p>팩당 구성 수량은 1~20의 정수로 입력하세요.</p>";return;}
   if(!g && !c){ box.innerHTML=""; return; }
   var gYear=g/gPack*qty*12/gMonths, cYear=cMonths?c/cPack*qty*12/cMonths:0;
   var gNeed=qty*Math.ceil(12/gMonths),cNeed=cMonths?qty*Math.ceil(12/cMonths):0;
