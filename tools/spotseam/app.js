@@ -1,7 +1,7 @@
 import {timeOf} from './wav.js'
 import {example} from './demo.js'
 const $=id=>document.getElementById(id)
-let files=[],demo=false,index=0,worker,report,wav,originalCues='',seq=0,preview='',checklist=new Map(),checkKey=''
+let files=[],demo=false,index=0,worker,report,wav,originalCues='',seq=0,preview='',checklist=new Map(),checkKey='',deliveryId=''
 const num=n=>n===null?'—':(Math.abs(n)<.05?'0.0':n.toFixed(1).replace('-','−'))
 const signed=n=>n===null?'—':(n>=.05?'+':'')+num(n)
 function el(tag,txt,cls){const t=document.createElement(tag);t.textContent=txt;if(cls)t.className=cls;return t}
@@ -17,7 +17,7 @@ function invalidate(msg='Settings changed. Check breaks again.',alert=false){
   $('player').pause();$('player').removeAttribute('src');$('player').load()
   if(preview)URL.revokeObjectURL(preview);preview=''
   $('results').hidden=true;$('notice').hidden=false;$('notice').textContent=msg;$('notice').className=alert?'bad':''
-  $('scan').disabled=false;report=wav=null;checklist=new Map();checkKey=''
+  $('scan').disabled=false;report=wav=null;checklist=new Map();checkKey='';deliveryId=''
 }
 function scan(group=false){
   if(!group){originalCues='';$('back').hidden=true}
@@ -33,7 +33,7 @@ function scan(group=false){
       if(w!==worker)return
       if(data.job==='error')return invalidate(data.message,true)
       if(data.job==='ready'){
-        report=data.report;wav=data.wav;recordCheck()
+        report=data.report;wav=data.wav;deliveryId=(globalThis.crypto?.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10)).replace(/-/g,'').slice(0,12);recordCheck()
         $('notice').hidden=true;$('scan').disabled=false;index=0
         $('results').hidden=false;render();window.spotseamMeasure?.('spotseam_scan_complete',{source_type:demo?'demo':'local_wav',cue_count:report.actual.rows.length,ready:report.ready})
       }else if(data.job==='audio'&&data.sequence===seq){
@@ -147,9 +147,9 @@ function save(blob,name){
   setTimeout(()=>URL.revokeObjectURL(u),60000)
 }
 function handle(){
-  return 'spotseam-'+(demo?'demo-':'')+report.actual.rows[0].ms+'ms-'+(report.gain<0?'minus':report.gain>0?'plus':'')+Math.abs(report.gain).toFixed(1)+'dB'
+  return 'spotseam-'+(demo?'demo-':'')+deliveryId+'-'+report.actual.rows[0].ms+'ms-'+(report.gain<0?'minus':report.gain>0?'plus':'')+Math.abs(report.gain).toFixed(1)+'dB'
 }
 $('csv').onclick=()=>{if(!checklist.size)return;const rows=[['cue_time','group','gain_db','sample_peak_dbfs','status'],...[...checklist.values()].flatMap(x=>x.ms.map(ms=>[timeOf(ms),x.label,x.gain??'',x.peak??'',x.status]))];save(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv'}),'spotseam-checklist.csv')}
-$('json').onclick=()=>{if(report){window.spotseamMeasure?.('spotseam_export',{export_type:'json',source_type:demo?'demo':'local_wav'});save(new Blob([JSON.stringify({...report,demo},null,2)+'\n'],{type:'application/json'}),handle()+'.json')}}
+$('json').onclick=()=>{if(report){window.spotseamMeasure?.('spotseam_export',{export_type:'json',source_type:demo?'demo':'local_wav'});save(new Blob([JSON.stringify({...report,demo,delivery_id:deliveryId,wav_filename:report.ready?handle()+'.wav':null,checklist:[...checklist.values()].map(x=>({group:x.label,cues:x.ms.map(timeOf),status:x.status,gain_db:x.gain??null,sample_peak_dbfs:x.peak??null}))},null,2)+'\n'],{type:'application/json'}),handle()+'.json')}}
 $('download').onclick=()=>{if(wav&&report?.ready){window.spotseamMeasure?.('spotseam_export',{export_type:'wav',source_type:demo?'demo':'local_wav'});save(wav,handle()+'.wav')}}
 reset()
