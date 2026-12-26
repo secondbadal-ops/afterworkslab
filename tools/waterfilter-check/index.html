@@ -88,7 +88,7 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 
 <form id="check" class="card" autocomplete="off">
 <label for="brand">브랜드</label>
-<select id="brand"><option value="">전체 브랜드</option><option>코웨이</option><option>LG</option><option>SK매직</option><option>쿠쿠</option><option>청호나이스</option><option>브리타</option></select>
+<select id="brand"><option value="">전체 브랜드</option></select>
 <label for="model">모델명</label>
 <input id="model" list="models" placeholder="예: CHP-7210N, WD100AW, CP-TS100" maxlength="60" spellcheck="false" required>
 <datalist id="models"></datalist>
@@ -148,6 +148,7 @@ function findModels(q,brand){
   });
 }
 var brandEl=document.getElementById("brand"),modelEl=document.getElementById("model"),listEl=document.getElementById("models");
+(function(){var seen={};MODELS.forEach(function(m){if(seen[m.brand])return;seen[m.brand]=1;var o=document.createElement("option");o.value=m.brand;o.textContent=m.brand;brandEl.appendChild(o);});})();
 function refreshList(){
   listEl.innerHTML="";
   MODELS.filter(function(m){return !brandEl.value||m.brand===brandEl.value;}).forEach(function(m){
