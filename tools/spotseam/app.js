@@ -17,7 +17,7 @@ function invalidate(msg='Settings changed. Check breaks again.',alert=false){
   $('player').pause();$('player').removeAttribute('src');$('player').load()
   if(preview)URL.revokeObjectURL(preview);preview=''
   $('results').hidden=true;$('notice').hidden=false;$('notice').textContent=msg;$('notice').className=alert?'bad':''
-  $('scan').disabled=false;report=wav=null
+  $('scan').disabled=false;report=wav=null;checklist=new Map();checkKey=''
 }
 function scan(group=false){
   if(!group){originalCues='';$('back').hidden=true}
