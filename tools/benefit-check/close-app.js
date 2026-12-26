@@ -41,7 +41,7 @@ export function bindClose({byId,create,save}){
      const tr=create('tr');parent.append(tr);add(tr,'th',row.date).setAttribute('scope','row');
      const info=add(tr,'td',statusNames[row.state]+(row.now&&formatFlags(row.now[10])?' · '+formatFlags(row.now[10]):''));
      if(baseline)add(info,'small','이전 A/B/C '+asof(row.previous));
-     add(info,'small','이번 A/B/C '+asof(row.now));
+     add(info,'small',row.state==='missing'?'세 자료 모두 없음 · 무거래 확인 또는 자료 재수집 필요':'이번 A/B/C '+asof(row.now));
      const state=add(tr,'td','');
      if(row.needs){
        const select=create('select');select.setAttribute('aria-label',row.date+' 검토 결과');

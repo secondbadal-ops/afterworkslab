@@ -8,7 +8,7 @@ export const outcomes=Object.freeze({
  check:'미확인', mapping:'원본·부호 확인', timing:'예정일 차이 확인', posting:'전표 수정 확인', explained:'범위 차이 확인', open:'미해결'
 });
 export const statusNames=Object.freeze({
- first:'첫 점검', new:'날짜 새로 포함', removed:'날짜 빠짐 · 범위 확인', same:'날짜 집계 동일', changed:'날짜 집계 변경', clearing:'표시가 사라짐 · 재확인'
+ first:'첫 점검', new:'날짜 새로 포함', removed:'날짜 빠짐 · 범위 확인', missing:'공통 누락일 · 미확인', same:'날짜 집계 동일', changed:'날짜 집계 변경', clearing:'표시가 사라짐 · 재확인'
 });
 function require(ok,msg){if(!ok)throw Error(msg)}
 const digits=(n,l,h)=>Number.isSafeInteger(n)&&n>=l&&n<=h;
@@ -66,11 +66,13 @@ export function compare(current,baseline=null){
    require(current.scope===baseline.scope&&current.month===baseline.month&&current.demo===baseline.demo&&String(current.signs)===String(baseline.signs),'점포 코드, 월, 예시 여부 또는 부호 기준이 달라요. 다른 범위를 비교하지 않습니다.');
  }
  const c=new Map(current.days.map(d=>[d[0],d])), b=new Map((baseline?.days??[]).map(d=>[d[0],d]));
- return [...new Set([...c.keys(),...b.keys()])].sort().map(date=>{
+ const [y,m]=current.month.split('-').map(Number),last=new Date(Date.UTC(y,m,0)).getUTCDate();
+ const all=Array.from({length:last},(_,i)=>current.month+'-'+String(i+1).padStart(2,'0'));
+ return [...new Set([...all,...b.keys()])].sort().map(date=>{
    const now=c.get(date),previous=b.get(date);
    const flag=Boolean(now?.[10]);
-   const state=!baseline?'first':!previous?'new':!now?'removed':JSON.stringify(now)===JSON.stringify(previous)?'same':previous[10]&&!flag?'clearing':'changed';
-   return {date,state,previous,now,needs:flag||!['first','same'].includes(state)};
+   const state=!now&&!previous?'missing':!baseline?'first':!previous?'new':!now?'removed':JSON.stringify(now)===JSON.stringify(previous)?'same':previous[10]&&!flag?'clearing':'changed';
+   return {date,state,previous,now,needs:state==='missing'||flag||!['first','same'].includes(state)};
  });
 }
 export function formatFlags(mask){
@@ -80,7 +82,7 @@ const values=d=>d?[...d.slice(1,4).map(v=>v??'자료 없음'),d[8],d[9]]:['—',
 export function reviewSheets(cur,baseline,decisions){
  const dates=compare(cur,baseline);
  const pending=dates.filter(x=>x.needs&&['check','open'].includes(decisions.get(x.date)??'check')).length;
- const summary=[['구분','내용'],['점포 코드',cur.scope],['월',cur.month],['종류',cur.demo?'합성 예시':'선택한 사내 자료'],['비교','같은 월의 날짜별 집계 신호만 비교 · 다른 주문이 같은 합으로 대체되면 알 수 없음'],['범위 확인','선택 자료의 날짜만 표시. 공통 누락과 실제 정산 입금은 판정하지 않음'],['검토 기록','사람이 선택한 이유의 기록이며 승인·결재·정산 확정은 아님'],['남은 건 (미확인·미해결)',pending],['주의','금액·날짜는 남습니다. 외부 공유하지 마세요.']];
+ const summary=[['구분','내용'],['점포 코드',cur.scope],['월',cur.month],['종류',cur.demo?'합성 예시':'선택한 사내 자료'],['비교','같은 월의 날짜별 집계 신호만 비교 · 다른 주문이 같은 합으로 대체되면 알 수 없음'],['범위 확인','선택 월 전체 날짜와 세 자료 날짜 합집합을 비교. 공통 누락일은 거래 없음으로 확정하지 않으며 실제 정산 입금은 판정하지 않음'],['검토 기록','사람이 선택한 이유의 기록이며 승인·결재·정산 확정은 아님'],['남은 건 (미확인·미해결)',pending],['주의','금액·날짜는 남습니다. 외부 공유하지 마세요.']];
  const rows=[['예정일','변화 유형','현재 표시','검토 기록','이전 일별','이전 상세','이전 전표','이전 양차이 합','이전 음차이 크기 합','이번 일별','이번 상세','이번 전표','이번 양차이 합','이번 음차이 크기 합','이전 행 수 A/B/C','이번 행 수 A/B/C']];
  for(const x of dates){
    const v=decisions.get(x.date)??'check';
