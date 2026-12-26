@@ -180,6 +180,8 @@ function renderResult(m){
     (["WD520ACB","WD520AWB"].includes(m.model) ? "<a class='cta' href='https://link.coupang.com/a/jLcjkwdks0' target='_blank' rel='sponsored nofollow noopener' data-product='AGM30040101' data-model='"+esc(m.model)+"' onclick=\"if(window.gtag)gtag('event','affiliate_click',{tool_id:'waterfilter-check',product:'AGM30040101',model:'"+esc(m.model)+"',placement:'result'})\">LG 정품 중금속9 흡착필터 AGM30040101 1개 쿠팡에서 보기 · 67,500원</a><p class='hint'>6개월 교체용 단품 1개입니다. 연간 표준 구성은 중금속9 2개와 바이러스 클리어 AGM30063801 1개예요. 배송비 3,000원 별도, 가격은 바뀔 수 있어요(2026-12-25 확인).</p>" : (["WD100AW","WD300AP","WU900AS"].includes(m.model) ? "<a class='cta' href='https://link.coupang.com/a/jKNYwntekm' target='_blank' rel='sponsored nofollow noopener' data-product='AGM75449901' data-model='"+esc(m.model)+"' onclick=\"if(window.gtag)gtag('event','affiliate_click',{tool_id:'waterfilter-check',product:'AGM75449901',model:'"+esc(m.model)+"',placement:'result'})\">LG 정품 중금속7 흡착필터 AGM75449901 1개 쿠팡에서 보기 · 46,500원</a><p class='hint'>6개월 교체용 1개입니다. 박테리아 멀티 AGM75450001과는 다른 필터예요. 가격은 바뀔 수 있어요(2026-12-25 확인).</p><a class='cta' href='https://link.coupang.com/a/jKQnPKHFUi' target='_blank' rel='sponsored nofollow noopener' data-product='AGM75450001' data-model='"+esc(m.model)+"' onclick=\"if(window.gtag)gtag('event','affiliate_click',{tool_id:'waterfilter-check',product:'AGM75450001',model:'"+esc(m.model)+"',placement:'result'})\">LG 정품 박테리아 멀티필터 AGM75450001 1개 쿠팡에서 보기 · 48,900원</a><p class='hint'>12개월 교체용 1개입니다. 중금속7 AGM75449901과는 다른 필터예요. 옵션에서 AGM75450001을 확인하세요.</p>" : (["RWP71411AABMF","RWP71411AAWMF","RWP71210AARAF"].includes(m.model) ? "<a class='cta' href='https://link.coupang.com/a/jKX3SORSEK' target='_blank' rel='sponsored nofollow noopener' data-product='HAF-HIN' data-model='"+esc(m.model)+"' onclick=\"if(window.gtag)gtag('event','affiliate_click',{tool_id:'waterfilter-check',product:'HAF-HIN',model:'"+esc(m.model)+"',placement:'result'})\">삼성 정품 비스포크 정수기 필터 HAF-HIN 4개 세트 쿠팡에서 보기 · 158,000원</a><p class='hint'>PRE1·PRE2·UF·POST 각 1개 세트입니다. 상품평 334개, 한 달간 100명 이상 구매 표시(2026-12-25 확인). 가격은 바뀔 수 있어요.</p>" : ((["큐브 온","큐브 쿨"].includes(m.model) ? "<a class='cta' href='https://link.coupang.com/a/jK3LCnfNkq' target='_blank' rel='sponsored nofollow noopener' data-product='BRITA_MAXTRA_PRO_LIMESCALE_EXPERT' data-model='"+esc(m.model)+"' onclick=\"if(window.gtag)gtag('event','affiliate_click',{tool_id:'waterfilter-check',product:'BRITA_MAXTRA_PRO_LIMESCALE_EXPERT',model:'"+esc(m.model)+"',placement:'result'})\">브리타 막스트라 프로 라임스케일 엑스퍼트 3개입 쿠팡에서 보기 · 25,900원</a><p class='hint'>큐브 기본 권장 필터입니다. 28일 또는 150L 기준 교체하세요. 가격은 바뀔 수 있어요(2026-12-25 확인).</p>" : (m.brand==="브리타" ? "<a class='cta' href='https://link.coupang.com/a/jKLWePTP2G' target='_blank' rel='sponsored nofollow noopener' data-product='BRITA_MAXTRA_PRO_PURE_PERFORMANCE' data-model='"+esc(m.model)+"' onclick=\"if(window.gtag)gtag('event','affiliate_click',{tool_id:'waterfilter-check',product:'BRITA_MAXTRA_PRO_PURE_PERFORMANCE',model:'"+esc(m.model)+"',placement:'result'})\">브리타 막스트라 프로 퓨어 퍼포먼스 3p×2개(총 6개) 쿠팡에서 보기 · 36,990원</a><p class='hint'>쿠팡 상품평 31,543개, 한 달간 7,000명 이상 구매 표시(2026-12-25 확인). 가격은 바뀔 수 있어요.</p><a class='cta' href='https://link.coupang.com/a/jK3LCnfNkq' target='_blank' rel='sponsored nofollow noopener' data-product='BRITA_MAXTRA_PRO_LIMESCALE_EXPERT' data-model='"+esc(m.model)+"' onclick=\"if(window.gtag)gtag('event','affiliate_click',{tool_id:'waterfilter-check',product:'BRITA_MAXTRA_PRO_LIMESCALE_EXPERT',model:'"+esc(m.model)+"',placement:'result'})\">석회질이 많은 물이면 라임스케일 엑스퍼트 3개입 보기 · 25,900원</a><p class='hint'>석회질 제거용 선택지입니다. 기본 퓨어 퍼포먼스와 다른 필터예요.</p>" : "<span class='cta'>구매 링크 준비 중</span>"))))));
   document.getElementById("genuinePrice").value="";
   document.getElementById("compatPrice").value=m.compat_set_price||"";
+  document.getElementById("genuineCap").value="";
+  document.getElementById("compatCap").value="";
   updateCost();
   if(window.gtag)gtag("event","waterfilter_judge",{brand:m.brand,model:m.model,page_path:location.pathname});
 }
@@ -192,6 +194,8 @@ document.getElementById("check").addEventListener("submit",function(e){
     current=null;
     document.getElementById("genuinePrice").value="";
     document.getElementById("compatPrice").value="";
+    document.getElementById("genuineCap").value="";
+    document.getElementById("compatCap").value="";
     updateCost();
     sec.innerHTML="<h2 style='margin-top:0'>후보가 "+hits.length+"개예요</h2><p class='hint'>본체 라벨의 모델명과 같은 것을 골라 주세요.</p>"+
       hits.map(function(m,i){return "<button type='button' class='cand' data-i='"+i+"'>"+esc(m.brand)+" "+esc(m.model)+" ("+esc(m.series)+")</button>";}).join("");
@@ -201,6 +205,8 @@ document.getElementById("check").addEventListener("submit",function(e){
   current=null;
   document.getElementById("genuinePrice").value="";
   document.getElementById("compatPrice").value="";
+  document.getElementById("genuineCap").value="";
+  document.getElementById("compatCap").value="";
   updateCost();
   sec.innerHTML="<h2 style='margin-top:0'>아직 등록되지 않은 모델이에요</h2><p>추측으로 맞는 필터를 알려드리지는 않습니다. 본체 앞면·측면 라벨이나 렌탈 계약서에서 모델명을 확인한 뒤, 브랜드와 모델명을 함께 검색해 보세요.</p><p class='search-term'>"+esc((brandEl.value?brandEl.value+" ":"")+modelEl.value+" 필터")+"</p>";
 });
@@ -210,8 +216,8 @@ function updateCost(){
   var g=+document.getElementById("genuinePrice").value||0;
   var c=+document.getElementById("compatPrice").value||0;
   var daily=+document.getElementById("dailyUse").value||0;
-  var gCap=+document.getElementById("genuineCap").value||0;
-  var cCap=+document.getElementById("compatCap").value||0;
+  var gCap=+document.getElementById("genuineCap").value;if(!(gCap>0)||!isFinite(gCap))gCap=0;
+  var cCap=+document.getElementById("compatCap").value;if(!(cCap>0)||!isFinite(cCap))cCap=0;
   var out=document.getElementById("costResult");
   var last=document.getElementById("lastDate").value;
   document.querySelectorAll("[data-next]").forEach(function(td){
