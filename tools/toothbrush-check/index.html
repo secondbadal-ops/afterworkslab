@@ -202,13 +202,13 @@ function showResult(m){
   var bb=document.getElementById("buyBox");
   if(m.series==="일반형 회전식"){
     bb.innerHTML='<p>오랄비 정품 크로스액션 EB50RX 6개입입니다. iO·펄소닉에는 맞지 않으니 계열을 먼저 확인하세요.</p>'
-      +'<p><a class="cta" href="https://link.coupang.com/a/jKBqFl7XGe" target="_blank" rel="sponsored nofollow noopener" data-product="EB50RX" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'EB50RX\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 크로스액션 6개입 보기</a></p>';
+      +'<p><a class="cta" href="https://link.coupang.com/a/jKBqFl7XGe" target="_blank" rel="sponsored nofollow noopener" data-product="EB50RX" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'EB50RX\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 크로스액션 6개입 보기</a></p>'<p><button type="button" class="primary" onclick="applyApprovedPrice(31910,6)">EB50RX 6개입 31,910원(12/25 확인가)을 가족 구매비 계산에 적용</button></p>';
   } else if(m.series==="iO"){
     bb.innerHTML='<p>오랄비 정품 iO 얼티밋 클린 화이트 4개입입니다. iO 전용이라 일반형 EB 칫솔모와는 다르고, 일반형 본체에는 맞지 않습니다.</p>'
-      +'<p><a class="cta" href="https://link.coupang.com/a/jKD9WtkVR6" target="_blank" rel="sponsored nofollow noopener" data-product="IO_ULTIMATE_CLEAN" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'IO_ULTIMATE_CLEAN\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 iO 얼티밋 클린 4개입 보기</a></p>';
+      +'<p><a class="cta" href="https://link.coupang.com/a/jKD9WtkVR6" target="_blank" rel="sponsored nofollow noopener" data-product="IO_ULTIMATE_CLEAN" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'IO_ULTIMATE_CLEAN\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 iO 얼티밋 클린 4개입 보기</a></p>'<p><button type="button" class="primary" onclick="applyApprovedPrice(33830,4)">iO 얼티밋 클린 4개입 33,830원(12/25 확인가)을 가족 구매비 계산에 적용</button></p>';
   } else if(m.series==="소닉케어 클릭온"){
     bb.innerHTML='<p>필립스 소닉케어 W2 옵티멀 화이트 정품 HX6064/14 화이트 4개입입니다. 클릭온 계열 전용이라 필립스 원·에센스·파워업에는 맞지 않습니다.</p>'
-      +'<p><a class="cta" href="https://link.coupang.com/a/jKGW7pFGGO" target="_blank" rel="sponsored nofollow noopener" data-product="HX6064/14" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'HX6064/14\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 W2 옵티멀 화이트 4개입 보기</a></p>';
+      +'<p><a class="cta" href="https://link.coupang.com/a/jKGW7pFGGO" target="_blank" rel="sponsored nofollow noopener" data-product="HX6064/14" data-model="'+esc(m.model)+'" onclick="if(window.gtag)gtag(\'event\',\'affiliate_click\',{tool_id:\'toothbrush-check\',product:\'HX6064/14\',model:\''+esc(m.model)+'\',placement:\'result\'})">쿠팡에서 정품 W2 옵티멀 화이트 4개입 보기</a></p>'<p><button type="button" class="primary" onclick="applyApprovedPrice(26100,4)">HX6064/14 4개입 26,100원(12/25 확인가)을 가족 구매비 계산에 적용</button></p>';
   } else {
     bb.innerHTML='<p>쿠팡에서 아래 검색어로 찾아보세요. 정품인지 호환품인지, 적용 모델이 맞는지 상품 표기를 꼭 확인하세요.</p>'
       +'<div class="search-term">'+esc(m.coupang_search)+'</div>'
@@ -239,6 +239,7 @@ document.getElementById("check").addEventListener("submit",function(e){
   r.innerHTML='<p class="big">아직 등록되지 않은 모델이에요.</p><p>추측해서 안내하지 않겠습니다. 본체나 구매 내역에서 모델명을 확인한 뒤 다시 검색해 보세요. 오랄비는 일반형인지 iO인지, 필립스는 클릭온인지부터 구분하면 오인 구매를 피할 수 있습니다.</p>';
   r.hidden=false;
 });
+function applyApprovedPrice(price,count){document.getElementById("genuineBundle").value=price;document.getElementById("genuineCount").value=count;calcCost();}
 function calcCost(){
   var famRaw=document.getElementById("familyCount").value.trim();
   var fam=Number(famRaw);
@@ -310,4 +311,4 @@ document.getElementById("modelTable").innerHTML='<table><tr><th>브랜드</th><t
   }).join("")
   +'</table>';
 </script>
-<nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9"><strong>소모품 맞나? 다른 도구</strong><br><a href="/tools/airfilter-check/">공기청정기 필터 맞나?</a> · <a href="/tools/waterfilter-check/">정수기 필터 맞나?</a> · <a href="/tools/capsule-check/">캡슐커피 호환 맞나?</a> · <a href="/tools/toothbrush-check/">전동칫솔모 맞나?</a> · <a href="/tools/robotcheck/">먼지봉투 맞나?</a> · <a href="/tools/blanket-check/">이불 맞나?</a> · <a href="/">홈</a></nav><script>function invalidateBuy(){confirmedModel=null;var r=document.getElementById("result");if(r)r.innerHTML="";var b=document.getElementById("buyBox");if(b)b.innerHTML='<div class="cta">모델 확인 후 검색어가 여기에 표시됩니다</div>';}var _m=document.getElementById("model");if(_m)_m.addEventListener("input",invalidateBuy);var _b=document.getElementById("brand");if(_b)_b.addEventListener("change",invalidateBuy);</script></body></html>
+<nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9"><strong>소모품 맞나? 다른 도구</strong><br><a href="/tools/airfilter-check/">공기청정기 필터 맞나?</a> · <a href="/tools/waterfilter-check/">정수기 필터 맞나?</a> · <a href="/tools/capsule-check/">캡슐커피 호환 맞나?</a> · <a href="/tools/toothbrush-check/">전동칫솔모 맞나?</a> · <a href="/tools/robotcheck/">먼지봉투 맞나?</a> · <a href="/tools/blanket-check/">이불 맞나?</a> · <a href="/">홈</a></nav><script>function invalidateBuy(){confirmedModel=null;var gb=document.getElementById('genuineBundle');if(gb)gb.value='';var gc=document.getElementById('genuineCount');if(gc)gc.value='';if(typeof calcCost==='function')calcCost();var r=document.getElementById("result");if(r)r.innerHTML="";var b=document.getElementById("buyBox");if(b)b.innerHTML='<div class="cta">모델 확인 후 검색어가 여기에 표시됩니다</div>';}var _m=document.getElementById("model");if(_m)_m.addEventListener("input",invalidateBuy);var _b=document.getElementById("brand");if(_b)_b.addEventListener("change",invalidateBuy);</script></body></html>
