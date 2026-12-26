@@ -12,18 +12,18 @@ function showFiles(){
     $('name'+j).title=files[j]?.name||''
   }
 }
-function invalidate(msg='Settings changed. Check breaks again.',alert=false){
+function invalidate(msg='Settings changed. Check breaks again.',alert=false,preserveChecklist=false){
   seq++;worker?.terminate();worker=null
   $('player').pause();$('player').removeAttribute('src');$('player').load()
   if(preview)URL.revokeObjectURL(preview);preview=''
   $('results').hidden=true;$('notice').hidden=false;$('notice').textContent=msg;$('notice').className=alert?'bad':''
-  $('scan').disabled=false;report=wav=null;checklist=new Map();checkKey='';deliveryId=''
+  $('scan').disabled=false;report=wav=null;if(!preserveChecklist){checklist=new Map();checkKey=''}deliveryId=''
 }
 function scan(group=false){
   if(!group){originalCues='';$('back').hidden=true}
   if(!files[0]||!files[1])return invalidate('Select the episode and the sponsor WAV. Demo and real sources are never combined.',true)
   if(!$('settings').reportValidity())return
-  invalidate('Checking both sides of each break…')
+  invalidate('Checking both sides of each break…',false,group&&checklist.size>0)
   $('scan').disabled=true
   const policy={ceiling:$('ceiling').valueAsNumber,target:$('target').value===''?null:Number($('target').value),limit:$('limit').valueAsNumber}
   try{
@@ -70,7 +70,7 @@ function renderChecklist(box){
   if(!checklist.size)return
   const done=[...checklist.values()].filter(x=>x.status==='pass').length
   box.append(el('p','Split delivery checklist: '+done+' / '+checklist.size+' passed'+(done===checklist.size?' — all groups checked. Manual cues remain separate.':''),'tip'))
-  for(const x of checklist.values())box.append(el('p',x.label+' · '+x.ms.map(timeOf).join(', ')+' · '+(x.status==='pass'?'Pass':x.status==='fail'?'Fail':'Pending')+(x.gain!==undefined?' · gain '+signed(x.gain)+' dB · peak '+num(x.peak)+' dBFS':''),'tip'))
+  for(const x of checklist.values()){box.append(el('p',x.label+' · '+x.ms.map(timeOf).join(', ')+' · '+(x.status==='pass'?'Pass':x.status==='fail'?'Fail':'Pending')+(x.gain!==undefined?' · gain '+signed(x.gain)+' dB · peak '+num(x.peak)+' dBFS':''),'tip'));if(originalCues){const b=el('button','Check '+x.label+' · '+x.ms.map(timeOf).join(', '),'secondary');b.onclick=()=>{$('marks').value=x.ms.map(timeOf).join(', ');scan(true)};box.append(b)}}
 }
 function render(){
   const {actual,original,ready,splitPlan,conforms,gain,review,rate,channels}=report
