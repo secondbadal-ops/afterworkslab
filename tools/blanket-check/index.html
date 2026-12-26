@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="퀸 침대 150×200cm에 더블 180×220, 퀸/킹 겸용 200×220, 퀸 커버형 200×230이 각각 몇 cm 덮이는지 판정합니다.">
+<meta name="theme-color" content="#f6f6f0"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>퀸 이불 사이즈 | 침대 150×200 규격 대조</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+<link rel="canonical" href="https://afterworkslab.com/tools/blanket-check/queen/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="이불 맞나?"><meta property="og:title" content="퀸 이불 사이즈 | 침대 150×200 규격 대조">
+<meta property="og:description" content="퀸 침대 150×200cm에 더블 180×220, 퀸/킹 겸용 200×220, 퀸 커버형 200×230이 각각 몇 cm 덮이는지 판정합니다.">
+<meta property="og:url" content="https://afterworkslab.com/tools/blanket-check/queen/"><meta property="og:image" content="https://afterworkslab.com/tools/blanket-check/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="이불 맞나? — 슈퍼싱글·싱글·퀸·킹 이불 사이즈 확인">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://afterworkslab.com/tools/blanket-check/queen/","name":"이불 맞나?","description":"퀸 침대 150×200cm에 더블 180×220, 퀸/킹 겸용 200×220, 퀸 커버형 200×230이 각각 몇 cm 덮이는지 판정합니다.","inLanguage":"ko-KR","isAccessibleForFree":true,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"KRW"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script>
+<script defer src="/tools/blanket-check/measurement.js"></script>
+</head>
+<body >
+<main>
+<h1>퀸 이불 사이즈</h1>
+<p class="lead">퀸 침대는 150×200cm로 브랜드 간 차이가 거의 없어요. 이불은 더블 180cm부터 퀸 커버형 200cm까지 폭이 갈리니 cm 대조가 필요해요.</p>
+<section class="card" aria-label="이불 사이즈 판정">
+<label for="bed">내 침대 규격</label>
+<select id="bed"></select>
+<p class="note" id="bedNote"></p>
+<div class="row"><div><label for="bedW">침대 폭 (cm)</label><input id="bedW" type="number" inputmode="decimal" min="50" max="300" step="0.5"></div>
+<div><label for="bedL">침대 길이 (cm)</label><input id="bedL" type="number" inputmode="decimal" min="50" max="300" step="0.5"></div></div>
+<div class="row"><div><label for="bedHeight">바닥부터 매트리스 윗면 높이 (cm, 선택)</label><input id="bedHeight" type="number" inputmode="decimal" min="5" max="150" step="0.5" placeholder="예: 45"></div></div>
+<label for="blanket">사려는 이불 표기</label>
+<select id="blanket"></select>
+<div class="row"><div><label for="blkW">이불 폭 (cm)</label><input id="blkW" type="number" inputmode="decimal" min="50" max="300" step="0.5"></div>
+<div><label for="blkL">이불 길이 (cm)</label><input id="blkL" type="number" inputmode="decimal" min="50" max="300" step="0.5"></div></div>
+<div class="row"><div><label for="shrinkW">가로 수축률 (%, 선택)</label><input id="shrinkW" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="제품 표기값"></div><div><label for="shrinkL">세로 수축률 (%, 선택)</label><input id="shrinkL" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="제품 표기값"></div></div>
+<p class="note">표기보다 숫자가 기준이에요. 상품 상세에 적힌 실측 cm가 있으면 그 숫자를 직접 넣어 보세요.</p>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>이불 표기별 대표 규격</h2><table><thead><tr><th scope="col">이불 표기</th><th scope="col">대표 규격</th><th scope="col">양쪽 드롭(한쪽)</th><th scope="col">판정</th></tr></thead><tbody>
+<tr><td>싱글(S) 커버형 대표값</td><td>150×200cm</td><td>0cm</td><td>짧아요</td></tr>
+<tr><td>슈퍼싱글(SS) 차렵 대표값</td><td>150×200cm</td><td>0cm</td><td>짧아요</td></tr>
+<tr><td>슈퍼싱글(SS) 커버형 대표값</td><td>160×210cm</td><td>5cm</td><td>짧아요</td></tr>
+<tr><td>더블(D) 커버형 대표값</td><td>180×220cm</td><td>15cm</td><td>딱 맞아요</td></tr>
+<tr><td>퀸/킹 겸용(Q/K) 차렵 대표값</td><td>200×220cm</td><td>25cm</td><td>넉넉해요</td></tr>
+<tr><td>퀸(Q) 커버형 대표값</td><td>200×230cm</td><td>25cm</td><td>넉넉해요</td></tr>
+<tr><td>킹(K) 커버형 대표값</td><td>220×240cm</td><td>35cm</td><td>넉넉해요</td></tr>
+</tbody></table><p>더블 이불 180cm 폭은 양쪽 15cm로 딱 맞는 수준, 퀸/킹 겸용 200cm 폭은 양쪽 25cm로 넉넉해요. 둘이 덮는다면 200cm 폭 쪽이 여유 있어요.</p>
+<section class="card" aria-label="규격별 이불 보기">
+<h2>규격별 이불 보기</h2>
+<p class="disclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<a class="affiliate-slot affiliate-slot--primary" data-affiliate="coupang" data-product="blanket-queen" href="https://link.coupang.com/a/jEJKNuOhrM" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 퀸 이불 보기 (새 창)</a> <a class="affiliate-slot affiliate-slot--secondary" data-affiliate="coupang" data-product="blanket-ss" href="https://link.coupang.com/a/jEJB89A3oa" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 슈퍼싱글 이불 보기 (새 창)</a> <a class="affiliate-slot affiliate-slot--secondary" data-affiliate="coupang" data-product="blanket-king" href="https://link.coupang.com/a/jEJTiDrp4S" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 킹 이불 보기 (새 창)</a>
+<p class="note">링크를 열기 전에 상품 상세의 실측 cm가 위 판정에 넣은 숫자와 같은지 확인하세요. 같은 SS·Q 표기라도 브랜드마다 cm가 다릅니다.</p>
+</section>
+<nav class="pages" aria-label="규격별 안내"><strong>규격별 안내</strong><br>
+<a href="/tools/blanket-check/">이불 사이즈 확인</a>
+<a href="/tools/blanket-check/super-single/">슈퍼싱글 이불 사이즈</a>
+<a href="/tools/blanket-check/single/">싱글 이불 사이즈</a>
+<a href="/tools/blanket-check/queen/" aria-current="page">퀸 이불 사이즈</a>
+<a href="/tools/blanket-check/king/">킹 이불 사이즈</a></nav>
+<footer>규격 대표값은 국내 침대·침구 브랜드 공개 규격을 대조해 정리했어요. 이불은 정해진 국가 규격이 없어 같은 표기라도 브랜드마다 cm가 다르고, 측정 오차 ±3~5cm를 안내하는 곳도 있습니다. 구매 전 상품 상세의 실측 cm를 확인하세요.<nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9">
+  <strong>Afterwork Lab 다른 도구</strong><br>
+  <a href="/">홈 — 업무 계산 도구 전체</a> ·
+  <a href="/tools/robotcheck/">먼지봉투 맞나? (로봇청소기 먼지봉투 호환)</a> ·
+  <a href="/tools/benefit-check/">스마트스토어 정산 맞추기</a> ·
+  <a href="/tools/guest-clause/">웨딩홀 견적 비교</a> ·
+  <a href="/tools/parcel-fork/">택배계약 나눠 쓰기</a> ·
+  <a href="/tools/roast-reserve/">로스트리저브 (원두 납품 생산계획)</a> ·
+  <a href="/tools/spotseam/">SpotSeam (팟캐스트 광고 LUFS 확인)</a> ·
+  <a href="/tools/blanket-check/">이불 맞나? (이불 사이즈 확인)</a>
+</nav>
+</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

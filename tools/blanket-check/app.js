@@ -3,7 +3,7 @@ import { AFFILIATE_OPTIONS } from './affiliate-options.js';
 
 const $ = id => document.getElementById(id);
 const bedSel = $('bed'), blkSel = $('blanket');
-const bedW = $('bedW'), bedL = $('bedL'), blkW = $('blkW'), blkL = $('blkL'), bedHeight = $('bedHeight');
+const bedW = $('bedW'), bedL = $('bedL'), blkW = $('blkW'), blkL = $('blkL'), bedHeight = $('bedHeight'), shrinkW = $('shrinkW'), shrinkL = $('shrinkL');
 const result = $('result');
 
 for (const b of BEDS) bedSel.add(new Option(`${b.label} · ${b.width}×${b.length}cm`, b.id));
@@ -20,6 +20,7 @@ function syncBed() {
   render();
 }
 function syncBlanket() {
+  if(shrinkW)shrinkW.value=''; if(shrinkL)shrinkL.value='';
   const blk = blanketById(blkSel.value);
   if (blk) { blkW.value = blk.width; blkL.value = blk.length; }
   render();
@@ -73,9 +74,20 @@ function render() {
     renderAffiliateOptions(bw, bl);
     const rot=judge(bw,bl,kl,kw);
     const rotText=kw===kl?'정사각형 이불이라 두 방향 결과가 같아요.':`90도 돌리면: ${rot.label}, 양옆 ${fmt(rot.dropEach)}cm씩, 발쪽 ${fmt(rot.footExtra)}cm. 무늬·방향성이 있는 이불은 돌려 덮을 수 있는지 별도로 확인하세요.`;
+    let shrinkText='';
+    const swRaw=shrinkW?shrinkW.value:'', slRaw=shrinkL?shrinkL.value:'';
+    if(swRaw!==''||slRaw!==''){
+      const sw=parseFloat(swRaw), sl=parseFloat(slRaw);
+      if(swRaw===''||slRaw===''||!isFinite(sw)||!isFinite(sl)||sw<0||sl<0||sw>50||sl>50){
+        shrinkText='<p>세탁 후 예상 치수는 가로·세로 수축률(0~50%)을 모두 넣으면 계산해요. 수축률은 제품 표기값을 쓰세요.</p>';
+      }else{
+        const aw=kw*(1-sw/100), al=kl*(1-sl/100), ar=judge(bw,bl,aw,al);
+        shrinkText=`<p>세탁 후 예상 치수 약 ${fmt(aw)}×${fmt(al)}cm: ${ar.label}, 양옆 ${fmt(ar.dropEach)}cm씩, 발쪽 ${fmt(ar.footExtra)}cm (예상치).</p>`;
+      }
+    }
     result.innerHTML =
       `<p class="verdict ${r.level}">${r.label}</p>` +
-      `<p>${dropText} ${footText}</p>` +
+      `<p>${dropText} ${footText}</p>` + shrinkText +
       `<p>${rotText}</p>` +
       `<p class="rec">이 침대에는 폭 ${rec.min}~${rec.max}cm 이불이 무난해요 (양쪽 드롭 15~25cm).</p>`;
   } catch (e) {
@@ -87,7 +99,7 @@ function render() {
 bedSel.addEventListener('change', syncBed);
 blkSel.addEventListener('change', syncBlanket);
 let judgeTimer;
-for (const el of [bedW, bedL, blkW, blkL, bedHeight].filter(Boolean)) el.addEventListener('input', () => {
+for (const el of [bedW, bedL, blkW, blkL, bedHeight, shrinkW, shrinkL].filter(Boolean)) el.addEventListener('input', () => {
   $('bedNote').textContent = '직접 입력한 실측 cm 기준으로 판정해요.';
   render();
   clearTimeout(judgeTimer);
