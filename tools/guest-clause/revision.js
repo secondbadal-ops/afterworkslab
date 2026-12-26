@@ -41,7 +41,7 @@ export function capture(data,count,sample,priceConfirmed){
 function normalized(x){
  need(own(x,['format','example','price','data','count'])&&x.format===VERSION&&x.price==='input-gross','이 도구에서 저장한 수정 기준 JSON만 열 수 있어요.');
  const {data}=x;
- need(own(data,['base','budget','venues','groups'])&&Array.isArray(data.venues)&&data.venues.every(q=>own(q,['fixed','min','adult','child','low','high']))&&Array.isArray(data.groups)&&data.groups.every(g=>own(g,['n','adults','ages','p'])),'기준에 필요한 숫자·나이 가정 이외 항목은 넣을 수 없어요.');
+ need(own(data,['base','budget','venues','groups'])&&Array.isArray(data.venues)&&data.venues.every(q=>own(q,['fixed','min','adult','child','low','high'])||own(q,['fixed','min','adult','child','low','high','deposit','mid']))&&Array.isArray(data.groups)&&data.groups.every(g=>own(g,['n','adults','ages','p'])),'기준에 필요한 숫자·나이 가정 이외 항목은 넣을 수 없어요.');
  return capture(data,x.count,x.example,true);
 }
 export const readRevision=raw=>normalized(parseStrict(raw,limits.revision));
