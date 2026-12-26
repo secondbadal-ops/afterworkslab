@@ -31,5 +31,10 @@ for(const c of consumables){for(const f of walk('tools/'+c).filter(x=>x.endsWith
 const lgPairs={AGM75449901:'jKNYwntekm',AGM75450001:'jKQnPKHFUi',AGM30040101:'jLcjkwdks0',AGM30063801:'jLh6bQH28O'};
 const lgFiles={'tools/waterfilter-check/index.html':Object.keys(lgPairs),'tools/waterfilter-check/wd100aw/index.html':['AGM75449901','AGM75450001'],'tools/waterfilter-check/wd520acb/index.html':['AGM30040101','AGM30063801']};
 for(const [f,products] of Object.entries(lgFiles)){if(!fs.existsSync(f)){bad.push(f+' missing');continue}const s=fs.readFileSync(f,'utf8');const anchors=[...s.matchAll(/href=["']https:\/\/link\.coupang\.com\/a\/([A-Za-z0-9]+)["'][^>]*data-product=["'](AGM\d+)["']/g)].map(m=>[m[2],m[1]]);for(const product of products){const got=anchors.filter(a=>a[0]===product).map(a=>a[1]);if(got.length!==1||got[0]!==lgPairs[product])bad.push(f+' '+product+' expected '+lgPairs[product]+' got '+JSON.stringify(got))}for(const [product,id] of anchors){if(lgPairs[product]&&lgPairs[product]!==id)bad.push(f+' '+product+' wrong link '+id)}}
+
+const capFile='tools/capsule-check/index.html';
+if(!fs.existsSync(capFile))bad.push(capFile+' missing');else{const s=fs.readFileSync(capFile,'utf8');
+ const need=[['fillCalc def',/function fillCalc\(/],['fillCalc 32200,50',/fillCalc\(32200,50\)/],['fillCalc 18530,30',/fillCalc\(18530,30\)/],['fillCalc 40000,40',/fillCalc\(40000,40\)/],['fillCalc 27940,40',/fillCalc\(27940,40\)/],['fillCalc 37410,54',/fillCalc\(37410,54\)/],['saveMachine',/saveMachine/],['deleteMachine',/deleteMachine/],['awl-capsule-machine',/awl-capsule-machine/],['trackOfferView def',/function trackOfferView\(/],['trackOfferView call',/trackOfferView\(\);/],['IntersectionObserver',/IntersectionObserver/],['affiliate_offer_view',/affiliate_offer_view/],['candSys',/candSys/],['candVerdict',/candVerdict/],['cand change',/candSys'\);if\(!sel\)return;sel\.addEventListener\('change'/]];
+ for(const [n,re] of need)if(!re.test(s))bad.push(capFile+' capsule feature missing '+n);}
 if(bad.length){console.error('preflight FAIL',bad);process.exit(1)}
 console.log('preflight OK');
