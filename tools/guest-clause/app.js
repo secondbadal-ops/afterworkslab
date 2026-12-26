@@ -53,14 +53,14 @@ function labelRows(){
   $('more').disabled=$('groups').children.length>=12;
 }
 function snapshot(){
-  previous=[...document.querySelectorAll('#price input,#base,#budget,#groups input')].map(el=>el.value);
+  previous=[...document.querySelectorAll('#price input,#base,#budget,#groups input')].map(el=>el.type==='checkbox'?el.checked:el.value);
   previous.demo=isDemo;previous.exampleOrigin=exampleOrigin;$('back').hidden=false;
 }
 function fill(d,demo,fresh=false){
   isDemo=demo;exampleOrigin=demo;rev.invalidate(true);
   $('groups').replaceChildren();
   $('base').value=fresh?'':d.base;$('budget').value=!fresh&&d.budget?fmt(d.budget):'';
-  d.venues.forEach((q,i)=>fields.forEach(([k])=>$('q'+i+k).value=fresh?'':fmt(q[k]??q.adult)));
+  d.venues.forEach((q,i)=>{fields.forEach(([k])=>$('q'+i+k).value=fresh?'':fmt(q[k]??q.adult));$('q'+i+'countChild').checked=!fresh&&q.countChild===true});
   if(!fresh)d.groups.forEach(add);
   labelRows();
   generated=null;$('backup').value='';$('saved').textContent='';
@@ -71,8 +71,8 @@ $('back').onclick=()=>{
   if(!previous)return;
   const saved=previous;previous=null;$('back').hidden=true;
   fill(sample,false,true);
-  for(let i=fields.length*2+2;i<saved.length;i+=4)add({n:1,adults:1,ages:'',p:100});
-  [...document.querySelectorAll('#price input,#base,#budget,#groups input')].forEach((e,i)=>e.value=saved[i]);
+  for(let i=fields.length*2+4;i<saved.length;i+=4)add({n:1,adults:1,ages:'',p:100});
+  [...document.querySelectorAll('#price input,#base,#budget,#groups input')].forEach((e,i)=>{if(e.type==='checkbox')e.checked=saved[i]===true;else e.value=saved[i]});
   isDemo=saved.demo;exampleOrigin=saved.exampleOrigin;calculate();
 };
 $('demo').onclick=()=>{snapshot();fill(sample,true)};
