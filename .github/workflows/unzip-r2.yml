@@ -8,23 +8,28 @@ on:
         default: deploy-1219.zip
 permissions:
   contents: write
-  
 jobs:
   unzip:
-    runs-on: ubuntu-latest    
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Unzip bundle
+        env:
+          DEPLOY_ZIP: ${{ inputs.zip }}
         run: |
-          unzip -o deploy-1219.zip
-          rm deploy-1219.zip
+          case "$DEPLOY_ZIP" in
+            ''|/*|*..*) echo "invalid zip path"; exit 1;;
+          esac
+          test -f "$DEPLOY_ZIP" || { echo "zip not found: $DEPLOY_ZIP"; exit 1; }
+          unzip -t "$DEPLOY_ZIP" > /dev/null || { echo "invalid zip"; exit 1; }
+          unzip -o "$DEPLOY_ZIP"
+          rm "$DEPLOY_ZIP"
       - name: Preflight
         run: |
           files=$(git status --porcelain --untracked-files=all | sed 's/^...//' | grep -E '\.(html|js|mjs)$' | grep -v '^checks/' || true)
-                    node checks/deploy-preflight.mjs $files
+          node checks/deploy-preflight.mjs $files
       - name: Commit extracted
         run: |
-          
           git config user.name "muse-deploy"
           git config user.email "muse-deploy@users.noreply.github.com"
           git add -A
