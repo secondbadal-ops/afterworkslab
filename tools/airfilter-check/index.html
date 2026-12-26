@@ -273,8 +273,7 @@ function calcDate(){
   var today=new Date(); today.setHours(0,0,0,0);
   var diff=Math.round((d-today)/86400000);
   var when=diff>0?diff+"일 남았어요":(diff===0?"오늘이 교체일이에요":(-diff)+"일 지났어요. 지금 교체를 권합니다");
-  box.innerHTML='<p>다음 교체 시기: <span class="big">'+d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일</span> ("+when+")</p>"
-    +'<p class="hint">하루 '+hours+'시간 사용 기준, 실효 주기 약 '+effMonths.toFixed(1)+'개월로 계산했습니다.</p>';
+  box.innerHTML='<p>다음 교체 시기: <span class="big">'+d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일</span> ("+when+")</p>";
 }
 function resetResult(){
   current=null;
