@@ -167,7 +167,7 @@ function renderResult(m){
   var rows=m.filters.map(function(f){
     var cyc=f.replace_months?f.replace_months+"개월":'<span class="badge warn">확인 중</span>';
     var name=f.name==="미확인"?'<span class="badge warn">필터명 확인 중</span>':esc(f.name);
-    return "<tr><td>"+name+"</td><td>"+cyc+"</td><td data-next='"+(f.replace_months||"")+"'>-</td></tr>";
+    return "<tr><td>"+name+"</td><td>"+cyc+"</td><td><input type='date' class='filterDate' aria-label='"+esc(f.name)+" 마지막 교체일'><div data-next='"+(f.replace_months||"")+"'>-</div></td></tr>";
   }).join("");
   var warn=isUnconfirmed(m)?' <span class="badge warn">일부 확인 중</span>':"";
   sec.innerHTML="<span class='badge'>"+esc(m.brand)+"</span>"+warn+
@@ -182,6 +182,7 @@ function renderResult(m){
   document.getElementById("compatPrice").value=m.compat_set_price||"";
   document.getElementById("genuineCap").value="";
   document.getElementById("compatCap").value="";
+  sec.querySelectorAll(".filterDate").forEach(function(el){el.addEventListener("input",updateCost);});
   updateCost();
   if(window.gtag)gtag("event","waterfilter_judge",{brand:m.brand,model:m.model,page_path:location.pathname});
 }
@@ -222,7 +223,9 @@ function updateCost(){
   var last=document.getElementById("lastDate").value;
   document.querySelectorAll("[data-next]").forEach(function(td){
     var mo=+td.dataset.next;
-    td.textContent=(last&&mo)?fmtDate(addMonths(last,mo)):"-";
+    var own=td.parentNode.querySelector(".filterDate");
+    var base=(own&&own.value)?own.value:last;
+    td.textContent=(base&&mo)?fmtDate(addMonths(base,mo)):"-";
   });
   if(!g&&!c){out.innerHTML="<p class='hint'>가격을 넣으면 1년 비용과 1,000L당 비용을 계산합니다.</p>";return;}
   var yearlyL=daily*365;
