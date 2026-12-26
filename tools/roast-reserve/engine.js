@@ -2,9 +2,9 @@
 export const sample=()=>({
   batches:4, risk:2, aim:'orders',
   lots:[
-    {name:'브라질',green:4500,keep:500,ready:120,load:1800,yield:84},
-    {name:'콜롬비아',green:3900,keep:300,ready:150,load:1550,yield:84.5},
-    {name:'에티오피아',green:2300,keep:300,ready:100,load:1300,yield:86}
+    {name:'브라질',green:4500,keep:500,ready:120,readyKeep:0,load:1800,yield:84},
+    {name:'콜롬비아',green:3900,keep:300,ready:150,readyKeep:0,load:1550,yield:84.5},
+    {name:'에티오피아',green:2300,keep:300,ready:100,readyKeep:0,load:1300,yield:86}
   ],
   orders:[
     {name:'매장 A · 하우스',grams:2000,margin:100000,lock:true,ratios:[70,30,0]},
@@ -44,9 +44,10 @@ export function validate(d){
     const name=lotName(l.name,tag)
     const green=numeric(l.green,name+' 생두'),keep=numeric(l.keep,name+' 보호량')
     must(keep<=green,name+' 보호량이 현재 생두보다 많아요.')
-    const load=numeric(l.load,name+' 투입량',10,200000),ready=numeric(l.ready,name+' 볶은 재고')
+    const load=numeric(l.load,name+' 투입량',10,200000),ready=numeric(l.ready,name+' 볶은 재고'),readyKeep=numeric(l.readyKeep??0,name+' 볶은 재고 보호량')
+    must(readyKeep<=ready,name+' 볶은 재고 보호량이 총 볶은 재고보다 많아요.')
     const y=numeric(l.yield,name+' 수율',25,100,true)
-    return {name,green,keep,ready,load,yield:y}
+    return {name,green,keep,ready,readyKeep,load,yield:y}
   })
   const orders=d.orders.map((o,i)=>{
     const tag='주문 '+(i+1)
@@ -70,10 +71,11 @@ export function split(grams,ratios){
   return out
 }
 export const has=(mask,i)=>!!(mask&(1<<i))
+function carryFree(l,n,per,need){return l.ready-l.readyKeep+n*per-need}
 function solve(d,drop){
   const {batches,lots,orders,aim}=d
   const y=lots.map(l=>Math.floor(l.load*(Math.round(10*l.yield)-Math.round(10*drop))/1000))
-  const max=lots.map((l,i)=>l.ready+Math.floor((l.green-l.keep)/l.load)*y[i])
+  const max=lots.map((l,i)=>l.ready-l.readyKeep+Math.floor((l.green-l.keep)/l.load)*y[i])
   const mix=orders.map(o=>split(o.grams,o.ratios))
   const required=orders.reduce((mask,o,i)=>o.lock?mask|(1<<i):mask,0)
   const allMask=(1<<orders.length)-1
@@ -81,10 +83,10 @@ function solve(d,drop){
     let count=0,grams=0,runs=0,extra=0,gap=0,margin=0
     const rows=lots.map((l,i)=>{
       const need=mix.reduce((n,a,j)=>n+(has(mask,j)?a[i]:0),0)
-      const rest=Math.max(0,need-l.ready),n=Math.ceil(rest/y[i]),use=n*l.load
+      const free=l.ready-l.readyKeep,rest=Math.max(0,need-free),n=Math.ceil(rest/y[i]),use=n*l.load
       const shortage=Math.max(0,use+l.keep-l.green)
       gap+=shortage;runs+=n;extra+=n*y[i]-rest
-      return {need,per:y[i],n,use,shortage,made:n*y[i],existing:Math.min(l.ready,need),carry:l.ready+n*y[i]-need,fresh:n*y[i]-rest}
+      return {need,per:y[i],n,use,shortage,made:n*y[i],existing:Math.min(free,need),carry:l.ready+n*y[i]-need,readyKeep:l.readyKeep,free:carryFree(l,n,y[i],need),fresh:n*y[i]-rest}
     })
     orders.forEach((o,j)=>{if(has(mask,j)){count++;grams+=o.grams;margin+=o.margin??0}})
     return {mask,count,grams,margin,runs,extra,gap,rows,over:Math.max(0,runs-batches),ok:runs<=batches&&!gap}
@@ -107,7 +109,7 @@ function solve(d,drop){
       checked++
       let runs=0,extra=0
       for(let k=0;k<lots.length;k++){
-        const rest=Math.max(0,need[k]-lots[k].ready),n=Math.ceil(rest/y[k])
+        const rest=Math.max(0,need[k]-(lots[k].ready-lots[k].readyKeep)),n=Math.ceil(rest/y[k])
         runs+=n
         if(runs>batches)return
         extra+=n*y[k]-rest
@@ -145,8 +147,8 @@ export function csv(report,mode){
   const r=report[mode],p=r.best,d=report.data
   must(!!p,'필수 주문이 불가능해 작업표를 만들지 않았어요.')
   const rows=[['로스트리저브','계획 수율 하락(%p)',r.drop,'납품량(g)',p.grams,'예상 공헌이익 합계(원)',p.margin,'사용 배치',p.runs,'남은 배치',d.batches-p.runs],
-  ['원두','필요(g)','볶은 재고 사용(g)','배치 수','투입(g/회)','예상 산출(g/회)','총 생두(g)','잔여 생두(보호분 포함 g)','잔여 원두(g)'],
-  ...d.lots.map((l,i)=>{const x=p.rows[i];return[l.name,x.need,x.existing,x.n,l.load,x.per,x.use,l.green-x.use,x.carry]}),
+  ['원두','필요(g)','볶은 재고 사용(g)','배치 수','투입(g/회)','예상 산출(g/회)','총 생두(g)','잔여 생두(보호분 포함 g)','잔여 원두(g)','보호 볶은 재고(g)','자유 잔여(g)'],
+  ...d.lots.map((l,i)=>{const x=p.rows[i];return[l.name,x.need,x.existing,x.n,l.load,x.per,x.use,l.green-x.use,x.carry,x.readyKeep,x.free]}),
   [],['출고 상태','주문','필수','요청(g)','예상 공헌이익(원)',...d.lots.map(l=>l.name+'(g)')],
   ...d.orders.map((o,i)=>[has(p.mask,i)?'배정':'보류',o.name,o.lock?'예':'',o.grams,o.margin??'미입력',...r.mix[i].map(x=>has(p.mask,i)?x:0)])]
   return '\ufeff'+rows.map(row=>row.map(v=>typeof v==='number'?v:'"'+(/^[\s\u200b]*[=@+\-＝＠＋－]/u.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
