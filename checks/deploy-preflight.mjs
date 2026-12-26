@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import vm from 'node:vm';
 const bad=[];
 const consumables=['airfilter-check','waterfilter-check','capsule-check','toothbrush-check','robotcheck','blanket-check'];
@@ -20,5 +21,11 @@ for(const f of process.argv.slice(2)){
     }
   }
 }
+
+function walk(d){if(!fs.existsSync(d))return[];return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)])}
+function resolveRef(from,ref){ref=ref.split(/[?#]/)[0];if(!ref||/^(https?:)?\/\//.test(ref)||ref.startsWith('data:'))return null;return ref.startsWith('/')?ref.slice(1):path.normalize(path.join(path.dirname(from),ref))}
+const seen=new Set();
+function checkJs(file,from){const key=file;if(seen.has(key))return;seen.add(key);if(!fs.existsSync(file)||fs.statSync(file).size===0){bad.push(from+' -> '+file+' missing/empty');return}const js=fs.readFileSync(file,'utf8');for(const m of js.matchAll(/(?:from\s*|import\s*)["'](\.[^"']+)["']/g)){const r=resolveRef(file,m[1]);if(r)checkJs(r,file)}}
+for(const c of consumables){for(const f of walk('tools/'+c).filter(x=>x.endsWith('.html'))){const s=fs.readFileSync(f,'utf8');for(const m of s.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)){const r=resolveRef(f,m[1]);if(r)checkJs(r,f)}}}
 if(bad.length){console.error('preflight FAIL',bad);process.exit(1)}
 console.log('preflight OK');
