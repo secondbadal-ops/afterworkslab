@@ -106,12 +106,12 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <h2>1잔·1년 비용 계산</h2>
 <p class="hint">보고 있는 묶음 가격과 개수를 넣으면 개당가와 1년 비용으로 환산합니다. 참고 실측(2026-12 조회): 오리지널 호환 100개입 37,900원(개당 379원), 스타벅스 50캡슐 27,600원(개당 552원), 카누 466~580원, 빽다방 580원, 돌체구스토 네오 전용 약 833~916원 수준(공개 비교 인용 — 공식몰 단일 정가는 확인하지 못했습니다), 카누 바리스타 전용 940~1,059원(공식몰 10개입 9,400~10,590원÷10). 가격은 판매처마다 다르니 실제 가격을 넣어 보세요.</p>
 <div class="pair">
-<div><label for="packPrice">묶음 가격 (원)</label><input id="packPrice" type="number" min="0" step="100" placeholder="예: 37900"></div>
+<div><label for="packPrice">묶음 가격 (원)</label><input id="packPrice" type="number" min="1" step="1" placeholder="예: 37900"></div>
 <div><label for="packCount">묶음 개수 (개)</label><input id="packCount" type="number" min="1" max="1000" placeholder="예: 100"></div>
 </div>
 <div class="pair">
 <div><label for="cupsPerDay">하루 잔 수</label><input id="cupsPerDay" type="number" min="0.1" max="20" step="0.5" value="1"></div>
-<div><label for="capsPerCup">1잔에 쓰는 캡슐 수</label><input id="capsPerCup" type="number" min="1" max="4" value="1"></div>
+<div><label for="capsPerCup">1잔에 쓰는 캡슐 수</label><input id="capsPerCup" type="number" min="1" max="4" step="1" value="1"></div>
 </div>
 <div class="pair"><div><label for="stockCount">현재 남은 캡슐 (개, 선택)</label><input id="stockCount" type="number" min="0" step="1" placeholder="예: 15"></div><div><label for="coverDays">확보하려는 기간 (일, 선택)</label><input id="coverDays" type="number" min="1" step="1" placeholder="예: 30"></div></div>
 <p class="hint">돌체구스토 우유 메뉴처럼 커피+우유 2캡슐을 쓰는 경우 1잔 캡슐 수를 2로 바꾸세요.</p>
@@ -217,7 +217,9 @@ function calcCost(){
   var cups=Number(document.getElementById("cupsPerDay").value);
   var per=Number(document.getElementById("capsPerCup").value);
   var box=document.getElementById("costResult");
-  if(price<=0||count<=0||cups<=0||per<=0){box.innerHTML="<p class='hint'>묶음 가격과 개수를 넣으면 계산됩니다.</p>";return;}
+  var stockRaw0=document.getElementById("stockCount").value, coverRaw0=document.getElementById("coverDays").value;
+  var bad=!Number.isFinite(price)||!Number.isInteger(price)||price<1||!Number.isFinite(count)||!Number.isInteger(count)||count<1||count>1000||!Number.isFinite(cups)||cups<0.1||cups>20||!Number.isFinite(per)||!Number.isInteger(per)||per<1||per>4||(stockRaw0!==''&&(!Number.isInteger(Number(stockRaw0))||Number(stockRaw0)<0))||(coverRaw0!==''&&(!Number.isInteger(Number(coverRaw0))||Number(coverRaw0)<1));
+  if(bad){box.innerHTML="<p class='hint'>입력 범위를 확인해 주세요. 가격은 정수 원, 묶음 개수는 1~1,000개 정수, 1잔 캡슐 수는 1~4개 정수, 하루 잔 수는 0.1~20잔이어야 합니다.</p>";return;}
   var unit=price/count, cup=unit*per, year=cup*cups*365, days=count/(cups*per);
   var reorder='', stockRaw=document.getElementById("stockCount").value, coverRaw=document.getElementById("coverDays").value;
   if(stockRaw!==''&&coverRaw!==''){
