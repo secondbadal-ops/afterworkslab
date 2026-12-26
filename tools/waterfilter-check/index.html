@@ -156,7 +156,7 @@ function refreshList(){
   });
 }
 var current=null;
-function clearStaleResult(){current=null;var sec=document.getElementById("result");if(sec){sec.innerHTML="";sec.hidden=true;}["genuinePrice","compatPrice","genuineLife","compatLife"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});}
+function clearStaleResult(){current=null;var sec=document.getElementById("result");if(sec){sec.innerHTML="";sec.hidden=true;}["genuinePrice","compatPrice","genuineCap","compatCap","lastDate"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});var cr=document.getElementById("costResult");if(cr)cr.innerHTML="";if(typeof updateCost==="function")updateCost();}
 modelEl.addEventListener("input",clearStaleResult);
 brandEl.addEventListener("change",function(){refreshList();clearStaleResult();});refreshList();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
