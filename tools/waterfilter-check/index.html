@@ -155,8 +155,10 @@ function refreshList(){
     var o=document.createElement("option");o.value=m.model;o.label=m.brand+" "+m.series;listEl.appendChild(o);
   });
 }
-brandEl.addEventListener("change",refreshList);refreshList();
 var current=null;
+function clearStaleResult(){current=null;var sec=document.getElementById("result");if(sec){sec.innerHTML="";sec.hidden=true;}["genuinePrice","compatPrice","genuineLife","compatLife"].forEach(function(id){var el=document.getElementById(id);if(el)el.value="";});}
+modelEl.addEventListener("input",clearStaleResult);
+brandEl.addEventListener("change",function(){refreshList();clearStaleResult();});refreshList();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function isUnconfirmed(m){
   return m.filters.some(function(f){return f.replace_months==null||f.name==="미확인";})||/미확인|상충/.test(m.note||"");
