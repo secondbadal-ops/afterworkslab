@@ -113,6 +113,7 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <div><label for="cupsPerDay">하루 잔 수</label><input id="cupsPerDay" type="number" min="0.1" max="20" step="0.5" value="1"></div>
 <div><label for="capsPerCup">1잔에 쓰는 캡슐 수</label><input id="capsPerCup" type="number" min="1" max="4" value="1"></div>
 </div>
+<div class="pair"><div><label for="stockCount">현재 남은 캡슐 (개, 선택)</label><input id="stockCount" type="number" min="0" step="1" placeholder="예: 15"></div><div><label for="coverDays">확보하려는 기간 (일, 선택)</label><input id="coverDays" type="number" min="1" step="1" placeholder="예: 30"></div></div>
 <p class="hint">돌체구스토 우유 메뉴처럼 커피+우유 2캡슐을 쓰는 경우 1잔 캡슐 수를 2로 바꾸세요.</p>
 <div id="costResult" aria-live="polite"></div>
 </section>
@@ -218,9 +219,9 @@ function calcCost(){
   box.innerHTML="<table><tr><th>개당가</th><td class='big'>"+won(unit)+"</td></tr>"+
   "<tr><th>1잔 비용</th><td>"+won(cup)+"</td></tr>"+
   "<tr><th>1년 비용 (하루 "+cups+"잔)</th><td class='big'>"+won(year)+"</td></tr>"+
-  "<tr><th>이 묶음이 버티는 기간</th><td>약 "+Math.round(days)+"일</td></tr></table>";
+  "<tr><th>이 묶음이 버티는 기간</th><td>약 "+Math.round(days)+"일</td></tr></table>"+reorder;
 }
-["packPrice","packCount","cupsPerDay","capsPerCup"].forEach(function(id){document.getElementById(id).addEventListener("input",calcCost);});
+["packPrice","packCount","cupsPerDay","capsPerCup","stockCount","coverDays"].forEach(function(id){document.getElementById(id).addEventListener("input",calcCost);});
 calcCost();
 var rows=MODELS.map(function(m){return "<tr><td>"+esc(m.brand)+"</td><td>"+esc(m.model)+(m.badge?" <span class='badge warn'>"+esc(m.badge)+"</span>":"")+"</td><td>"+esc(m.system)+"</td></tr>";}).join("");
 document.getElementById("modelTable").innerHTML="<table><tr><th>브랜드</th><th>모델</th><th>시스템</th></tr>"+rows+"</table>";
