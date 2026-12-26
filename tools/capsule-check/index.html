@@ -216,6 +216,14 @@ function calcCost(){
   var box=document.getElementById("costResult");
   if(price<=0||count<=0||cups<=0||per<=0){box.innerHTML="<p class='hint'>묶음 가격과 개수를 넣으면 계산됩니다.</p>";return;}
   var unit=price/count, cup=unit*per, year=cup*cups*365, days=count/(cups*per);
+  var reorder='', stockRaw=document.getElementById("stockCount").value, coverRaw=document.getElementById("coverDays").value;
+  if(stockRaw!==''&&coverRaw!==''){
+    var stock=Number(stockRaw), cover=Number(coverRaw);
+    if(Number.isInteger(stock)&&stock>=0&&Number.isInteger(cover)&&cover>0){
+      var need=Math.ceil(cups*per*cover), packs=Math.ceil(Math.max(0,need-stock)/count), remain=stock+packs*count-need;
+      reorder="<table><tr><th>주문 팩 수</th><td class='big'>"+packs+"팩</td></tr><tr><th>결제 예상액</th><td>"+won(packs*price)+"</td></tr><tr><th>기간 종료 잔여</th><td>"+remain+"개</td></tr></table>";
+    }
+  }
   box.innerHTML="<table><tr><th>개당가</th><td class='big'>"+won(unit)+"</td></tr>"+
   "<tr><th>1잔 비용</th><td>"+won(cup)+"</td></tr>"+
   "<tr><th>1년 비용 (하루 "+cups+"잔)</th><td class='big'>"+won(year)+"</td></tr>"+
