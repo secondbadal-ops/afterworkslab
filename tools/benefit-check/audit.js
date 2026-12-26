@@ -167,6 +167,7 @@ export function audit(sources){
  if(Adata.rows.length===Bdata.rows.length&&Adata.rows.every((row,i)=>row.cells.length===Bdata.rows[i].cells.length&&Array.from(row.cells).every((v,k)=>s(v)===s(Bdata.rows[i].cells[k]))))fail('일별과 상세 자료가 완전히 같아요. 세부 혜택 파일을 확인하세요.');
  const {ledgers,problems,count}=extract(sources);
  if(count)return {problems,count};
+ if(ledgers.length===3){const key=r=>[r.d,r.id,r.t,r.a].join('|');const sig=rows=>rows.map(key).sort().join('\n');if(ledgers[1].length&&sig(ledgers[1])===sig(ledgers[2]))fail('상세와 전표 자료가 동일해요. 서로 다른 원본인지 확인하세요.');}
  const [A,B,C]=ledgers,days=new Map(),groups=new Map(),ids=new Map(),shifts=new Map();
  const gkey=r=>[r.d,r.id,r.t].join('|');
  ledgers.forEach((xs,i)=>{for(const r of xs){
