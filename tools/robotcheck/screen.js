@@ -49,7 +49,7 @@ function sourceChanged(e){
 function readForm(){
   return {model:machine.value,part:part.value,market:region.value,label:kind.value,title:title.value};
 }
-function setSamsungOffer(enabled){const a=document.getElementById('samsungOfferLink');if(!a)return;a.setAttribute('aria-disabled',enabled?'false':'true');a.style.pointerEvents=enabled?'':'none';a.style.opacity=enabled?'':'.45';}
+function setSamsungOffer(enabled){const a=document.getElementById('samsungOfferLink');if(!a)return;if(enabled){a.href=a.dataset.href;a.removeAttribute('tabindex')}else{a.removeAttribute('href');a.tabIndex=-1}a.setAttribute('aria-disabled',enabled?'false':'true');a.style.pointerEvents=enabled?'':'none';a.style.opacity=enabled?'':'.45';}
 function invalidate(){
   setSamsungOffer(false);
   clearPurchase();
