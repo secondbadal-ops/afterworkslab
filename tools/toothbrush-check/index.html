@@ -244,12 +244,12 @@ function calcCost(){
   var box=document.getElementById("costResult");
   if(!gb && !cb){ box.innerHTML=""; return; }
   var gEach=gb/gc, cEach=cb/cc;
-  var html='<table><tr><th></th><th>개당가</th><th>1년 유지비 (4개)</th><th>묶음 지속 기간</th></tr>';
-  if(gb) html+='<tr><td>정품</td><td>'+won(gEach)+'</td><td class="big">'+won(gEach*4)+'</td><td>약 '+(gc*3)+'개월분</td></tr>';
-  if(cb) html+='<tr><td>호환</td><td>'+won(cEach)+'</td><td class="big">'+won(cEach*4)+'</td><td>약 '+(cc*3)+'개월분</td></tr>';
-  html+='</table><p class="hint">교체 주기 3개월, 연 4개 기준으로 계산했습니다.</p>';
-  if(gb&&cb&&gEach>cEach) html+='<p>호환 칫솔모로 바꾸면 1년에 <span class="save">'+won((gEach-cEach)*4)+'</span> 아낄 수 있어요. 단, 호환모는 모 품질과 내구성이 제품마다 다르니 상품평을 함께 확인하세요.</p>';
-  else if(gb&&cb&&gEach<cEach) html+='<p>넣어 주신 가격에서는 정품이 1년에 <span class="save">'+won((cEach-gEach)*4)+'</span> 더 쌉니다.</p>';
+  var gPacks=Math.ceil(4/gc),cPacks=Math.ceil(4/cc);var html='<table><tr><th></th><th>개당가</th><th>1년 소비 환산액 (4개)</th><th>실제 첫해 결제액</th><th>남는 칫솔모</th></tr>';
+  if(gb) html+='<tr><td>정품</td><td>'+won(gEach)+'</td><td class="big">'+won(gEach*4)+'</td><td>'+won(gPacks*gb)+' ('+gPacks+'팩)</td><td>'+(gPacks*gc-4)+'개</td></tr>';
+  if(cb) html+='<tr><td>호환</td><td>'+won(cEach)+'</td><td class="big">'+won(cEach*4)+'</td><td>'+won(cPacks*cb)+' ('+cPacks+'팩)</td><td>'+(cPacks*cc-4)+'개</td></tr>';
+  html+='</table><p class="hint">교체 주기 3개월, 연 4개 기준입니다. 소비 환산액은 실제 쓴 만큼의 값이고, 첫해 결제액은 묶음 단위로 사야 하는 금액입니다.</p>';
+  if(gb&&cb&&gEach>cEach) html+='<p>호환 칫솔모로 바꾸면 소비 환산액으로 1년에 <span class="save">'+won((gEach-cEach)*4)+'</span> 아낄 수 있어요. 첫해 실제 결제액 차이는 '+won(Math.abs(gPacks*gb-cPacks*cb))+'입니다. 단, 호환모는 모 품질과 내구성이 제품마다 다르니 상품평을 함께 확인하세요.</p>';
+  else if(gb&&cb&&gEach<cEach) html+='<p>넣어 주신 가격에서는 정품이 소비 환산액으로 1년에 <span class="save">'+won((cEach-gEach)*4)+'</span> 더 쌉니다. 첫해 실제 결제액 차이는 '+won(Math.abs(gPacks*gb-cPacks*cb))+'입니다.</p>';
   else if(gb&&cb) html+='<p>정품과 호환의 개당가가 같습니다.</p>';
   box.innerHTML=html;
 }
