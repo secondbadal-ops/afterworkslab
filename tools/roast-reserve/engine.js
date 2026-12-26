@@ -7,11 +7,11 @@ export const sample=()=>({
     {name:'에티오피아',green:2300,keep:300,ready:100,load:1300,yield:86}
   ],
   orders:[
-    {name:'매장 A · 하우스',grams:2000,lock:true,ratios:[70,30,0]},
-    {name:'매장 B · 클래식',grams:1400,lock:false,ratios:[50,50,0]},
-    {name:'온라인 · 봄',grams:900,lock:false,ratios:[0,40,60]},
-    {name:'사무실 · 에티오피아',grams:1200,lock:false,ratios:[0,0,100]},
-    {name:'정기 · 브라질',grams:1700,lock:false,ratios:[100,0,0]}
+    {name:'매장 A · 하우스',grams:2000,margin:100000,lock:true,ratios:[70,30,0]},
+    {name:'매장 B · 클래식',grams:1400,margin:100000,lock:false,ratios:[50,50,0]},
+    {name:'온라인 · 봄',grams:900,margin:100000,lock:false,ratios:[0,40,60]},
+    {name:'사무실 · 에티오피아',grams:1200,margin:100000,lock:false,ratios:[0,0,100]},
+    {name:'정기 · 브라질',grams:1700,margin:100000,lock:false,ratios:[100,0,0]}
   ]
 })
 function must(ok,msg){if(!ok)throw new Error(msg)}
@@ -32,7 +32,7 @@ function namer(){
   }
 }
 export function validate(d){
-  must(d&&['orders','grams'].includes(d.aim),'목표를 선택해 주세요.')
+  must(d&&['orders','grams','margin'].includes(d.aim),'목표를 선택해 주세요.')
   const batches=numeric(d.batches,'남은 배치',0,200)
   const risk=numeric(d.risk,'수율 하락',0,15,true)
   must(Array.isArray(d.lots)&&d.lots.length>0&&d.lots.length<=6,'원두는 1~6종이어야 해요.')
@@ -57,7 +57,8 @@ export function validate(d){
     must(sum===100,name+' 배합 합계가 '+sum+'%예요. 100%로 맞춰 주세요.')
     const shares=split(grams,ratios)
     must(ratios.every((v,k)=>!v||shares[k]),name+'에서 1g 미만 배합이 0g이 돼요. 계량 단위를 확인해 주세요.')
-    return {name,grams,lock:o.lock,ratios}
+    const margin=o.margin===''||o.margin==null?null:(/^-?\d+$/.test(String(o.margin).trim())&&Math.abs(+o.margin)<=100000000?+o.margin:(()=>{throw new Error(name+' 공헌이익은 -100000000~100000000 사이 정수로 입력해 주세요.')})())
+    return {name,grams,margin,lock:o.lock,ratios}
   })
   return {batches,risk,aim:d.aim,lots,orders}
 }
@@ -77,7 +78,7 @@ function solve(d,drop){
   const required=orders.reduce((mask,o,i)=>o.lock?mask|(1<<i):mask,0)
   const allMask=(1<<orders.length)-1
   function ledger(mask){
-    let count=0,grams=0,runs=0,extra=0,gap=0
+    let count=0,grams=0,runs=0,extra=0,gap=0,margin=0
     const rows=lots.map((l,i)=>{
       const need=mix.reduce((n,a,j)=>n+(has(mask,j)?a[i]:0),0)
       const rest=Math.max(0,need-l.ready),n=Math.ceil(rest/y[i]),use=n*l.load
@@ -85,13 +86,13 @@ function solve(d,drop){
       gap+=shortage;runs+=n;extra+=n*y[i]-rest
       return {need,per:y[i],n,use,shortage,made:n*y[i],existing:Math.min(l.ready,need),carry:l.ready+n*y[i]-need,fresh:n*y[i]-rest}
     })
-    orders.forEach((o,j)=>{if(has(mask,j)){count++;grams+=o.grams}})
-    return {mask,count,grams,runs,extra,gap,rows,over:Math.max(0,runs-batches),ok:runs<=batches&&!gap}
+    orders.forEach((o,j)=>{if(has(mask,j)){count++;grams+=o.grams;margin+=o.margin??0}})
+    return {mask,count,grams,margin,runs,extra,gap,rows,over:Math.max(0,runs-batches),ok:runs<=batches&&!gap}
   }
   // Equal business scores prefer the earliest row at the first differing bit.
   function better(a,b){
     if(!b)return true
-    const q=aim==='orders'?a.count-b.count||a.grams-b.grams:a.grams-b.grams||a.count-b.count
+    const q=aim==='orders'?a.count-b.count||a.grams-b.grams:aim==='margin'?(a.margin-b.margin||a.count-b.count||a.grams-b.grams):a.grams-b.grams||a.count-b.count
     const by=q||b.runs-a.runs||b.extra-a.extra
     if(by)return by>0
     const diff=a.mask^b.mask
@@ -101,7 +102,7 @@ function solve(d,drop){
   let rec=null,feasible=0,checked=0
   const need=lots.map(()=>0)
   // Every feasible subset is visited once; prune only monotone failures.
-  function visit(i,mask,count,grams){
+  function visit(i,mask,count,grams,margin=0){
     if(i===orders.length){
       checked++
       let runs=0,extra=0
@@ -111,17 +112,17 @@ function solve(d,drop){
         if(runs>batches)return
         extra+=n*y[k]-rest
       }
-      const cand={mask,count,grams,runs,extra}
+      const cand={mask,count,grams,margin,runs,extra}
       feasible++
       if(better(cand,rec))rec=cand
       for(let k=0;k<orders.length;k++)if(has(mask,k)&&better(cand,musts[k]))musts[k]=cand
       return
     }
     const o=orders[i]
-    if(!o.lock)visit(i+1,mask,count,grams)
+    if(!o.lock)visit(i+1,mask,count,grams,margin)
     let ok=true
     for(let k=0;k<need.length;k++){need[k]+=mix[i][k];if(need[k]>max[k])ok=false}
-    if(ok)visit(i+1,mask|(1<<i),count+1,grams+o.grams)
+    if(ok)visit(i+1,mask|(1<<i),count+1,grams+o.grams,margin+(o.margin??0))
     for(let k=0;k<need.length;k++)need[k]-=mix[i][k]
   }
   if(mustPlan.ok)visit(0,0,0,0)
@@ -143,10 +144,10 @@ export function plan(raw){
 export function csv(report,mode){
   const r=report[mode],p=r.best,d=report.data
   must(!!p,'필수 주문이 불가능해 작업표를 만들지 않았어요.')
-  const rows=[['로스트리저브','계획 수율 하락(%p)',r.drop,'납품량(g)',p.grams,'사용 배치',p.runs,'남은 배치',d.batches-p.runs],
+  const rows=[['로스트리저브','계획 수율 하락(%p)',r.drop,'납품량(g)',p.grams,'예상 공헌이익 합계(원)',p.margin,'사용 배치',p.runs,'남은 배치',d.batches-p.runs],
   ['원두','필요(g)','볶은 재고 사용(g)','배치 수','투입(g/회)','예상 산출(g/회)','총 생두(g)','잔여 생두(보호분 포함 g)','잔여 원두(g)'],
   ...d.lots.map((l,i)=>{const x=p.rows[i];return[l.name,x.need,x.existing,x.n,l.load,x.per,x.use,l.green-x.use,x.carry]}),
-  [],['출고 상태','주문','필수','요청(g)',...d.lots.map(l=>l.name+'(g)')],
-  ...d.orders.map((o,i)=>[has(p.mask,i)?'배정':'보류',o.name,o.lock?'예':'',o.grams,...r.mix[i].map(x=>has(p.mask,i)?x:0)])]
+  [],['출고 상태','주문','필수','요청(g)','예상 공헌이익(원)',...d.lots.map(l=>l.name+'(g)')],
+  ...d.orders.map((o,i)=>[has(p.mask,i)?'배정':'보류',o.name,o.lock?'예':'',o.grams,o.margin??'미입력',...r.mix[i].map(x=>has(p.mask,i)?x:0)])]
   return '\ufeff'+rows.map(row=>row.map(v=>typeof v==='number'?v:'"'+(/^[\s\u200b]*[=@+\-＝＠＋－]/u.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
 }

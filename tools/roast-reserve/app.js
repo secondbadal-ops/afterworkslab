@@ -5,7 +5,7 @@ const g=n=>fmt(n)+'g'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const spaces=(list)=>list.join(' · ')||'없음'
 let data=sample(),mode='base',report,userEdited=false,calcTimer
-const labels={name:'이름',green:'생두 g',keep:'보호량 g',ready:'볶은 재고 g',load:'회당 투입 g',yield:'수율 %',grams:'주문량 g'}
+const labels={name:'이름',green:'생두 g',keep:'보호량 g',ready:'볶은 재고 g',load:'회당 투입 g',yield:'수율 %',grams:'주문량 g',margin:'예상 공헌이익 원'}
 function field(group,i,key,val,k){
   const label=k==null?labels[key]:'원두 '+(k+1)+' %'
   const title=(group==='lots'?'원두 ':'주문 ')+(i+1)+' '+label
@@ -19,7 +19,7 @@ function del(group,i){
 function edit(){
   for(const id of ['batches','risk','aim'])$(id).value=data[id]
   $('lots').innerHTML=data.lots.map((l,i)=>'<div class="entry lot"><strong>'+(i+1)+'</strong>'+['name','green','keep','ready','load','yield'].map(key=>field('lots',i,key,l[key])).join('')+del('lots',i)+'</div>').join('')
-  $('orders').innerHTML=data.orders.map((o,i)=>'<div class="entry ord"><label class="pin"><input type="checkbox" data-lock="'+i+'" aria-label="주문 '+(i+1)+' 필수" '+(o.lock?'checked':'')+'>필수</label>'+field('orders',i,'name',o.name)+field('orders',i,'grams',o.grams)+'<div class="ratios">'+o.ratios.map((v,k)=>field('orders',i,'ratios',v,k)).join('')+'</div><small id="sum'+i+'"></small>'+del('orders',i)+'</div>').join('')
+  $('orders').innerHTML=data.orders.map((o,i)=>'<div class="entry ord"><label class="pin"><input type="checkbox" data-lock="'+i+'" aria-label="주문 '+(i+1)+' 필수" '+(o.lock?'checked':'')+'>필수</label>'+field('orders',i,'name',o.name)+field('orders',i,'grams',o.grams)+field('orders',i,'margin',o.margin??'')+'<div class="ratios">'+o.ratios.map((v,k)=>field('orders',i,'ratios',v,k)).join('')+'</div><small id="sum'+i+'"></small>'+del('orders',i)+'</div>').join('')
   $('addLot').disabled=data.lots.length>=6
   $('addOrder').disabled=data.orders.length>=16
   update()
@@ -60,7 +60,7 @@ function render(){
       return '<div class="hold"><b>'+esc(o.name)+' · '+g(o.grams)+'</b><p>그대로 더하면: '+message(c.append,d)+'</p>'+(f?'<p>뺄 주문: '+diff(p.mask,f.mask,d)+'<br>넣을 주문: '+diff(f.mask,p.mask,d)+'</p><div class="row"><strong>변경 후 '+f.count+'건 · '+g(f.grams)+' · '+f.runs+'배치</strong><button data-force="'+i+'">필수로 전환</button></div>':'<p>기존 필수 주문과 이 한 건만 남겨도 '+message(c.min,d)+'</p>')+'</div>'
     }).join('')
   }
-  $('result').innerHTML=html+full+'<p class="sub">조건을 충족한 조합 '+fmt(r.feasible)+'개 (필수가 없으면 0건 포함). '+(d.aim==='orders'?'건수':'납품 무게')+' 우선으로 골랐어요. <a href="#orders">필수 표시 변경 ↓</a></p>'
+  $('result').innerHTML=html+full+'<p class="sub">조건을 충족한 조합 '+fmt(r.feasible)+'개 (필수가 없으면 0건 포함). '+(d.aim==='orders'?'건수':d.aim==='margin'?'공헌이익':'납품 무게')+' 우선으로 골랐어요. <a href="#orders">필수 표시 변경 ↓</a></p>'
 }
 function update(){
   $('base').setAttribute('aria-pressed',mode==='base')
@@ -111,7 +111,7 @@ document.addEventListener('input',e=>{
 })
 function fresh(blank){
   if($('state').textContent!=='예시 데이터'&&!confirm('현재 재고와 주문을 교체할까요?'))return
-  data=blank?{batches:1,risk:2,aim:'orders',lots:[{name:'원두 1',green:0,keep:0,ready:0,load:1000,yield:85}],orders:[{name:'주문 1',grams:1000,lock:false,ratios:[100]}]}:sample()
+  data=blank?{batches:1,risk:2,aim:'orders',lots:[{name:'원두 1',green:0,keep:0,ready:0,load:1000,yield:85}],orders:[{name:'주문 1',grams:1000,margin:'',lock:false,ratios:[100]}]}:sample()
   changed();mode='base';$('state').textContent=blank?'직접 입력':'예시 데이터'
   edit()
   if(blank)$('lots_0_name_').focus()
@@ -134,7 +134,7 @@ document.addEventListener('click',e=>{
     if(lot){
       data.lots.push({name:'',green:0,keep:0,ready:0,load:1000,yield:85})
       data.orders.forEach(o=>o.ratios.push(0))
-    }else data.orders.push({name:'',grams:1000,lock:false,ratios:data.lots.map((l,j)=>j?0:100)})
+    }else data.orders.push({name:'',grams:1000,margin:'',lock:false,ratios:data.lots.map((l,j)=>j?0:100)})
     changed();edit();$(k+'_'+i+'_name_').focus();return
   }
   if(t.dataset.del){
