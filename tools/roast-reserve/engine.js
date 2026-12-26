@@ -83,16 +83,16 @@ function solve(d,drop){
   const required=orders.reduce((mask,o,i)=>o.lock?mask|(1<<i):mask,0)
   const allMask=(1<<orders.length)-1
   function ledger(mask){
-    let count=0,grams=0,runs=0,extra=0,gap=0,margin=0,minutes=0
+    let count=0,grams=0,runs=0,extra=0,gap=0,margin=0,minutes=0,minutesKnown=true
     const rows=lots.map((l,i)=>{
       const need=mix.reduce((n,a,j)=>n+(has(mask,j)?a[i]:0),0)
       const free=l.ready-l.readyKeep,rest=Math.max(0,need-free),n=Math.ceil(rest/y[i]),use=n*l.load
       const shortage=Math.max(0,use+l.keep-l.green)
-      gap+=shortage;runs+=n;extra+=n*y[i]-rest;minutes+=n*(l.minutes||0)
+      gap+=shortage;runs+=n;extra+=n*y[i]-rest;if(n>0&&l.minutes==null)minutesKnown=false;minutes+=n*(l.minutes||0)
       return {need,per:y[i],n,use,shortage,made:n*y[i],existing:Math.min(free,need),carry:l.ready+n*y[i]-need,readyKeep:l.readyKeep,free:carryFree(l,n,y[i],need),fresh:n*y[i]-rest}
     })
     orders.forEach((o,j)=>{if(has(mask,j)){count++;grams+=o.grams;margin+=o.margin??0}})
-    return {mask,count,grams,margin,runs,extra,gap,rows,minutes,over:Math.max(0,runs-batches),overTime:workMinutes==null?0:Math.max(0,minutes-workMinutes),ok:runs<=batches&&!gap&&(workMinutes==null||minutes<=workMinutes)}
+    return {mask,count,grams,margin,runs,extra,gap,rows,minutes,minutesKnown,over:Math.max(0,runs-batches),overTime:workMinutes==null?0:Math.max(0,minutes-workMinutes),ok:runs<=batches&&!gap&&(workMinutes==null||minutes<=workMinutes)}
   }
   // Equal business scores prefer the earliest row at the first differing bit.
   function better(a,b){
@@ -149,7 +149,7 @@ export function plan(raw){
 export function csv(report,mode){
   const r=report[mode],p=r.best,d=report.data
   must(!!p,'필수 주문이 불가능해 작업표를 만들지 않았어요.')
-  const rows=[['로스트리저브','계획 수율 하락(%p)',r.drop,'납품량(g)',p.grams,'예상 공헌이익 합계(원)',p.margin,'사용 배치',p.runs,'남은 배치',d.batches-p.runs,'사용 시간(분)',p.minutes,'남은 작업시간(분)',d.workMinutes==null?'미사용':d.workMinutes-p.minutes,'시간 초과(분)',p.overTime],
+  const rows=[['로스트리저브','계획 수율 하락(%p)',r.drop,'납품량(g)',p.grams,'예상 공헌이익 합계(원)',p.margin,'사용 배치',p.runs,'남은 배치',d.batches-p.runs,'사용 시간(분)',p.minutesKnown===false?'미확인':p.minutes,'남은 작업시간(분)',d.workMinutes==null?'미사용':d.workMinutes-p.minutes,'시간 초과(분)',d.workMinutes==null?'미사용':p.overTime],
   ['원두','필요(g)','볶은 재고 사용(g)','배치 수','투입(g/회)','예상 산출(g/회)','총 생두(g)','잔여 생두(보호분 포함 g)','잔여 원두(g)','보호 볶은 재고(g)','자유 잔여(g)'],
   ...d.lots.map((l,i)=>{const x=p.rows[i];return[l.name,x.need,x.existing,x.n,l.load,x.per,x.use,l.green-x.use,x.carry,x.readyKeep,x.free]}),
   [],['출고 상태','주문','필수','요청(g)','예상 공헌이익(원)',...d.lots.map(l=>l.name+'(g)')],

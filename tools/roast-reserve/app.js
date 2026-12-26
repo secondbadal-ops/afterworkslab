@@ -6,7 +6,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const spaces=(list)=>list.join(' · ')||'없음'
 let data=sample(),mode='base',report,userEdited=false,calcTimer
 const labels={name:'이름',green:'생두 g',keep:'보호량 g',ready:'볶은 재고 g',readyKeep:'볶은 재고 보호량 g',load:'회당 투입 g',yield:'수율 %',minutes:'배치당 시간 분',grams:'주문량 g',margin:'예상 공헌이익 원'}
-function field(group,i,key,val,k){
+function field(group,i,key,val,k){val=val==null?'':val;
   const label=k==null?labels[key]:'원두 '+(k+1)+' %'
   const title=(group==='lots'?'원두 ':'주문 ')+(i+1)+' '+label
   const id=[group,i,key,k??''].join('_')
