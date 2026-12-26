@@ -106,7 +106,7 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <h2>정품 vs 호환, 1년 유지비 계산</h2>
 <p class="hint">칫솔모 교체 주기는 약 3개월이라 1년에 4개가 필요합니다. 묶음 가격과 개수를 넣으면 개당가와 1년 유지비를 계산합니다. 참고 실측가(2026-12-23): 오랄비 호환모 개당 약 1,700원, 오랄비 iO 정품 4개입 약 36,760~37,900원, 필립스 W2 정품 4개입 24,420원부터(판매처별 상이), 샤오미 T300·T500 호환모 8개 14,400원(개당 1,800원, 쿠팡 확인). 가격은 판매처마다 다르니 지금 보고 있는 가격을 넣어 보세요.</p>
 <div class="pair">
-<div><label for="genuineBundle">정품 묶음 가격 (원)</label><input id="genuineBundle" type="number" min="0" step="100" placeholder="예: 37900"></div>
+<div><label for="familyCount">같은 규격 사용 인원</label><input id="familyCount" type="number" min="1" max="20" step="1" value="1"></div><div><label for="genuineBundle">정품 묶음 가격 (원)</label><input id="genuineBundle" type="number" min="0" step="100" placeholder="예: 37900"></div>
 <div><label for="genuineCount">정품 묶음 개수</label><input id="genuineCount" type="number" min="1" max="20" value="4"></div>
 </div>
 <div class="pair">
@@ -237,6 +237,10 @@ document.getElementById("check").addEventListener("submit",function(e){
   r.hidden=false;
 });
 function calcCost(){
+  var famRaw=document.getElementById("familyCount").value.trim();
+  var fam=Number(famRaw);
+  if(!/^\d+$/.test(famRaw)||fam<1||fam>20){document.getElementById("costResult").innerHTML='<p class="hint">같은 규격을 쓰는 인원을 1~20명 사이 정수로 입력해 주세요.</p>';return;}
+  var need=fam*4;
   var gb=+document.getElementById("genuineBundle").value||0;
   var gc=Math.max(1,+document.getElementById("genuineCount").value||1);
   var cb=+document.getElementById("compatBundle").value||0;
@@ -244,12 +248,12 @@ function calcCost(){
   var box=document.getElementById("costResult");
   if(!gb && !cb){ box.innerHTML=""; return; }
   var gEach=gb/gc, cEach=cb/cc;
-  var gPacks=Math.ceil(4/gc),cPacks=Math.ceil(4/cc);var html='<table><tr><th></th><th>개당가</th><th>1년 소비 환산액 (4개)</th><th>실제 첫해 결제액</th><th>남는 칫솔모</th></tr>';
-  if(gb) html+='<tr><td>정품</td><td>'+won(gEach)+'</td><td class="big">'+won(gEach*4)+'</td><td>'+won(gPacks*gb)+' ('+gPacks+'팩)</td><td>'+(gPacks*gc-4)+'개</td></tr>';
-  if(cb) html+='<tr><td>호환</td><td>'+won(cEach)+'</td><td class="big">'+won(cEach*4)+'</td><td>'+won(cPacks*cb)+' ('+cPacks+'팩)</td><td>'+(cPacks*cc-4)+'개</td></tr>';
+  var gPacks=Math.ceil(need/gc),cPacks=Math.ceil(need/cc);var html='<table><tr><th></th><th>개당가</th><th>1년 소비 환산액 (4개)</th><th>실제 첫해 결제액</th><th>남는 칫솔모</th></tr>';
+  if(gb) html+='<tr><td>정품</td><td>'+won(gEach)+'</td><td class="big">'+won(gEach*need)+'</td><td>'+won(gPacks*gb)+' ('+gPacks+'팩)</td><td>'+(gPacks*gc-need)+'개</td></tr>';
+  if(cb) html+='<tr><td>호환</td><td>'+won(cEach)+'</td><td class="big">'+won(cEach*need)+'</td><td>'+won(cPacks*cb)+' ('+cPacks+'팩)</td><td>'+(cPacks*cc-need)+'개</td></tr>';
   html+='</table><p class="hint">교체 주기 3개월, 연 4개 기준입니다. 소비 환산액은 실제 쓴 만큼의 값이고, 첫해 결제액은 묶음 단위로 사야 하는 금액입니다.</p>';
-  if(gb&&cb&&gEach>cEach) html+='<p>호환 칫솔모로 바꾸면 소비 환산액으로 1년에 <span class="save">'+won((gEach-cEach)*4)+'</span> 아낄 수 있어요. 첫해 실제 결제액 차이는 '+won(Math.abs(gPacks*gb-cPacks*cb))+'입니다. 단, 호환모는 모 품질과 내구성이 제품마다 다르니 상품평을 함께 확인하세요.</p>';
-  else if(gb&&cb&&gEach<cEach) html+='<p>넣어 주신 가격에서는 정품이 소비 환산액으로 1년에 <span class="save">'+won((cEach-gEach)*4)+'</span> 더 쌉니다. 첫해 실제 결제액 차이는 '+won(Math.abs(gPacks*gb-cPacks*cb))+'입니다.</p>';
+  if(gb&&cb&&gEach>cEach) html+='<p>호환 칫솔모로 바꾸면 소비 환산액으로 1년에 <span class="save">'+won((gEach-cEach)*need)+'</span> 아낄 수 있어요. 첫해 실제 결제액 차이는 '+won(Math.abs(gPacks*gb-cPacks*cb))+'입니다. 단, 호환모는 모 품질과 내구성이 제품마다 다르니 상품평을 함께 확인하세요.</p>';
+  else if(gb&&cb&&gEach<cEach) html+='<p>넣어 주신 가격에서는 정품이 소비 환산액으로 1년에 <span class="save">'+won((cEach-gEach)*need)+'</span> 더 쌉니다. 첫해 실제 결제액 차이는 '+won(Math.abs(gPacks*gb-cPacks*cb))+'입니다.</p>';
   else if(gb&&cb) html+='<p>정품과 호환의 개당가가 같습니다.</p>';
   box.innerHTML=html;
 }
@@ -293,7 +297,7 @@ function downloadIcs(){
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="toothbrush-replacement.ics"; document.body.appendChild(a); a.click(); a.remove();
   if(window.gtag)gtag('event','calendar_download',{tool_id:'toothbrush-check'});
 }
-["genuineBundle","genuineCount","compatBundle","compatCount"].forEach(function(id){
+["familyCount","genuineBundle","genuineCount","compatBundle","compatCount"].forEach(function(id){
   document.getElementById(id).addEventListener("input",calcCost);
 });
 document.getElementById("lastDate").addEventListener("input",calcDate);
