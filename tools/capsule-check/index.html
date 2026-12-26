@@ -194,8 +194,11 @@ function showResult(m){
   if(typeof gtag==="function"){gtag("event","capsule_judge",{brand:m.brand,system:m.system,page_path:location.pathname});}
   r.scrollIntoView({behavior:"smooth",block:"start"});
 }
+function clearStale(){var r=document.getElementById("result");r.hidden=true;r.innerHTML="";document.getElementById("buyBox").innerHTML="";}
+document.getElementById("model").addEventListener("input",clearStale);
+document.getElementById("brand").addEventListener("change",clearStale);
 document.getElementById("check").addEventListener("submit",function(e){
-  e.preventDefault();
+  e.preventDefault();clearStale();
   var q=document.getElementById("model").value.trim();
   var brand=document.getElementById("brand").value;
   var hits=findModels(q,brand);
