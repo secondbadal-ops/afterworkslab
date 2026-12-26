@@ -159,6 +159,7 @@ function relabel(){
   });
 }
 function addOffer(arr=['','',0,'']){
+  arr=[arr[0]??'',arr[1]??'',arr[2]??0,arr[3]??''];
   const wrap=node('div','offer',el('b',''));
   arr.forEach((v,i)=>{
     const n=el('input');n.type='number';n.inputMode='numeric';n.required=i<3;n.min=i>=2?0:1;if(i===3)n.placeholder='선택';n.max=i===0?100:10000000;n.value=v;wrap.append(n);
