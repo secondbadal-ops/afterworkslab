@@ -185,6 +185,7 @@ function renderResult(m){
   document.getElementById("compatPrice").value=m.compat_set_price||"";
   document.getElementById("genuineCap").value="";
   document.getElementById("compatCap").value="";
+  if(m.brand==="브리타"){var bd=document.createElement("div");bd.innerHTML="<label>지금 가진 새 필터 재고 (개) <input id='britaStock' type='number' min='0' step='1' value='0'></label><p id='brita90' class='hint'></p>";sec.appendChild(bd);bd.querySelector("#britaStock").addEventListener("input",updateCost);}
   sec.querySelectorAll(".filterDate").forEach(function(el){el.addEventListener("input",updateCost);});
   updateCost();
   if(window.gtag)gtag("event","waterfilter_judge",{brand:m.brand,model:m.model,page_path:location.pathname});
@@ -220,6 +221,21 @@ function updateCost(){
   var g=+document.getElementById("genuinePrice").value||0;
   var c=+document.getElementById("compatPrice").value||0;
   var daily=+document.getElementById("dailyUse").value||0;
+  var b90=document.getElementById("brita90");
+  if(b90&&current&&current.brand==="브리타"){
+    var stockEl=document.getElementById("britaStock");var stock=stockEl?+stockEl.value:0;
+    if(!(stock>=0)||!Number.isInteger(stock)){b90.textContent="재고는 0 이상의 정수로 넣어 주세요.";}
+    else{
+      var cycle=(daily>0&&isFinite(daily))?Math.min(28,Math.ceil(150/daily)):28;
+      var need=Math.ceil(90/cycle);
+      var cube=["큐브 온","큐브 쿨"].includes(current.model);
+      var packQty=cube?3:6, packPrice=cube?25900:36990;
+      var buy=Math.max(0,need-stock);
+      var packs=Math.ceil(buy/packQty);
+      var remain=stock+packs*packQty-need;
+      b90.textContent="오늘 새 필터로 교체하면 향후 90일에는 "+cycle+"일 주기로 "+need+"개가 필요해요. 재고 "+stock+"개를 빼면 "+buy+"개, "+packQty+"개입 "+packs+"팩("+won(packs*packPrice)+", 2026-12-25 확인가·배송비 제외)이면 되고 "+remain+"개가 남아요.";
+    }
+  }
   var gCap=+document.getElementById("genuineCap").value;if(!(gCap>0)||!isFinite(gCap))gCap=0;
   var cCap=+document.getElementById("compatCap").value;if(!(cCap>0)||!isFinite(cCap))cCap=0;
   var out=document.getElementById("costResult");
