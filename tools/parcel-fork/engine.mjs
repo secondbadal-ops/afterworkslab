@@ -61,7 +61,7 @@ export function parse(d){
     if(start>idx[0]||end<idx.at(-1))fail(n+'유효기간에 물량표 전체가 포함되어야 해요. 만료되거나 누락된 달을 확인하세요.');
     const money=(x,name,h=1000000)=>numeric(card[x],n+name,0,h);
     const min=money('min','할인 문턱',10000000),prev=(basis==='당월'||min===0)&&card.prev===''?0:money('prev','직전 월 발송',10000000);
-    const cap=card.cap===undefined||card.cap===''?null:money('cap','월 최대 발송',10000000);if(cap===0)fail(n+'월 최대 발송은 0이면 발송 불가예요. 빈칸으로 두세요.');const fixed=money('fixed','월 고정비',100000000),switchFee=card.switch===undefined?0:money('switch','일회성 전환비',100000000),jeju=money('jeju','제주 가산'),island=money('island','도서 가산'),back=money('back','회수 가산');
+    const cap=card.cap===undefined||card.cap===''?null:money('cap','월 최대 발송',10000000);if(cap===0)fail(n+'월 최대 발송은 0이면 발송 불가예요. 빈칸으로 두세요.');const fixed=money('fixed','월 고정비',100000000),switchFee=card.switch===undefined||card.switch===''?0:money('switch','일회성 전환비',100000000),jeju=money('jeju','제주 가산'),island=money('island','도서 가산'),back=money('back','회수 가산');
     const rates=[];
     lines(card.rates,RATES,15,n+'단가표',([cm,kg,base,discount],label)=>{
       const mm=numeric(cm,label+' 최대cm',1,10000,1),g=numeric(kg,label+' 최대kg',1,500000,3);
@@ -71,7 +71,7 @@ export function parse(d){
       if(q>b)fail(label+' 충족 운임이 기본 운임보다 높아요. 할증형 계약은 지원하지 않아요.');
       rates.push({mm,g,b,q})
     });
-    return {tag,basis,tax,min,prev,cap,fixed,switchFee,switchKnown:card.switch!==undefined,jeju,island,back,rates,start,end}
+    return {tag,basis,tax,min,prev,cap,fixed,switchFee,switchKnown:card.switch!==undefined&&card.switch!=='',jeju,island,back,rates,start,end}
   });
   if(cards[0].tax!==cards[1].tax)fail('부가세 포함/별도가 달라요. 두 견적의 기준을 통일하세요.');
   if(d.checked!==true)fail('견적 유효기간과 가산·고정비, 적용 방식을 확인해 주세요. 모르는 금액을 0으로 두지 마세요.');

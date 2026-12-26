@@ -16,7 +16,7 @@ function formData(){
 }
 function fill(d){
   $('#loads').value=d.loads;$('#checked').checked=d.checked;$('#split').checked=d.split;
-  d.cards.forEach((c,i)=>cFields.forEach(k=>$('#'+'AB'[i]+k).value=c[k]));
+  d.cards.forEach((c,i)=>cFields.forEach(k=>$('#'+'AB'[i]+k).value=c[k]??''));
   $('#err').textContent='';$('#jsonerr').textContent='';$('#json').value='';$('#replay').open=false
 }
 function pending(){raw=data=out=selected=null;invalidateApproval();$('#result').innerHTML='<h2>입력 후 다시 계산하세요.</h2><p>잘못된 조건으로 내보내지 않도록 이전 결과를 비웠어요. 계산은 지금 브라우저 안에서만 실행됩니다.</p>';$('#err').textContent=''}
