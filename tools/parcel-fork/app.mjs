@@ -72,7 +72,7 @@ function render(){
   $('#result').innerHTML=badge+top+fails+'<div class="key" id="explain">'+explanation+'</div><h3 id="plan">'+names[selected.mode]+' 배정표 · '+money(selected.cost)+'</h3><div class="chart">'+chart+'</div><p>규격 '+money(volume)+' + 지역 '+money(regional)+' + 회수 가산 '+money(returns)+' + 고정 '+money(fees)+'</p>'+
   '<details><summary>실적 기준과 월별 내역</summary>'+table(['월','계약','기준 발송 / 문턱','단가','발송','회수','규격','지역','회수 가산','고정','계'],detail)+'</details>'+
   '<details><summary>묶음별 A·B 배정과 건당 운임</summary>'+table(['월','묶음','유형','합계','A건','B건','A원','B원'],units)+'<p>— 는 미사용 계약, 규격 초과 또는 지정 제한이에요. 건당 운임에는 월 고정비를 넣지 않았어요.</p></details>'+
-  look+'<div class="buttons dl"><button id="totals">월별 비용 CSV</button><button id="units">묶음 배정 CSV</button><button id="save">조건 JSON</button></div><p>이 안의 CSV와 재입력용 JSON은 내 기기에 저장돼요. 계약 단가가 담기니 공유 시 주의하세요.</p>'+
+  look+'<h3>월별 청구서 대사</h3><p>선택한 배정안의 월별 예상액과 실제 A·B 청구액을 비교합니다. 빈칸은 미입력, 0은 실제 0원으로 구분합니다. 일회성 전환비는 운임 청구 비교에서 제외합니다.</p>'+selected.path.map((p,k)=>'<div class="row"><b>'+p.month+'</b><label>A 실제 청구액 <input type="number" min="0" id="invA'+k+'" placeholder="미입력"></label><label>B 실제 청구액 <input type="number" min="0" id="invB'+k+'" placeholder="미입력"></label><span id="invR'+k+'">미입력</span></div>').join('')+'<div class="buttons dl"><button id="invoice">청구서 대사 CSV</button></div>'+'<div class="buttons dl"><button id="totals">월별 비용 CSV</button><button id="units">묶음 배정 CSV</button><button id="save">조건 JSON</button></div><p>이 안의 CSV와 재입력용 JSON은 내 기기에 저장돼요. 계약 단가가 담기니 공유 시 주의하세요.</p>'+
   '<h3>물량과 포장이 달라지면?</h3>'+table(['가정','다시 찾은 최저안','기간 총액','원래 최저 대비'],stress)+'<p>각 조건을 따로 바꿔 모든 안을 다시 계산해요. 수량은 발송·회수 행마다 반올림하며 시작 전월은 그대로예요.</p>'+
   '<p>최저는 입력한 비용과 기간에 한정돼요. 계약 권유나 확정 운임이 아니에요. 미입력 비용·계약 만료·세금·집하 제한·기간 밖 실적 가치는 따로 확인하세요. 동률은 단독 A, B, 분할 순으로 먼저 보여줘요.</p>';
 }
@@ -139,6 +139,16 @@ $('#result').addEventListener('click',e=>{
   if(b.dataset.mode){selected=out.options.find(o=>o.mode===b.dataset.mode&&o.cost!==null);render();$('#result [data-mode="'+selected.mode+'"]').focus();return}
   if(b.id==='units')download(selected.mode+'-allocation.csv',exportLines(data,selected));
   if(b.id==='totals')download(selected.mode+'-monthly.csv',exportSummary(data,selected));
+  if(b.id==='invoice'){
+    const rows=[['month','contract','expected','actual','difference','status']];
+    selected.path.forEach((p,k)=>{['A','B'].forEach((tag,i)=>{
+      const el=document.querySelector('#inv'+tag+k),raw=el?el.value.trim():'';
+      const expected=p.side[i].cost;
+      if(raw===''){rows.push([p.month,tag,expected,'','','unentered']);const r=document.querySelector('#invR'+k);if(r)r.textContent='미입력';}
+      else{const actual=Number(raw),diff=actual-expected;rows.push([p.month,tag,expected,actual,diff,diff===0?'match':'difference']);const r=document.querySelector('#invR'+k);if(r)r.textContent=(diff>0?'+':'')+diff.toLocaleString()+'원 차이';}
+    })});
+    download(selected.mode+'-invoice-review.csv','\uFEFF'+rows.map(r=>r.join(',')).join('\r\n'));
+  }
   if(b.id==='save')download('conditions.json',JSON.stringify({format:'parcel-fork-v1',example,d:raw},null,2),'application/json')
 });
 $('#copyhead').onclick=()=>download('template.csv','\uFEFF'+HEADER+'\r\n');
