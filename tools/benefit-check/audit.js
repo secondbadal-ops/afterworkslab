@@ -184,14 +184,20 @@ export function audit(sources){
    const [ba,ca]=[bag(bs),bag(cs)];
    if(C&&(!bs.length||!cs.length)){
      g.notes.push(bs.length?'상세만':'전표만');
-     index(shifts,[g.id,g.t,ba.length?ba:ca].join('|'),()=>[[],[]])[bs.length?0:1].push(g);
+     if(g.id&&g.t)index(shifts,[g.id,g.t,ba.length?ba:ca].join('|'),()=>[[],[]])[bs.length?0:1].push(g);
      const other=ids.get(g.id.slice(0,-1))[bs.length?1:0];
      if([...other].some(s=>s!==g.id&&(s.endsWith('0')||g.id.endsWith('0'))))g.notes.push('끝자리 차이 후보');
    }else if(C&&g.delta)g.notes.push('금액 차이');
    else if(C&&ba.join(',')!==ca.join(','))g.notes.push('분개 구성 차이');
    if(g.id&&g.t&&(repeated(ba)||repeated(ca)))g.notes.push('같은 금액 반복');
  }
- for(const [bs,cs] of shifts.values())if(bs.length&&cs.length)for(const g of bs.concat(cs))g.notes.push('다른 날 후보');
+ let shiftNo=0;
+ for(const [bs,cs] of shifts.values())if(bs.length&&cs.length){
+   const id='S'+(++shiftNo),multi=bs.length>1||cs.length>1;
+   const peer=(g,side)=>({side,d:g.d,total:side==='상세'?g.b:g.c,rows:g.rows[side==='상세'?0:1].map(r=>({n:r.n,a:r.a}))});
+   for(const g of bs){g.notes.push('다른 날 후보');g.shift={id,multi,peers:cs.map(p=>peer(p,'전표'))}}
+   for(const g of cs){g.notes.push('다른 날 후보');g.shift={id,multi,peers:bs.map(p=>peer(p,'상세'))}}
+ }
  const timeline=[...days.values()].sort((x,y)=>x.d.localeCompare(y.d));
  // Follow report order before any screen sort/filter: equal masked suffixes
  // are not equal orders. Never assign codes by amount, suffix or current page.

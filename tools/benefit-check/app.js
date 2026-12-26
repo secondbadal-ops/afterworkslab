@@ -169,6 +169,7 @@ function groupView(d){
     g.rows.slice(0,out.erp?2:1).forEach((xs,i)=>{
        const a=document.createElement('p');a.textContent=tag[i+1]+' '+money(i?g.c:g.b)+' · '+(xs.length?xs.slice(0,20).map(r=>r.n+'행 '+fmt(r.a)).join(', '):'행 없음')+(xs.length>20?' … 전체는 엑셀에서 확인':'');box.append(a);
     });
+    if(g.shift){const a=document.createElement('p');a.textContent='날짜 불일치 후보 '+g.shift.id+' · '+(g.shift.multi?'복수 후보 — 확정하지 않음':'1:1 후보 — 자동 상계 아님')+' · 상대 '+g.shift.peers.slice(0,20).map(p=>p.side+' '+p.d+' · '+p.rows.map(r=>r.n+'행 '+fmt(r.a)).join(', ')).join(' / ')+(g.shift.peers.length>20?' … 전체는 엑셀에서 확인':'');box.append(a)}
  });
  pagination($('groupsPager'),gs.length,gPage,5,k=>{gPage=k;groupView(d)});
 }

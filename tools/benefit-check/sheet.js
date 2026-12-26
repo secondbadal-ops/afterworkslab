@@ -133,6 +133,17 @@ export function report(out,sources){
    for(const group of day.groups)g.push([day.d,group.orderCode,cod(t,group.t,'T'),group.b,group.c,group.delta,group.notes.join(' · ')||(out.erp?'차이 없음':'상세 집계'),nextStep(group)]);
    day.rows.forEach((xs,j)=>xs.forEach(a=>r.push([labels[j],a.d,a.n,a.orderCode||'',cod(t,a.t,'T'),a.a])));
  }
- return workbook([['점검 요약',brief],['날짜별',d],['구성별',g],['원본 행 참조',r]]);
+ const sh=[['후보 ID','구분','주문 코드','항목 코드','자료','예정일','원본 행 번호','금액 구성','합계']];
+ const cand=new Map();
+ for(const day of out.days)for(const group of day.groups)if(group.shift){
+   if(!cand.has(group.shift.id))cand.set(group.shift.id,{multi:group.shift.multi,groups:[]});
+   cand.get(group.shift.id).groups.push(group);
+ }
+ for(const [id,c] of cand)for(const group of c.groups){
+   const side=group.rows[0].length?0:1,xs=group.rows[side];
+   sh.push([id,c.multi?'복수 후보':'1:1 후보',group.orderCode,cod(t,group.t,'T'),side?'전표':'상세',group.d,xs.map(a=>a.n).join(', '),xs.map(a=>a.a).join(', '),side?group.c:group.b]);
+ }
+ if(sh.length===1)sh.push(['후보 없음','','','','','','','','']);
+ return workbook([['점검 요약',brief],['날짜별',d],['구성별',g],['날짜 불일치 후보',sh],['원본 행 참조',r]]);
 }
 
