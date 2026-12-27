@@ -220,11 +220,12 @@ function fmtDate(d){return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getD
 function updateCost(){
   var g=+document.getElementById("genuinePrice").value||0;
   var c=+document.getElementById("compatPrice").value||0;
-  var daily=+document.getElementById("dailyUse").value||0;
+  var dailyRaw=document.getElementById("dailyUse").value.trim();var daily=dailyRaw===""?0:+dailyRaw;
   var b90=document.getElementById("brita90");
   if(b90&&current&&current.brand==="브리타"){
-    var stockEl=document.getElementById("britaStock");var stock=stockEl?+stockEl.value:0;
-    if(!(stock>=0)||!Number.isInteger(stock)){b90.textContent="재고는 0 이상의 정수로 넣어 주세요.";}
+    var stockEl=document.getElementById("britaStock");var stockRaw=stockEl?stockEl.value.trim():"";var stock=stockRaw===""?NaN:+stockRaw;
+    if(stockRaw===""||!(stock>=0)||!Number.isInteger(stock)){b90.textContent="재고를 0 이상의 정수로 넣어 주세요. 빈칸은 미입력이라 구매량을 계산하지 않습니다.";}
+    else if(dailyRaw!==""&&(!(daily>=0)||!isFinite(daily))){b90.textContent="하루 사용량은 0 이상의 숫자로 넣어 주세요. 잘못된 값이라 구매량을 계산하지 않습니다.";}
     else{
       var cycle=(daily>0&&isFinite(daily))?Math.min(28,Math.ceil(150/daily)):28;
       var need=Math.ceil(90/cycle);
