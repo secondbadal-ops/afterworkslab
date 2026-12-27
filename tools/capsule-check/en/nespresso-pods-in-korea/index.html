@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nespresso Pods in Korea: Price per Pod (Original vs Vertuo)</title>
+<meta name="description" content="Compare Nespresso Original and Vertuo pod prices in Korea per pod, and check whether buying in Korea beats your home price.">
+<link rel="canonical" href="https://afterworkslab.com/tools/capsule-check/en/nespresso-pods-in-korea/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TNNYVBCH7Q');</script>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6}label{display:block;margin:1rem 0 .3rem}select,input{font-size:1rem;padding:.5rem;width:100%}button{font-size:1rem;padding:.7rem 1.2rem;margin-top:1rem}#result{margin-top:1.5rem;border:1px solid #ccc;border-radius:8px;padding:1rem;display:none}.buy{display:inline-block;background:#0a7;color:#fff;padding:.7rem 1.2rem;border-radius:8px;text-decoration:none;margin-top:.5rem}</style></head>
+<body><h1>Nespresso Pods in Korea: Price per Pod</h1>
+<p>Visiting or living in Korea and wondering if Nespresso pods are cheaper here? Pick your machine type and compare the Korean price per pod with what you pay at home. Prices checked 2026-12-25 and may change.</p>
+<label>Machine type</label><select id="type"><option value="">Select…</option><option value="original">Original</option><option value="vertuo">Vertuo</option></select>
+<label>Delivery</label><select id="ship"><option value="">Select…</option><option value="kr">Delivery in South Korea</option><option value="other">Outside South Korea</option></select>
+<label>Your home price per pod (optional, in your currency)</label><input id="home" type="number" step="0.01" min="0" placeholder="e.g. 0.90">
+<label>Exchange rate: KRW per 1 unit of your currency (optional)</label><input id="fx" type="number" step="0.01" min="0" placeholder="e.g. 1450">
+<button onclick="check()">Compare</button>
+<div id="result"></div>
+<p><small>Original and Vertuo capsules are not interchangeable. Check your machine type before buying.</small></p>
+<script>
+var data={original:{name:"Starbucks House Blend by Nespresso, 50 capsules",price:32200,count:50,link:"https://link.coupang.com/a/jMyhREsEyi"},vertuo:{name:"Nespresso Vertuo Melozio, 40 capsules (10 x 4)",price:40000,count:40,link:"https://link.coupang.com/a/jMyvgERxcG"}};
+function check(){var t=document.getElementById('type').value,s=document.getElementById('ship').value,r=document.getElementById('result');r.style.display='block';
+if(!t||!s){r.innerHTML='Please select your machine type and delivery country.';return}
+var d=data[t],per=Math.round(d.price/d.count);
+var html='<strong>'+d.name+'</strong><br>Korea price: ₩'+d.price.toLocaleString()+' for '+d.count+' pods = <strong>₩'+per.toLocaleString()+' per pod</strong>.';
+var home=parseFloat(document.getElementById('home').value),fx=parseFloat(document.getElementById('fx').value);
+if(home>0&&fx>0){var homeKrw=Math.round(home*fx);html+='<br>Your home price ≈ ₩'+homeKrw.toLocaleString()+' per pod. '+(per<homeKrw?'Korea is cheaper by ₩'+(homeKrw-per).toLocaleString()+' per pod.':per>homeKrw?'Your home price is cheaper by ₩'+(per-homeKrw).toLocaleString()+' per pod.':'Same price.')}
+if(s==='kr'){html+='<br><a class="buy" href="'+d.link+'" target="_blank" rel="sponsored nofollow noopener" onclick="gtag(\'event\',\'affiliate_click\',{page:\'nespresso-pods-in-korea\',item:\''+t+'\'})">Buy in Korea</a><br><small>Affiliate disclosure: we may earn a commission if you buy through this link, at no extra cost to you.</small>'}
+else{html+='<br>We only link to Korean delivery offers. For delivery outside South Korea, buy the same product from the manufacturer or an authorized seller in your country.'}
+r.innerHTML=html}
+</script></body></html>
