@@ -177,7 +177,8 @@ function showResult(m){
     +'<tr><th>필요 개수</th><td>'+m.qty+'개'+(m.qty>1?' (한 번에 '+m.qty+'개 필요)':'')+'</td></tr>'
     +(m.note?'<tr><th>주의</th><td>'+m.note+'</td></tr>':'')
     +'</table>'
-    +'<p class="hint">상품 상세에 이 품번이 적혀 있으면 맞는 필터입니다. 품번이 다르면 규격이 달라 맞지 않을 수 있어요.</p>';
+    +'<p class="hint">상품 상세에 이 품번이 적혀 있으면 맞는 필터입니다. 품번이 다르면 규격이 달라 맞지 않을 수 있어요.</p>'
+    +(m.unconfirmed?'':'<p><button type="button" id="saveModel" style="padding:10px 14px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;cursor:pointer;font-size:15px">내 공기청정기 모델로 저장</button> <button type="button" id="clearSavedModel" style="padding:10px 14px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;cursor:pointer;font-size:15px">저장 삭제</button></p>');
   r.hidden=false;
   document.getElementById("cycleMonths").value=m.cycle_months;
   document.getElementById("compatCycleMonths").value="";
@@ -197,6 +198,8 @@ function showResult(m){
       +(m.brand==="다이슨"&&aff?'<p><button type="button" id="dysonPriceApply" style="padding:10px 14px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;cursor:pointer;font-size:15px">일체형 1세트 19,900원(12/25 확인가)을 계산기에 적용</button></p><p class="hint">현재 판매가가 아닙니다. 적용 후 직접 수정할 수 있습니다.</p>':'')
       +(aff?'<p class="hint">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>':'');
   }
+  var sm=document.getElementById("saveModel"); if(sm) sm.addEventListener("click",function(){try{localStorage.setItem("awl-airfilter-model",JSON.stringify({brand:m.brand,model:m.model}));sm.textContent="저장했습니다";}catch(e){}});
+  var cm=document.getElementById("clearSavedModel"); if(cm) cm.addEventListener("click",function(){try{localStorage.removeItem("awl-airfilter-model");cm.textContent="삭제했습니다";}catch(e){}});
   var dp=document.getElementById("dysonPriceApply");
   if(dp) dp.addEventListener("click",function(){document.getElementById("compatPrice").value=19900;document.getElementById("compatPackQty").value=1;calcCost();});
   calcCost(); calcDate();
@@ -330,6 +333,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".model-pick"),function(b
     document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
   });
 });
+try{var saved=JSON.parse(localStorage.getItem("awl-airfilter-model")||"null");if(saved&&saved.brand&&saved.model){var sm2=MODELS.filter(function(m){return m.brand===saved.brand&&m.model===saved.model&&!m.unconfirmed;});if(sm2.length===1){document.getElementById("brand").value=sm2[0].brand;document.getElementById("model").value=sm2[0].model;showResult(sm2[0]);}}}catch(e){}
 </script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&window.gtag)gtag('event','affiliate_click',{tool:'airfilter-check',filter_code:a.getAttribute('data-filter'),model:a.getAttribute('data-model')});});</script>
 <nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9"><strong>소모품 맞나? 다른 도구</strong><br><a href="/tools/airfilter-check/">공기청정기 필터 맞나?</a> · <a href="/tools/waterfilter-check/">정수기 필터 맞나?</a> · <a href="/tools/capsule-check/">캡슐커피 호환 맞나?</a> · <a href="/tools/toothbrush-check/">전동칫솔모 맞나?</a> · <a href="/tools/robotcheck/">먼지봉투 맞나?</a> · <a href="/tools/blanket-check/">이불 맞나?</a> · <a href="/">홈</a></nav></body></html>
