@@ -106,11 +106,11 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <h2>정품 vs 호환, 1년 유지비 계산</h2>
 <p class="hint">칫솔모 교체 주기는 약 3개월이라 1년에 4개가 필요합니다. 묶음 가격과 개수를 넣으면 개당가와 1년 유지비를 계산합니다. 참고 실측가(2026-12-23): 오랄비 호환모 개당 약 1,700원, 오랄비 iO 정품 4개입 약 36,760~37,900원, 필립스 W2 정품 4개입 24,420원부터(판매처별 상이), 샤오미 T300·T500 호환모 8개 14,400원(개당 1,800원, 쿠팡 확인). 가격은 판매처마다 다르니 지금 보고 있는 가격을 넣어 보세요.</p>
 <div class="pair">
-<div><label for="familyCount">같은 규격 사용 인원</label><input id="familyCount" type="number" min="1" max="20" step="1" value="1"></div><div><label for="genuineBundle">정품 묶음 가격 (원)</label><input id="genuineBundle" type="number" min="0" step="100" placeholder="예: 37900"></div>
+<div><label for="familyCount">같은 규격 사용 인원</label><input id="familyCount" type="number" min="1" max="20" step="1" value="1"></div><div><label for="genuineBundle">정품 묶음 가격 (원)</label><input id="genuineBundle" type="number" min="1" step="1" placeholder="예: 37900"></div>
 <div><label for="genuineCount">정품 묶음 개수</label><input id="genuineCount" type="number" min="1" max="20" value="4"></div>
 </div>
 <div class="pair">
-<div><label for="compatBundle">호환 묶음 가격 (원)</label><input id="compatBundle" type="number" min="0" step="100" placeholder="예: 12000"></div>
+<div><label for="compatBundle">호환 묶음 가격 (원)</label><input id="compatBundle" type="number" min="1" step="1" placeholder="예: 12000"></div>
 <div><label for="compatCount">호환 묶음 개수</label><input id="compatCount" type="number" min="1" max="20" value="8"></div>
 </div>
 <div id="costResult" aria-live="polite"></div>
@@ -245,11 +245,11 @@ function calcCost(){
   var fam=Number(famRaw);
   if(!/^\d+$/.test(famRaw)||fam<1||fam>20){document.getElementById("costResult").innerHTML='<p class="hint">같은 규격을 쓰는 인원을 1~20명 사이 정수로 입력해 주세요.</p>';return;}
   var need=fam*4;
-  var gb=+document.getElementById("genuineBundle").value||0;
-  var gc=Math.max(1,+document.getElementById("genuineCount").value||1);
-  var cb=+document.getElementById("compatBundle").value||0;
-  var cc=Math.max(1,+document.getElementById("compatCount").value||1);
+  var gbRaw=document.getElementById("genuineBundle").value.trim(),gcRaw=document.getElementById("genuineCount").value.trim(),cbRaw=document.getElementById("compatBundle").value.trim(),ccRaw=document.getElementById("compatCount").value.trim();
   var box=document.getElementById("costResult");
+  function validPair(pr,cr){if(!pr&&!cr)return true;return /^\d+$/.test(pr)&&+pr>0&&/^\d+$/.test(cr)&&+cr>=1&&+cr<=20;}
+  if(!validPair(gbRaw,gcRaw)||!validPair(cbRaw,ccRaw)){box.innerHTML='<p class="hint">가격을 넣은 상품은 양의 정수 원 단위 가격과 1~20개 사이 묶음 개수를 함께 입력해 주세요.</p>';return;}
+  var gb=gbRaw?+gbRaw:0,gc=gcRaw?+gcRaw:1,cb=cbRaw?+cbRaw:0,cc=ccRaw?+ccRaw:1;
   if(!gb && !cb){ box.innerHTML=""; return; }
   var gEach=gb/gc, cEach=cb/cc;
   var gPacks=Math.ceil(need/gc),cPacks=Math.ceil(need/cc);var html='<table><tr><th></th><th>개당가</th><th>1년 소비 환산액 (4개)</th><th>실제 첫해 결제액</th><th>남는 칫솔모</th></tr>';
