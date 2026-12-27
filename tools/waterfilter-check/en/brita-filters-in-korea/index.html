@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brita Filters in Korea: 90-Day Cost vs Bottled Water</title>
+<meta name="description" content="Compare the 90-day cost of Brita MAXTRA PRO filters in Korea with bottled water. Pick your jug model — Marella, Flow, Cube On or Rule — and enter your bottled-water price.">
+<link rel="canonical" href="https://afterworkslab.com/tools/waterfilter-check/en/brita-filters-in-korea/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-TNNYVBCH7Q');</script>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6}label{display:block;margin:1rem 0 .3rem}select,input{font-size:1rem;padding:.5rem;width:100%}button{font-size:1rem;padding:.7rem 1.2rem;margin-top:1rem}#result{margin-top:1.5rem;border:1px solid #ccc;border-radius:8px;padding:1rem;display:none}.buy{display:inline-block;background:#0a7;color:#fff;padding:.7rem 1.2rem;border-radius:8px;text-decoration:none;margin-top:.5rem}</style></head>
+<body><h1>Brita Filters in Korea: 90-Day Cost vs Bottled Water</h1>
+<p>Living in Korea and buying bottled water every week? Pick your Brita jug model and compare what 90 days of filters cost against 90 days of bottled water. Filter prices checked in December 2026 and may change. This page compares cost only — it does not judge water quality or safety.</p>
+<label>Your Brita model</label><select id="model"><option value="">Select…</option><option value="marella">Marella</option><option value="flow">Flow</option><option value="cube">Cube On</option><option value="rule">Rule</option><option value="other">Other / not sure</option></select>
+<label>Delivery</label><select id="ship"><option value="">Select…</option><option value="kr">Delivery in South Korea</option><option value="other">Outside South Korea</option></select>
+<label>Water you drink per day (liters)</label><input id="liters" type="number" step="0.5" min="0" value="2">
+<label>Your bottled-water price per 2L bottle (KRW)</label><input id="bottle" type="number" step="10" min="0" value="500">
+<label>Jug purchase price, if you still need to buy one (KRW, optional)</label><input id="jug" type="number" step="100" min="0" placeholder="0 if you already own the jug">
+<button onclick="check()">Compare 90 days</button>
+<div id="result"></div>
+<p><small>How the math works: we assume a fresh filter at day 0, no spare filters in stock, and a conservative replacement every 28 days, so 90 days needs 4 filters (days 0, 28, 56, 84). Your actual replacement timing depends on usage and the manufacturer's guidance. MAXTRA PRO Pure Performance and MAXTRA PRO Limescale Expert are different filter types — check which one your jug and local water call for before buying.</small></p>
+<script>
+var data={marella:{label:"Marella",name:"BRITA MAXTRA PRO Pure Performance, 6-pack (3 x 2)",price:36990,count:6,link:"https://link.coupang.com/a/jKLWePTP2G"},
+flow:{label:"Flow",name:"BRITA MAXTRA PRO Pure Performance, 6-pack (3 x 2)",price:36990,count:6,link:"https://link.coupang.com/a/jKLWePTP2G"},
+cube:{label:"Cube On",name:"BRITA MAXTRA PRO Limescale Expert, 3-pack",price:25900,count:3,link:"https://link.coupang.com/a/jK3LCnfNkq"},
+rule:{label:"Rule",name:"BRITA MAXTRA PRO Limescale Expert, 3-pack",price:25900,count:3,link:"https://link.coupang.com/a/jK3LCnfNkq"}};
+function check(){var m=document.getElementById('model').value,s=document.getElementById('ship').value,r=document.getElementById('result');r.style.display='block';
+if(!m||!s){r.innerHTML='Please select your model and delivery country.';return}
+if(m==='other'){r.innerHTML='We only price filters for Marella, Flow, Cube On and Rule here. If your model is different or you are not sure, check the filter type printed on your jug or cartridge before buying — the wrong filter type will not fit or perform as intended.';return}
+var d=data[m],liters=parseFloat(document.getElementById('liters').value),bottle=parseFloat(document.getElementById('bottle').value),jug=parseFloat(document.getElementById('jug').value)||0;
+if(!(liters>0)||!(bottle>=0)){r.innerHTML='Please enter how much water you drink per day and your bottled-water price per 2L.';return}
+var need=4,packs=Math.ceil(need/d.count),filterCost=packs*d.price,left=packs*d.count-need;
+var bottledCost=Math.round(liters*90/2*bottle),total=filterCost+jug;
+var html='<strong>'+d.label+'</strong> — '+d.name+'<br>Korea price: ₩'+d.price.toLocaleString()+' for '+d.count+' filters.';
+html+='<br>90 days at a conservative 28-day replacement needs <strong>'+need+' filters</strong>: '+packs+' pack(s) = <strong>₩'+filterCost.toLocaleString()+'</strong>'+(left>0?', with '+left+' filter(s) left over for the next period.':'.');
+if(jug>0){html+='<br>Adding your jug price of ₩'+jug.toLocaleString()+', the first 90 days come to <strong>₩'+total.toLocaleString()+'</strong>.'}
+html+='<br>Bottled water for 90 days at '+liters+'L/day and ₩'+bottle.toLocaleString()+' per 2L: <strong>₩'+bottledCost.toLocaleString()+'</strong>.';
+html+='<br>'+(total<bottledCost?'Filtering costs ₩'+(bottledCost-total).toLocaleString()+' less over these 90 days.':total>bottledCost?'Bottled water costs ₩'+(total-bottledCost).toLocaleString()+' less over these 90 days.':'The two come out the same over these 90 days.');
+if(s==='kr'){html+='<br><a class="buy" href="'+d.link+'" target="_blank" rel="sponsored nofollow noopener" onclick="gtag(\'event\',\'affiliate_click\',{page:\'brita-filters-in-korea\',item:\''+m+'\'})">Buy filters in Korea</a><br><small>Affiliate disclosure: we may earn a commission if you buy through this link, at no extra cost to you.</small>'}
+else{html+='<br>We only link to Korean delivery offers. For delivery outside South Korea, buy the same filter type from the manufacturer or an authorized seller in your country.'}
+r.innerHTML=html}
+</script></body></html>
