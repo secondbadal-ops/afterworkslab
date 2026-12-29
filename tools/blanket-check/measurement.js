@@ -11,6 +11,7 @@
     var link = event.target.closest('a[data-affiliate]');
     if (!link) return;
     gtag('event', 'affiliate_click', {
+      tool_id: 'blanket-check',
       affiliate: link.getAttribute('data-affiliate'),
       product: link.getAttribute('data-product') || '',
       link_url: link.href,
