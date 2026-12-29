@@ -208,6 +208,8 @@ function showResult(m,opts){
     document.getElementById("x71pro").onclick=function(){document.getElementById("buyBox").innerHTML="<p>업무용·미확인 X7.1에는 가정용 캡슐 링크를 열지 않습니다. 본체 표기의 Home/Professional을 확인하세요.</p>";};
   }else if(m.model==="프란시스 Y3.3"){
     document.getElementById("buyBox").innerHTML="<p>일리 CLASSICO 이퍼에스프레소 에스프레소 18캡슐×3개(54캡슐)입니다. Y3.3 전용 규격이며 네스프레소·돌체구스토 머신과 X7.1 업무용에는 맞지 않습니다.</p><a class='cta' href='https://link.coupang.com/a/jKSO2ZT5au' target='_blank' rel='sponsored nofollow noopener' data-product='ILLY_IPERESPRESSO_CLASSICO' data-model='"+esc(m.model)+"' onclick=\"if(typeof gtag==='function'){gtag('event','affiliate_click',{tool_id:'capsule-check',product:'ILLY_IPERESPRESSO_CLASSICO',model:'"+esc(m.model)+"',placement:'result'});}\">쿠팡에서 일리 클라시코 이퍼에스프레소 54캡슐 보기 · 37,410원</a><button type='button' class='cta' onclick='fillCalc(37410,54)'>이 상품 가격으로 1잔·1년 비용 계산 (2026-12-25 확인가)</button><p class='hint'>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>";
+  }else if(!m.unconfirmed&&m.brand==="돌체구스토"&&m.system==="돌체구스토 네오"&&m.model==="네오(NEO)"){
+    document.getElementById("buyBox").innerHTML="<p>네스카페 돌체구스토 네오 아메리카노 미디엄 12캡슐은 NEO 전용 종이 기반 캡슐입니다. 기존 돌체구스토 오리지널 캡슐과는 호환되지 않습니다.</p><a class='cta' href='https://www.dolce-gusto.co.kr/all-flavours/neo-americano-medium-12-pods' target='_blank' rel='noopener noreferrer'>돌체구스토 공식몰에서 NEO 전용 캡슐 보기</a><p class='hint'>쿠팡 제휴 링크가 준비되기 전까지 제공하는 공식몰 일반 링크입니다. 이 링크에는 제휴 수수료가 없습니다. 가격·재고·배송 조건은 공식몰에서 확인하세요.</p>";
   }else{
     document.getElementById("buyBox").innerHTML="<p>쿠팡에서 아래 검색어를 복사해 검색하세요.</p><div class='search-term'>"+esc(m.coupang_search_term)+"</div><div class='cta'>구매 링크 준비 중</div>";
   }
