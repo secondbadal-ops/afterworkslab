@@ -265,4 +265,6 @@ var rows=MODELS.map(function(m){return "<tr><td>"+esc(m.brand)+"</td><td>"+esc(m
 document.getElementById("modelTable").innerHTML="<table><tr><th>브랜드</th><th>모델</th><th>시스템</th></tr>"+rows+"</table>";
 (function(){if(new URLSearchParams(window.location.search).get("from")==="nespresso-original"){document.getElementById("brand").value="";document.getElementById("model").value="";return;}try{var saved=JSON.parse(localStorage.getItem("awl-capsule-machine")||"null");if(!saved)return;var found=MODELS.filter(function(m){return m.brand===saved.brand&&m.model===saved.model;});if(found.length!==1)return;document.getElementById("brand").value=found[0].brand;document.getElementById("model").value=found[0].model;showResult(found[0],{noScroll:true});}catch(e){}})();
 </script>
+
+<nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9"><strong>소모품 맞나? 다른 도구</strong><br><a href="/tools/airfilter-check/">공기청정기 필터 맞나?</a> · <a href="/tools/robotcheck/">먼지봉투 맞나?</a> · <a href="/tools/blanket-check/">이불 맞나?</a> · <a href="/">홈</a></nav>
 </body></html>
