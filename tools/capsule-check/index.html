@@ -263,6 +263,6 @@ function calcCost(){
 calcCost();
 var rows=MODELS.map(function(m){return "<tr><td>"+esc(m.brand)+"</td><td>"+esc(m.model)+(m.badge?" <span class='badge warn'>"+esc(m.badge)+"</span>":"")+"</td><td>"+esc(m.system)+"</td></tr>";}).join("");
 document.getElementById("modelTable").innerHTML="<table><tr><th>브랜드</th><th>모델</th><th>시스템</th></tr>"+rows+"</table>";
-(function(){try{var saved=JSON.parse(localStorage.getItem("awl-capsule-machine")||"null");if(!saved)return;var found=MODELS.filter(function(m){return m.brand===saved.brand&&m.model===saved.model;});if(found.length!==1)return;document.getElementById("brand").value=found[0].brand;document.getElementById("model").value=found[0].model;showResult(found[0],{noScroll:true});}catch(e){}})();
+(function(){if(new URLSearchParams(window.location.search).get("from")==="nespresso-original"){document.getElementById("brand").value="";document.getElementById("model").value="";return;}try{var saved=JSON.parse(localStorage.getItem("awl-capsule-machine")||"null");if(!saved)return;var found=MODELS.filter(function(m){return m.brand===saved.brand&&m.model===saved.model;});if(found.length!==1)return;document.getElementById("brand").value=found[0].brand;document.getElementById("model").value=found[0].model;showResult(found[0],{noScroll:true});}catch(e){}})();
 </script>
 </body></html>
