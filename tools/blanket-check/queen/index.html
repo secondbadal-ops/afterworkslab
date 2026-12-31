@@ -44,7 +44,25 @@
 <tr><td>퀸(Q) 커버형 대표값</td><td>200×230cm</td><td>25cm</td><td>넉넉해요</td></tr>
 <tr><td>킹(K) 커버형 대표값</td><td>220×240cm</td><td>35cm</td><td>넉넉해요</td></tr>
 </tbody></table><p>더블 이불 180cm 폭은 양쪽 15cm로 딱 맞는 수준, 퀸/킹 겸용 200cm 폭은 양쪽 25cm로 넉넉해요. 둘이 덮는다면 200cm 폭 쪽이 여유 있어요.</p>
-<section class="card" aria-label="규격별 이불 보기">
+<section class="card" id="queen-cover-check" aria-labelledby="queen-cover-title">
+<h2 id="queen-cover-title">퀸 이불커버와 이불솜 사이즈 맞추기</h2>
+<p>퀸이라는 이름만 같아도 실제 치수는 다를 수 있어요. 기존 이불솜의 실측 가로·세로와 사려는 커버의 내부 치수를 대조하세요. 매트리스 치수는 사용하지 않습니다.</p>
+<div class="row">
+<div><label for="queen-insert-w">이불솜 가로 (cm)</label><input id="queen-insert-w" type="number" inputmode="decimal" min="50" max="300" step="0.5" placeholder="예: 200"></div>
+<div><label for="queen-insert-l">이불솜 세로 (cm)</label><input id="queen-insert-l" type="number" inputmode="decimal" min="50" max="300" step="0.5" placeholder="예: 230"></div>
+<div><label for="queen-cover-w">커버 내부 가로 (cm)</label><input id="queen-cover-w" type="number" inputmode="decimal" min="50" max="300" step="0.5" placeholder="예: 200"></div>
+<div><label for="queen-cover-l">커버 내부 세로 (cm)</label><input id="queen-cover-l" type="number" inputmode="decimal" min="50" max="300" step="0.5" placeholder="예: 220"></div>
+</div>
+<label for="queen-cover-rotate">솜을 90도 돌려 넣을 수 있나요?</label>
+<select id="queen-cover-rotate"><option value="no">아니요 또는 미확인</option><option value="yes">예, 고정끈 위치·방향 확인 완료</option></select>
+<button class="affiliate-slot" type="button" id="queen-cover-run">솜과 커버 치수 대조</button>
+<p id="queen-cover-result" role="status" aria-live="polite"></p>
+<p class="note" id="queen-cover-spec" hidden></p>
+<p id="queen-cover-next" hidden><a href="#queen-buy">기존 퀸 이불 상품 안내에서 실제 커버형·치수 확인하기 →</a></p>
+<p class="note">숫자가 같아도 솜 두께, 봉제 여유, 지퍼 개구부, 고정끈 위치, 세탁 수축과 제조사 권장 규격을 확인해야 합니다. 이 대조는 실제 상품 적합 보증이 아니며 아래 제휴 상품이 커버인지도 확인되지 않았습니다.</p>
+</section>
+<script defer src="cover-check.js"></script>
+<section class="card" id="queen-buy" aria-label="규격별 이불 보기">
 <h2>규격별 이불 보기</h2>
 <p class="disclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <a class="affiliate-slot affiliate-slot--primary" data-affiliate="coupang" data-product="blanket-queen" href="https://link.coupang.com/a/jEJKNuOhrM" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 퀸 이불 보기 (새 창)</a> <a class="affiliate-slot affiliate-slot--secondary" data-affiliate="coupang" data-product="blanket-ss" href="https://link.coupang.com/a/jEJB89A3oa" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 슈퍼싱글 이불 보기 (새 창)</a> <a class="affiliate-slot affiliate-slot--secondary" data-affiliate="coupang" data-product="blanket-king" href="https://link.coupang.com/a/jEJTiDrp4S" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 킹 이불 보기 (새 창)</a>
