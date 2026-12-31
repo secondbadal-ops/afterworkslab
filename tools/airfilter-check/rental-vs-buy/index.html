@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico">
+<title>공기청정기 렌탈 vs 구매 | 같은 계약기간 총비용 비교</title>
+<meta name="description" content="공기청정기 렌탈 견적의 월납 합계와 별도 필터비, 일시불 구매 시 교체 필터비를 같은 기간으로 비교합니다. 계약 종료 소유권도 확인하세요.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f6f8"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://afterworkslab.com/tools/airfilter-check/rental-vs-buy/">
+<meta property="og:type" content="website"><meta property="og:title" content="공기청정기 렌탈 vs 구매 총비용 비교"><meta property="og:description" content="확정된 렌탈 견적과 필터 구매 비용을 같은 계약기간으로 계산합니다."><meta property="og:url" content="https://afterworkslab.com/tools/airfilter-check/rental-vs-buy/"><meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TNNYVBCH7Q',{anonymize_ip:true});</script>
+<link rel="stylesheet" href="compare.css"><script defer src="compare.js"></script>
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">공기청정기 필터 맞나?</a> · 렌탈과 구매 비교</nav>
+<h1>공기청정기 렌탈, 일시불 구매보다 얼마나 들까?</h1>
+<p>같은 제품을 같은 기간 사용한다고 가정합니다. 렌탈 견적의 확정된 결제 합계와 직접 구매할 때 필요한 필터 비용을 비교하세요. 할인이 확정되지 않았다면 할인 전 견적을 사용합니다.</p>
+<form id="rental-compare" novalidate>
+<label for="months">렌탈 계약기간 (개월)</label><input id="months" type="number" inputmode="numeric" min="1" max="120" step="1" required>
+<fieldset><legend>A · 렌탈/구독 견적</legend>
+<label for="monthly-total">계약 전체 월납금 합계 (원)</label><input id="monthly-total" type="number" inputmode="numeric" min="0" max="100000000" step="1" required>
+<p class="hint">예: 월 20,000원 × 36개월 = 720,000원. 기간별 요금이 다르면 각각 합산하세요. 카드 실적 미충족 할인은 빼지 않습니다.</p>
+<label for="rent-extra">별도 등록·설치·종료 비용 및 미포함 필터·관리비 합계 (원)</label><input id="rent-extra" type="number" inputmode="numeric" min="0" max="100000000" step="1" required><p class="hint">월납금에 모두 포함된 것이 확인된 경우에만 0원. 중도해지하지 않고 계약을 마치는 기준입니다.</p>
+<label for="ownership">계약 만료 시 제품 소유권</label><select id="ownership" required><option value="">선택하세요</option><option value="own">완납 후 내 소유</option><option value="return">반납·별도 인수 비용 미확정</option><option value="unknown">아직 미확인</option></select></fieldset>
+<fieldset><legend>B · 일시불 구매 견적</legend>
+<label for="purchase">기기 구매 결제액 (원, 배송·설치 포함)</label><input id="purchase" type="number" inputmode="numeric" min="0" max="100000000" step="1" required>
+<label for="first">최초 사용 필터 포함 여부</label><select id="first" required><option value="">선택하세요</option><option value="included">포함 (기본 필터 장착)</option><option value="separate">별도 구매</option></select>
+<label for="cycle">교체 주기 (개월, 공식 안내·실사용 계획 기준)</label><input id="cycle" type="number" inputmode="numeric" min="1" max="120" step="1" required>
+<label for="set-price">매회 교체 필터 전체 세트 실결제액 (원)</label><input id="set-price" type="number" inputmode="numeric" min="0" max="10000000" step="1" required>
+<label for="buy-extra">기간 중 기타 별도 관리비 예상 합계 (원)</label><input id="buy-extra" type="number" inputmode="numeric" min="0" max="100000000" step="1" required>
+</fieldset>
+<div class="actions"><button type="submit">같은 기간 결제액 비교</button><button id="example" type="button">가상 예시 입력</button></div>
+</form>
+<section id="compare-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<noscript>계산에는 자바스크립트가 필요합니다.</noscript>
+<p class="note">최초 필터를 별도로 사는 경우 첫 달에 한 세트를 더합니다. 사용 기간 종료 시점에 새로 교체하는 것은 다음 기간 비용이므로 제외합니다. 각 세트를 따로 구입하는 가정이며, 묶음 구매·남은 재고·판매처별 배송비가 달라지면 실제 금액을 반영하세요. 전기요금, 시간가치, 중고가, 중도해지 위약금은 포함하지 않습니다. 소유권과 케어의 차이를 가격 차이로 환산하지 않으므로 어느 계약이 유리하다고 단정하지 않습니다.</p>
+<section><h2>견적에서 확인할 조건</h2><ul><li>의무기간, 전체 납부금, 선납·할인 조건과 계약 만료 시 소유권</li><li>필터 배송·방문 교체가 포함되는지, 그 횟수와 별도 비용</li><li>중도해지·이전설치·반납 조건은 계약서에서 별도 확인</li></ul><p>공식 근거: <a href="https://www.samsung.com/sec/air-cleaner/all-air-cleaner/" rel="noopener noreferrer">삼성 공기청정기 구독 안내</a>에서 계약 기간과 케어 유형, 카드 적용 여부에 따라 실제 요금이 달라질 수 있음을 확인할 수 있습니다. 각 회사 견적 조건은 별도로 확인하세요.</p></section>
+<section><h2>필터 비용을 모른다면</h2><p>직접 구매할 모델의 정확한 품번·교체주기와 현재 구매 가능한 상품을 먼저 확인하세요.</p>
+<ul><li><a href="../" data-next="main">공기청정기 모델별 필터 확인·구매비 계산</a></li><li><a href="../ax60a5510wfd/" data-next="samsung">삼성 AX60A5510WFD 필터 가이드</a></li><li><a href="../as181daw/" data-next="lg">LG AS181DAW 필터 가이드</a></li></ul></section>
+</main></body></html>
