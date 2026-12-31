@@ -70,6 +70,10 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 .pick:hover{border-color:var(--teal)!important;background:#e6f4f0!important}
 @media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#cfx-g100d-reminder label{display:block;margin:12px 0 5px}
+#cfx-g100d-reminder button{width:100%;margin-top:16px}
+#cfx-g100d-reminder-result{font-weight:700;overflow-wrap:anywhere}
 </style>
 </head><body>
 <div class="wrap">
@@ -89,6 +93,19 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <p>호환 필터는 16,200원 안팎에서 확인됐습니다(2026-11-30 확인 기준, 판매처마다 다릅니다).</p>
 <p><a class="primary" href="../">내 모델로 다시 확인하기 →</a></p>
 </section>
+<section class="card" id="cfx-g100d-reminder" aria-labelledby="cfx-g100d-reminder-title">
+<h2 id="cfx-g100d-reminder-title">다음 필터 구매일, 내 캘린더에 저장</h2>
+<p>CFX-G100D 품번과 이 구매 가이드를 다시 찾기 쉽게 일정 파일(.ics)로 저장하세요. 교체 시기는 사용 환경과 실제 필터 표시에 따라 다르므로 직접 정합니다.</p>
+<label for="cfx-reminder-due">내가 정한 다음 교체 점검일</label>
+<input type="date" id="cfx-reminder-due" required>
+<label for="cfx-reminder-lead">구매 확인 시점</label>
+<select id="cfx-reminder-lead"><option value="7">점검일 7일 전</option><option value="14">점검일 14일 전</option><option value="0">점검일 당일</option></select>
+<button type="button" id="cfx-reminder-save">캘린더 일정 파일 받기 (.ics)</button>
+<p id="cfx-g100d-reminder-result" role="status" aria-live="polite"></p>
+<p class="hint">다운로드한 파일을 사용하는 캘린더에서 직접 열어 저장하세요. 알림 여부는 앱에서 설정합니다. 날짜는 서버로 전송하지 않으며 일정에 제휴 링크나 자동 구매 기능은 넣지 않습니다. 교체 알림이 먼저 울리면 일정을 기다리지 말고 필터를 확인하세요.</p>
+<p class="hint">모델·품번 출처: <a href="https://www.samsungsvc.co.kr/shop/product/0000011344" target="_blank" rel="noopener noreferrer">삼성전자서비스 CFX-G100D 적용 모델 목록</a>.</p>
+<p><a href="#buy-title">지금 필터 구매 안내 보기 ↓</a></p>
+</section>
 <div class="notice"><strong>호환 필터, 다 같지 않습니다.</strong> 한국소비자원 시험(2026-07-28)에서 호환 필터 20종 중 기준을 충족한 제품은 4종이었고, 권장 교체 주기도 3~12개월로 편차가 컸습니다. 호환 필터를 고를 때는 소비자원 시험 통과 여부와 권장 주기를 함께 확인하세요.</div>
 <section class="card" aria-labelledby="buy-title">
 <h2 id="buy-title">필터 구매 안내</h2>
@@ -103,4 +120,46 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 </main>
 <footer><a href="../">공기청정기 필터 맞나? 홈으로</a> · 가격 예시는 2026-11-30 확인 기준이며 판매처에서 달라질 수 있습니다.</footer>
 </div>
-<script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-affiliate]');if(!a)return;if(window.gtag)gtag('event','affiliate_click',{affiliate:'coupang',tool_id:'airfilter-check',tool:'airfilter-check',product:a.dataset.filter,filter_code:a.dataset.filter,model:a.dataset.model,placement:'guide',page_path:location.pathname});});</script></body></html>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-affiliate]');if(!a)return;if(window.gtag)gtag('event','affiliate_click',{affiliate:'coupang',tool_id:'airfilter-check',tool:'airfilter-check',product:a.dataset.filter,filter_code:a.dataset.filter,model:a.dataset.model,placement:'guide',page_path:location.pathname});});</script>
+<script>
+(function(){
+  'use strict';
+  const get=id=>document.getElementById(id), due=get('cfx-reminder-due'), lead=get('cfx-reminder-lead'), result=get('cfx-g100d-reminder-result');
+  const day=86400000, url='https://afterworkslab.com/tools/airfilter-check/ax40a5310wmd/?utm_source=filter_calendar&utm_medium=reminder&utm_campaign=hit10_cfx_g100d#buy-title';
+  function ymd(d){return d.toISOString().slice(0,10);}
+  function localToday(){const n=new Date();return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()));}
+  function parse(s){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
+    const d=new Date(s+'T00:00:00Z');
+    return Number.isFinite(d.getTime())&&ymd(d)===s?d:null;
+  }
+  function bounds(){const t=localToday(),end=new Date(t.getTime()+730*day);due.min=ymd(t);due.max=ymd(end);return [t,end];}
+  function compact(d){return ymd(d).replace(/-/g,'');}
+  function escapeText(v){return v.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
+  function fold(line){
+    const enc=new TextEncoder();let current='',n=0,out=[];
+    for(const ch of line){const size=enc.encode(ch).length;if(n+size>73){out.push(current);current=' ';n=1;}current+=ch;n+=size;}
+    out.push(current);return out.join('\r\n');
+  }
+  function clear(){result.textContent='';}
+  [due,lead].forEach(el=>el.addEventListener('input',clear));
+  bounds();
+  get('cfx-reminder-save').addEventListener('click',function(){
+    clear();
+    const [today,max]=bounds(), d=parse(due.value), offset=Number(lead.value);
+    if(!d||d<today||d>max||!['0','7','14'].includes(lead.value)){
+      result.textContent='오늘부터 730일 이내의 유효한 점검일과 구매 확인 시점을 선택하세요.';return;
+    }
+    const proposed=new Date(d.getTime()-offset*day), reminder=proposed<today?today:proposed;
+    const next=new Date(reminder.getTime()+day);
+    const uid=(window.crypto&&typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'@afterworkslab.com';
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+    const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Afterworkslab//Filter reminder//KO','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+compact(reminder),'DTEND;VALUE=DATE:'+compact(next),'SUMMARY:'+escapeText('CFX-G100D 필터 구매 확인'),'DESCRIPTION:'+escapeText('삼성 AX40A5310WMD / CFX-G100D\n예정 점검일: '+ymd(d)+'\n필터 상태와 판매처 정품·호환 표기를 확인하세요.\n'+url),'URL:'+url,'TRANSP:TRANSPARENT','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+    const objectUrl=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));
+    const a=document.createElement('a');a.href=objectUrl;a.download='CFX-G100D_'+compact(reminder)+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+    result.textContent='구매 확인일 '+ymd(reminder)+' 일정 파일 생성. '+(proposed<today?'이미 지난 준비일 대신 오늘로 지정했습니다. ':'')+'캘린더에서 파일을 직접 열어 저장하세요.';
+    if(typeof gtag==='function')gtag('event','cfx_filter_calendar_download',{tool_id:'airfilter-check',model:'AX40A5310WMD',filter_code:'CFX-G100D',placement:'guide_calendar',lead_days:offset,clamped:proposed<today?'yes':'no'});
+  });
+})();
+</script>
+</body></html>
