@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico">
+<title>헤파필터 등급 확인 | H13·H14·99.97% 표시 비교</title>
+<meta name="description" content="헤파필터 H13·H14 등급과 0.3μm 99.97% 효율의 차이를 확인하고, 시험성적서의 시험대상·조건·효율 수치를 대조하세요.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f6f8"><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://afterworkslab.com/tools/airfilter-check/hepa-label/">
+<meta property="og:type" content="website"><meta property="og:title" content="헤파필터 H13·H14·99.97% 표시 확인"><meta property="og:description" content="시험 기준과 대상이 다르면 같은 효율로 비교하지 않습니다."><meta property="og:url" content="https://afterworkslab.com/tools/airfilter-check/hepa-label/"><meta property="og:image" content="https://afterworkslab.com/tools/airfilter-check/og.png"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TNNYVBCH7Q',{anonymize_ip:true});</script><script defer src="hepa.js"></script><link rel="stylesheet" href="hepa.css">
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">공기청정기 필터 맞나?</a> · 헤파필터 표시 확인</nav>
+<h1>헤파필터 H13·H14, 99.97%와 같은 뜻일까?</h1>
+<p>같은 숫자라도 시험 기준, 입자 크기, 필터 원단과 완성 필터의 차이로 결과가 달라집니다. 구매 후보의 시험성적서에서 해당 품번의 완성 필터를 시험한 수치를 찾아 아래 기준과 대조하세요.</p>
+<section class="reference"><h2>기준별 숫자 먼저 보기</h2><table><caption>서로 다른 기준의 최소 효율 참고값</caption><thead><tr><th scope="col">표시</th><th scope="col">시험 입자</th><th scope="col">최저 효율</th></tr></thead><tbody><tr><th scope="row">EN 1822 H13</th><td>MPPS</td><td>전체 99.95% / 국부 99.75%</td></tr><tr><th scope="row">EN 1822 H14</th><td>MPPS</td><td>전체 99.995% / 국부 99.975%</td></tr><tr><th scope="row">미국 EPA HEPA 설명</th><td>0.3μm</td><td>99.97%</td></tr></tbody></table><p class="hint">MPPS는 해당 필터에서 가장 통과하기 쉬운 입자 크기입니다. 미국 EPA의 설명은 EN 1822 시험 등급과 동일한 인증으로 환산할 수 없습니다.</p></section>
+<form id="hepa-label-check" novalidate>
+<label for="claim">상품에 표시된 기준</label><select id="claim" required><option value="">선택하세요</option><option value="h13">EN 1822 H13</option><option value="h14">EN 1822 H14</option><option value="epa">0.3μm 99.97% (미국 EPA 설명과 비교)</option><option value="iso">ISO 29463 또는 다른 시험 기준</option><option value="unknown">HEPA·H13 등 표기만 있고 기준 미확인</option></select>
+<label for="scope">시험 대상 및 품번 일치 여부</label><select id="scope" required><option value="">미확인</option><option value="exact">구매 후보와 동일 품번의 완성 필터 시험성적서</option><option value="media">필터 원단(여재)만 시험</option><option value="different">다른 품번 또는 시험 대상</option><option value="ad">상세페이지 광고 문구만 있음</option></select>
+<div id="conditions-box" hidden><label for="condition">성적서의 해당 시험 조건(입자·유량·방법)이 표시된 기준과 일치하는지 확인했나요?</label><select id="condition"><option value="">미확인</option><option value="yes">확인함 (해당 조건)</option><option value="no">다르거나 미확인</option></select></div>
+<div id="numbers" hidden><label for="overall">성적서 전체 포집 효율 (%)</label><input id="overall" type="number" inputmode="decimal" min="0" max="100" step="0.001">
+<div id="local-box" hidden><label for="local">성적서의 최저 국부 포집 효율 (%)</label><input id="local" type="number" inputmode="decimal" min="0" max="100" step="0.001"><p class="hint">EN 1822 기준 국부 최소 효율 수치가 없으면 이 도구는 판정을 보류합니다. 실제 누설 시험 방식은 성적서에서 확인하세요.</p></div>
+</div>
+<button type="submit">표시 수치 대조</button>
+</form>
+<section id="hepa-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<noscript>수치 비교에는 자바스크립트가 필요합니다.</noscript>
+<p class="notice">이 도구는 입력한 수치 두 항목 또는 단일 항목의 기준값 대조일 뿐입니다. 성적서 진위·인증·누설 시험·실제 공기청정기 성능이나 의료용 적합성을 검증하지 않습니다. 높은 등급이더라도 정품·호환 여부, 크기·밀폐·공기 흐름을 보장하지 않으므로 쓰는 모델의 공식 품번을 확인하세요.</p>
+<section><h2>내 기기에 맞는 필터는 별도로 확인</h2><ul><li><a data-next="airfilter" href="../">공기청정기 모델별 교체 필터 품번·구매비 확인</a></li><li><a data-next="robot" href="/tools/robotcheck/">로봇청소기 모델별 교체 소모품·먼지봉투 확인</a></li></ul></section>
+<section><h2>확인 출처</h2><ul><li><a href="https://www.camfil.com/en-us/insights/standard-and-regulations/en-1822-and-iso-29463-hepa-filter-factory-test" rel="noopener noreferrer">Camfil 제조사 기술 안내 (EN 1822·ISO 29463)</a></li><li><a href="https://www.camfil.com/damdocuments/25462/25294/food-and-beverage-eng.pdf#page=4" rel="noopener noreferrer">Camfil 기술 자료 (EN 1822 전체·국부 최소 효율 표)</a></li><li><a href="https://www.epa.gov/indoor-air-quality-iaq/what-hepa-filter" rel="noopener noreferrer">미국 EPA의 HEPA 정의</a></li><li><a href="https://www.iso.org/standard/84367.html" rel="noopener noreferrer">ISO 29463-1 공식 개요</a></li></ul></section>
+</main></body></html>
