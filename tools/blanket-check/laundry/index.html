@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이불 빨래 전 확인 | 세탁 라벨과 이불코스 무게 대조</title>
+<meta name="description" content="이불 빨래 전에 기계세탁 라벨, 내 세탁기의 이불코스 한도, 이불 건조 상태 무게를 대조하세요. 새 이불 구매 전에 세탁 조건도 확인할 수 있습니다.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f6f6f0"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://afterworkslab.com/tools/blanket-check/laundry/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="이불 빨래 전 확인 | 이불코스 무게 대조">
+<meta property="og:description" content="세탁 라벨과 이불코스의 허용 무게·크기를 확인하세요.">
+<meta property="og:url" content="https://afterworkslab.com/tools/blanket-check/laundry/"><meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script>
+<script defer src="../measurement.js"></script><script defer src="laundry-check.js"></script>
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">이불 맞나?</a> › 이불 빨래</nav>
+<h1>이불 빨래 전 확인: 세탁 가능 라벨과 이불코스 한도</h1>
+<p class="lead">세탁기 본체에 적힌 전체 용량이 그대로 이불코스 허용 무게인 것은 아닙니다. 기존 이불이나 새로 사려는 이불의 건조 상태 무게와 내 모델 설명서를 함께 확인하세요.</p>
+<section class="card" id="blanket-laundry-check" aria-labelledby="laundry-title">
+<h2 id="laundry-title">내 세탁기의 이불코스와 대조하기</h2>
+<label for="laundry-label">이불 케어라벨</label>
+<select id="laundry-label"><option value="">선택하세요</option><option value="yes">기계세탁 가능 (이불 소재와 라벨 확인)</option><option value="no">기계세탁 금지 / 손세탁만 / 드라이 전용</option><option value="unknown">미확인</option></select>
+<label for="laundry-manual">내 세탁기 모델 이불코스 안내</label>
+<select id="laundry-manual"><option value="">선택하세요</option><option value="yes">이불코스 허용 소재·크기·부피 조건 확인, 해당 이불은 금지 품목 아님</option><option value="no">금지 품목 또는 크기·부피 제한 초과</option><option value="unknown">설명서를 아직 못 찾음 / 조건 미확인</option></select>
+<div class="row"><div><label for="laundry-weight">이불 한 장의 건조 상태 무게 (kg)</label><input id="laundry-weight" type="number" inputmode="decimal" min="0.1" max="30" step="0.1" placeholder="예: 3.2"></div>
+<div><label for="laundry-limit">설명서의 이불코스 건조 중량 한도 (kg)</label><input id="laundry-limit" type="number" inputmode="decimal" min="0.1" max="30" step="0.1" placeholder="예: 4.0"></div></div>
+<button class="affiliate-slot" type="button" id="laundry-run">안내와 무게 대조</button>
+<p id="laundry-result" role="status" aria-live="polite"></p>
+<p class="note">이 도구는 입력한 중량만 대조하며 실제 세탁 가능성이나 안전을 보증하지 않습니다. 한 번에 한 장씩, 억지로 눌러 넣지 말고 제조사 지침과 케어라벨 중 더 제한적인 조건을 따르세요. 젖은 이불 무게나 세탁기 본체의 전체 용량을 입력하지 마세요.</p>
+</section>
+<section class="card" aria-labelledby="laundry-help">
+<h2 id="laundry-help">이불 한 장을 세탁하기 전 세 가지 확인</h2>
+<ol><li>라벨: 기계세탁 가능 여부, 수온, 탈수·건조 제한을 확인합니다. 기계세탁 불가 또는 미확인은 계산대로 세탁하지 않습니다.</li><li>설명서: 같은 브랜드라도 모델에 따라 이불코스의 소재·중량·크기 조건이 다릅니다. 두꺼운 매트·방수류·전기요 등은 설명서 금지 품목 여부를 먼저 확인합니다.</li><li>무게와 부피: 이불은 물을 흡수하면 무거워집니다. 마른 상태의 무게가 한도 이내여도 세탁통에 무리하게 넣지 마세요. 건조기 사용은 별도 라벨과 건조코스 한도를 확인합니다.</li></ol>
+<p><strong>공식 사례:</strong> LG 세탁건조기 안내는 이불 최대 4kg 및 180×220cm 이내라는 제한을 명시합니다. 이는 해당 안내 사례이지 모든 LG·다른 브랜드 제품의 공통 규격이 아닙니다.</p>
+<ul><li><a href="https://www.lge.co.kr/story/faq/all-in-one-laundry-faq" target="_blank" rel="noopener noreferrer">LG전자 세탁건조기 이불 코스 FAQ</a></li><li><a href="https://www.samsungsvc.co.kr/solution/39611" target="_blank" rel="noopener noreferrer">삼성전자서비스 드럼 세탁기 코스 및 모델별 설명서 안내</a></li><li><a href="https://www.samsungsvc.co.kr/solution/110445" target="_blank" rel="noopener noreferrer">삼성전자서비스 이불 세탁 시 주의 사항</a></li></ul>
+<p class="note">제조사 공식 자료 확인일: 2027-01-01. 실제 모델 설명서 및 최근 이용 안내가 우선입니다.</p>
+</section>
+<section class="card" aria-labelledby="laundry-replacement">
+<h2 id="laundry-replacement">세탁하기 편한 새 이불을 찾는다면</h2>
+<p>판매처에서 이불 한 장의 건조 중량과 기계세탁 가능 표시를 확인한 다음 침대에 맞는 실측 치수도 함께 비교하세요.</p>
+<nav aria-label="교체 이불 치수 확인">
+<a class="affiliate-slot" data-laundry-next="main" href="../">내 침대에 맞는 이불 치수 계산</a>
+<a class="affiliate-slot affiliate-slot--secondary" data-laundry-next="ss" href="../super-single/">슈퍼싱글 이불</a>
+<a class="affiliate-slot affiliate-slot--secondary" data-laundry-next="queen" href="../queen/">퀸 이불</a>
+<a class="affiliate-slot affiliate-slot--secondary" data-laundry-next="king" href="../king/">킹 이불</a>
+</nav>
+<p class="note">위 링크는 자체 무료 도구입니다. 도착 페이지의 제휴 상품이 기계세탁 가능한지 또는 내 세탁기와 맞는지는 확인되지 않았습니다.</p>
+</section>
+<footer><a href="../">이불 맞나? 홈으로</a></footer>
+</main></body></html>
