@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><link rel="icon" href="/favicon.ico" type="image/x-icon"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>공기청정기 필터 호환 검색 | 모델명·품번·정품과 호환 비용 비교</title>
 <meta name="description" content="삼성·LG·샤오미·위닉스·다이슨 공기청정기의 모델명이나 필터 품번을 검색하세요. 맞는 규격, 필요한 개수, 교체 시기와 정품·호환 필터의 1년 구매 비용을 비교합니다.">
 <meta name="theme-color" content="#f6f6f0"><meta name="referrer" content="no-referrer">
@@ -80,6 +80,7 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 @media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/tools/related-tools.css">
 </head><body>
 <div class="wrap">
 <header><a class="brand" href="./">공기청정기 필터 맞나?</a></header>
@@ -344,5 +345,13 @@ if(new URLSearchParams(window.location.search).get("from")==="ax60a5510wfd"){
 }else{try{var saved=JSON.parse(localStorage.getItem("awl-airfilter-model")||"null");if(saved&&saved.brand&&saved.model){var sm2=MODELS.filter(function(m){return m.brand===saved.brand&&m.model===saved.model&&!m.unconfirmed;});if(sm2.length===1){document.getElementById("brand").value=sm2[0].brand;document.getElementById("model").value=sm2[0].model;showResult(sm2[0]);}}}catch(e){}}
 </script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&window.gtag)gtag('event','affiliate_click',{tool:'airfilter-check',tool_id:'airfilter-check',filter_code:a.getAttribute('data-filter'),model:a.getAttribute('data-model')});});</script>
-<nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9"><strong>소모품 맞나? 다른 도구</strong><br><a href="/tools/capsule-check/">캡슐커피 호환 맞나?</a> · <a href="/tools/airfilter-check/">공기청정기 필터 맞나?</a> · <a href="/tools/robotcheck/">먼지봉투 맞나?</a> · <a href="/tools/blanket-check/">이불 맞나?</a> · <a href="/tools/waterfilter-check/">정수기 필터 맞나?</a> · <a href="/tools/toothbrush-check/">전동칫솔모 맞나?</a> · <a href="/">홈</a></nav>
+<nav aria-label="Afterwork Lab 다른 도구" class="awl-related-tools">
+<strong>관련 생활용품 확인 도구</strong>
+<ul>
+  <li><a href="/tools/capsule-check/">커피캡슐 머신별 호환 규격·비용 계산</a></li>
+  <li><a href="/tools/robotcheck/">로봇청소기 먼지봉투 품번·호환 확인</a></li>
+  <li><a href="/tools/blanket-check/">침대 실측 기준 이불 사이즈 확인</a></li>
+</ul>
+<a class="awl-related-home" href="/">Afterwork Lab 홈</a>
+</nav>
 </body></html>

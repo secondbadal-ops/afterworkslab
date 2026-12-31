@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><link rel="icon" href="/favicon.ico" type="image/x-icon"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>커피캡슐 호환 확인 | 머신별 맞는 캡슐·1잔 비용 계산</title>
 <meta name="description" content="네스프레소·돌체구스토·일리·카누 머신 모델명으로 호환 캡슐과 피해야 할 규격을 확인하고, 묶음 가격으로 1잔·1년 비용과 주문 수량을 계산하세요.">
 <meta name="theme-color" content="#f6f6f0"><meta name="referrer" content="no-referrer">
@@ -80,7 +80,8 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 .pick:hover{border-color:var(--teal)!important;background:#e6f4f0!important}
 @media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="/tools/related-tools.css">
+</head><body>
 <div class="wrap">
 <header><a class="brand" href="./">캡슐커피 머신 호환 맞나?</a></header>
 <main>
@@ -110,7 +111,7 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <div><label for="packCount">묶음 개수 (개)</label><input id="packCount" type="number" min="1" max="1000" placeholder="예: 100"></div>
 </div>
 <div class="pair">
-<div><label for="cupsPerDay">하루 잔 수</label><input id="cupsPerDay" type="number" min="0.1" max="20" step="0.5" value="1"></div>
+<div><label for="cupsPerDay">하루 잔 수</label><input id="cupsPerDay" type="number" min="0.1" max="20" step="any" inputmode="decimal" value="1"></div>
 <div><label for="capsPerCup">1잔에 쓰는 캡슐 수</label><input id="capsPerCup" type="number" min="1" max="4" step="1" value="1"></div>
 </div>
 <div class="pair"><div><label for="stockCount">현재 남은 캡슐 (개, 선택)</label><input id="stockCount" type="number" min="0" step="1" placeholder="예: 15"></div><div><label for="coverDays">확보하려는 기간 (일, 선택)</label><input id="coverDays" type="number" min="1" step="1" placeholder="예: 30"></div></div>
@@ -266,5 +267,13 @@ document.getElementById("modelTable").innerHTML="<table><tr><th>브랜드</th><t
 (function(){if(new URLSearchParams(window.location.search).get("from")==="nespresso-original"){document.getElementById("brand").value="";document.getElementById("model").value="";return;}try{var saved=JSON.parse(localStorage.getItem("awl-capsule-machine")||"null");if(!saved)return;var found=MODELS.filter(function(m){return m.brand===saved.brand&&m.model===saved.model;});if(found.length!==1)return;document.getElementById("brand").value=found[0].brand;document.getElementById("model").value=found[0].model;showResult(found[0],{noScroll:true});}catch(e){}})();
 </script>
 
-<nav aria-label="Afterwork Lab 다른 도구" style="max-width:960px;margin:24px auto;padding:16px;border-top:1px solid #ddd;font-size:14px;line-height:1.9"><strong>소모품 맞나? 다른 도구</strong><br><a href="/tools/airfilter-check/">공기청정기 필터 맞나?</a> · <a href="/tools/robotcheck/">먼지봉투 맞나?</a> · <a href="/tools/blanket-check/">이불 맞나?</a> · <a href="/">홈</a></nav>
+<nav aria-label="Afterwork Lab 다른 도구" class="awl-related-tools">
+<strong>관련 생활용품 확인 도구</strong>
+<ul>
+  <li><a href="/tools/airfilter-check/">공기청정기 모델별 필터 품번·교체 비용 확인</a></li>
+  <li><a href="/tools/robotcheck/">로봇청소기 먼지봉투 품번·호환 확인</a></li>
+  <li><a href="/tools/blanket-check/">침대 실측 기준 이불 사이즈 확인</a></li>
+</ul>
+<a class="awl-related-home" href="/">Afterwork Lab 홈</a>
+</nav>
 </body></html>

@@ -4,7 +4,14 @@ const D=globalThis.DustData, {parts,sources,a,b,packages,xmodels,globalList,hk}=
 const own=(m,k)=>Object.hasOwn(m,k), unique=xs=>[...new Set(xs)];
 const norm=s=>String(s??'').trim().replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[‐‑–−]/g,'-').replace(/[a-z]/g,c=>c.toUpperCase()).replace(/[ \t\u3000]+/g,' ');
 const robot=s=>norm(s).replace(/^(?:(?:SAMSUNG|삼성|삼성전자|XIAOMI|샤오미) +)?(?:ROBOT VACUUM |로봇청소기 |로봇 청소기 )?/,'');
-const sku=s=>norm(s).replace(/^(VCA|DJ67|B101CN) ?-? ?([A-Z0-9]+)$/,'$1-$2');
+const formatSku=s=>s.replace(/^(VCA|DJ67|B101CN) ?-? ?([A-Z0-9]+)$/,'$1-$2');
+const sku=s=>{
+  const raw=norm(s), base=formatSku(raw);
+  if(own(parts,base)||!(/\s/.test(raw)))return base;
+  const compact=formatSku(raw.replace(/\s/g,''));
+  // Only a full registered part number may recover an inserted space.
+  return own(parts,compact)?compact:base;
+};
 const sam=unique([...b,...a,...Object.keys(packages)]);
 const xm=unique(['X10+',...globalList,'S10+','S10','S20','S20+','X20']);
 const alias=new Map();
@@ -23,7 +30,17 @@ const states={
   wrong:['먼지봉투 아님','bad'],other:['다른 제품군','bad']
 };
 function identify(raw){
-  const full=norm(raw), r=robot(raw), sm=sam.includes(r), k=xmodels.find(([,v])=>v&&v===r), station=xmodels.find(([,,v])=>v&&v===r);
+  const full=norm(raw); let r=robot(raw);
+  // Preserve existing aliases and match only one full registered model or dock code.
+  // Do not remove '+', '/', suffixes, or other punctuation.
+  if(/\s/.test(r)&&!sam.includes(r)&&!alias.has(r)&&!xmodels.some(([,v,d])=>v===r||d===r)){
+    const compact=r.replace(/\s/g,'');
+    const codes=[...sam,...xmodels.flatMap(([,v,d])=>[v,d]).filter(Boolean)].filter(v=>v===compact);
+    const names=[...alias].filter(([key])=>key.replace(/\s/g,'')===compact).map(([,name])=>norm(name));
+    const hits=unique([...codes,...names]);
+    if(hits.length===1)r=hits[0];
+  }
+  const sm=sam.includes(r), k=xmodels.find(([,v])=>v&&v===r), station=xmodels.find(([,,v])=>v&&v===r);
   const xn=k?k[0]:alias.get(r);
   const ids=sm?[...a.includes(r)?['A']:[],...b.includes(r)?['B']:[],...own(packages,r)?[r]:[]]:xn&&own(sources,'K'+xn)?['K'+xn]:station?['K'+station[0]]:[];
   const crossed=(/^(XIAOMI|샤오미) /.test(full)&&sm)||(/^(삼성|삼성전자|SAMSUNG) /.test(full)&&(xn||station));

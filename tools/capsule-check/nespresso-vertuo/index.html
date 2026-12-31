@@ -71,6 +71,13 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 .pick:hover{border-color:var(--teal)!important;background:#e6f4f0!important}
 @media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#vertuo-pack-plan{margin:20px 0 12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+#vertuo-pack-plan h3{margin:0 0 8px}
+.vertuo-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.vertuo-plan-grid label{display:block;font-size:14px}
+#vertuo-plan-result:not(:empty){margin-top:12px;padding:12px;background:#fff;border-radius:10px;overflow-wrap:anywhere}
+@media(max-width:560px){.vertuo-plan-grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
 <header><a class="brand" href="../">캡슐커피 머신 호환 맞나?</a></header>
@@ -82,7 +89,7 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <span class="badge">호환 캡슐 사실상 없음</span>
 <table><tr><th>맞는 머신</th><td>네스프레소 버츄오 팝, 버츄오 플러스, 버츄오 넥스트, 버츄오 라티시마, 버츄오 크리아티스타</td></tr><tr><th>쓸 수 있는 캡슐</th><td>버츄오 정품 캡슐 + 스타벅스 for 버츄오만</td></tr><tr><th>개당가 실측</th><td>정품 866~1,111원, 스타벅스 버츄오 1,770원(공식몰 1,200원) — 2026-12 조회 기준</td></tr><tr><th>1년 비용 예시</th><td>하루 1잔 기준 개당 866원이면 연 약 316,000원, 개당 1,770원이면 연 약 646,000원. 오리지널 호환(379~880원)보다 높습니다</td></tr></table>
 <p class="hint">가격은 2026-12 조회 기준 실측 예시이며 판매처마다 다릅니다. 구매 전 캡슐 포장의 규격 표기를 한 번 더 확인하세요.</p>
-<p><a class="primary" href="../">내 머신 모델로 다시 확인하기 →</a></p>
+<p><a class="primary" href="../">내 머신 모델로 다시 확인하기 →</a> · <a href="#vertuo-pack-plan">버츄오 캡슐 30·90일 구매량 계산 ↓</a></p>
 </section>
 <section class="card"><h2><span class="bad">사면 안 되는 캡슐</span></h2><ul><li>네스프레소 오리지널 캡슐 — 정품·호환 모두 들어가지 않습니다</li><li>돌체구스토·네오·일리·카누 캡슐 전부</li><li>&#x27;버츄오 호환&#x27;이라고 파는 타사 캡슐 — 바코드 인식 때문에 사실상 동작하지 않습니다</li></ul></section>
 <div class="notice"><strong>오인 주의:</strong> 같은 네스프레소라도 오리지널 캡슐은 맞지 않습니다. 호환 캡슐을 찾아 헤매지 마시고 정품 묶음 할인으로 개당가를 낮추는 쪽이 현실적입니다.</div>
@@ -91,7 +98,22 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <p id="partnerDisclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>쿠팡에서 아래 검색어로 찾아보세요. 규격 표기가 내 머신과 같은지 상품 상세에서 꼭 확인하세요.</p>
 <div class="search-term">네스프레소 버츄오 캡슐</div>
-<p>네스프레소 버츄오 멜로지오 머그(230ml·강도 6) 정품 캡슐입니다. 상품 페이지에서 10개입×4개(40캡슐) 옵션을 고르세요.</p><a class="cta" href="https://link.coupang.com/a/jMyvgERxcG" target="_blank" rel="sponsored nofollow noopener" data-product="NESPRESSO_VERTUO_MELOZIO" data-model="vertuo-guide" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{tool_id:'capsule-check',product:'NESPRESSO_VERTUO_MELOZIO',model:'vertuo-guide',placement:'guide'});}">쿠팡에서 버츄오 멜로지오 40캡슐 보기 · 40,000원</a><p class="hint">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p>네스프레소 버츄오 멜로지오 머그(230ml·강도 6) 정품 캡슐입니다. 상품 페이지에서 10개입×4개(40캡슐) 옵션을 고르세요.</p>
+<div id="vertuo-pack-plan" aria-labelledby="vertuo-plan-title">
+<h3 id="vertuo-plan-title">버츄오 캡슐 몇 개 사야 할까? 30·90일 구매량 계산</h3>
+<p class="hint">아래 멜로지오 40캡슐 묶음(10개입×4) 기준입니다. 40,000원은 2026년 12월 확인 예시가이며 현재 판매가가 아닙니다. 실제 결제 가격으로 바꿔 계산하세요. 배송비·할인은 별도입니다.</p>
+<form id="vertuo-plan-form" novalidate>
+<div class="vertuo-plan-grid">
+<div><label for="vertuo-cups">하루 잔 수 (1잔 1캡슐)</label><input id="vertuo-cups" type="number" inputmode="decimal" min="0.1" max="20" step="any" value="1" required></div>
+<div><label for="vertuo-days">확보 기간</label><select id="vertuo-days"><option value="30">30일</option><option value="90">90일</option></select></div>
+<div><label for="vertuo-stock">현재 남은 캡슐 (개)</label><input id="vertuo-stock" type="number" inputmode="numeric" min="0" max="10000" step="1" value="0" required></div>
+<div><label for="vertuo-price">40캡슐 묶음 가격 (원)</label><input id="vertuo-price" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="40000" required></div>
+</div>
+<button type="submit">필요 묶음·결제액 계산</button>
+</form>
+<div id="vertuo-plan-result" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<a class="cta" href="https://link.coupang.com/a/jMyvgERxcG" target="_blank" rel="sponsored nofollow noopener" data-product="NESPRESSO_VERTUO_MELOZIO" data-model="vertuo-guide" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{tool_id:'capsule-check',product:'NESPRESSO_VERTUO_MELOZIO',model:'vertuo-guide',placement:'guide'});}">쿠팡에서 버츄오 멜로지오 40캡슐 보기 · 40,000원</a><p class="hint">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </section>
 <section class="card"><h2>다른 규격·브랜드 캡슐</h2><ul><li><a href="../nespresso-original/">네스프레소 오리지널 호환 캡슐</a></li><li><a href="../dolce-gusto/">돌체구스토 호환 캡슐</a></li><li><a href="../illy/">일리 캡슐 호환</a></li><li><a href="../kanu/">카누 캡슐 3종 구분</a></li><li><a href="../starbucks/">스타벅스 캡슐 규격</a></li></ul></section>
 <section class="card"><h2>출처</h2><ul><li><a href="https://whichcapsule.com/us/blog/can-you-use-original-pods-in-vertuo" target="_blank" rel="noreferrer noopener">버츄오 호환 여부 출처 ↗</a></li><li><a href="http://slowmorning.co.kr/capsule/how-to-choose-capsule-machine/" target="_blank" rel="noreferrer noopener">머신·캡슐 규격 대조 출처 ↗</a></li><li><a href="https://www.nespresso.com/kr/en/order/machines/vertuo/vl-creatista-breville" target="_blank" rel="noreferrer noopener">버츄오 크리아티스타 국내 공식 판매 ↗</a></li></ul>
@@ -99,4 +121,35 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 </main>
 <footer><a href="../">캡슐커피 머신 호환 맞나? 홈으로</a> · 가격 예시는 2026-12 조회 기준이며 판매처에서 달라질 수 있습니다.</footer>
 </div>
+
+<script>
+(function(){
+  'use strict';
+  const form=document.getElementById('vertuo-plan-form');
+  const result=document.getElementById('vertuo-plan-result');
+  const cups=document.getElementById('vertuo-cups');
+  const days=document.getElementById('vertuo-days');
+  const stock=document.getElementById('vertuo-stock');
+  const price=document.getElementById('vertuo-price');
+  const fmt=n=>n.toLocaleString('ko-KR');
+  form.addEventListener('input',()=>{result.textContent='';});
+  form.addEventListener('change',()=>{result.textContent='';});
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const c=cups.valueAsNumber,d=Number(days.value),s=stock.valueAsNumber,p=price.valueAsNumber;
+    if(!Number.isFinite(c)||c<0.1||c>20||![30,90].includes(d)||!Number.isInteger(s)||s<0||s>10000||!Number.isInteger(p)||p<1||p>1000000){
+      result.textContent='하루 0.1~20잔, 재고 0~10,000개, 묶음 가격 1~1,000,000원으로 입력해 주세요. 빈칸은 계산하지 않습니다.';
+      return;
+    }
+    const need=Math.ceil(c*d-1e-9);
+    const shortage=Math.max(0,need-s);
+    const packs=Math.ceil(shortage/40);
+    const leftover=s+packs*40-need;
+    result.textContent=`${d}일 필요 ${fmt(need)}개 · 재고 ${fmt(s)}개 · 구매 ${fmt(packs)}묶음(${fmt(packs*40)}개) · 예상 결제 ${fmt(packs*p)}원 · 기간 종료 잔여 ${fmt(leftover)}개`+(packs===0?' · 현재 재고로 충분합니다.':' · 구입할 때 아래 상품의 40캡슐 옵션을 확인하세요.');
+    if(typeof gtag==='function'){
+      gtag('event','vertuo_order_plan',{tool_id:'capsule-check',product:'NESPRESSO_VERTUO_MELOZIO',placement:'guide_pack_plan'});
+    }
+  });
+})();
+</script>
 </body></html>

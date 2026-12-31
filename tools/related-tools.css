@@ -1,0 +1,42 @@
+/* Shared, CSP-compatible footer navigation for the four maintained tools. */
+nav.awl-related-tools {
+  display: block;
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: 880px;
+  margin: 24px auto;
+  padding: 16px 12px;
+  border-top: 1px solid #d9e1e8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+nav.awl-related-tools ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 8px 0;
+  padding: 0;
+}
+nav.awl-related-tools li { min-width: 0; margin: 0; }
+nav.awl-related-tools a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  color: #0a5f4f;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+nav.awl-related-tools a:focus-visible {
+  outline: 2px solid #0a5f4f;
+  outline-offset: 2px;
+}
+nav.awl-related-tools .awl-related-home { font-size: 14px; }
+@media (min-width: 650px) {
+  nav.awl-related-tools ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

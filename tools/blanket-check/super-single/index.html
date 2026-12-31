@@ -35,6 +35,22 @@
 <p class="note">표기보다 숫자가 기준이에요. 상품 상세에 적힌 실측 cm가 있으면 그 숫자를 직접 넣어 보세요.</p>
 <div id="result" aria-live="polite"></div>
 </section>
+<section class="card" id="ss-option-compare" aria-labelledby="ss-option-title">
+<h2 id="ss-option-title">슈퍼싱글 이불 두 상품 실측 비교</h2>
+<p>150×200cm 차렵과 160×210cm 커버형 예시를 넣어 두었어요. 장바구니에 담으려는 두 상품의 실측 크기와 최종 결제액으로 바꾸세요. 위에 입력한 내 침대 폭·길이·높이를 사용합니다.</p>
+<form id="ss-option-form" novalidate>
+<h3>후보 A</h3>
+<div class="row"><div><label for="ss-aw">A 가로 (cm)</label><input id="ss-aw" type="number" inputmode="decimal" min="50" max="300" step="any" value="150" required></div><div><label for="ss-al">A 세로 (cm)</label><input id="ss-al" type="number" inputmode="decimal" min="50" max="300" step="any" value="200" required></div></div>
+<label for="ss-ap">A 최종 결제액 (원, 선택)</label><input id="ss-ap" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="배송비 포함">
+<h3>후보 B</h3>
+<div class="row"><div><label for="ss-bw">B 가로 (cm)</label><input id="ss-bw" type="number" inputmode="decimal" min="50" max="300" step="any" value="160" required></div><div><label for="ss-bl">B 세로 (cm)</label><input id="ss-bl" type="number" inputmode="decimal" min="50" max="300" step="any" value="210" required></div></div>
+<label for="ss-bp">B 최종 결제액 (원, 선택)</label><input id="ss-bp" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="배송비 포함">
+<button type="submit" class="affiliate-slot">두 상품 비교하기</button>
+</form>
+<div id="ss-option-result" role="status" aria-live="polite" aria-atomic="true"></div>
+<p id="ss-option-next" hidden><a href="#ss-purchase">기존 규격별 이불 구매 안내 보기 ↓</a></p>
+<p class="note">추천 범위는 가운데와 머리쪽을 맞췄을 때 한쪽 15~25cm 드롭·길이 충족 기준입니다. 실제 소재, 착용감, 수축률, 판매처 옵션의 일치 여부 및 가격은 별도로 확인하세요. 입력한 두 상품을 특정 제휴 상품으로 추정하지 않습니다.</p>
+</section>
 <h2>슈퍼싱글 침대(110×200cm)에 이불별 판정</h2><table><thead><tr><th scope="col">이불 표기</th><th scope="col">대표 규격</th><th scope="col">양쪽 드롭(한쪽)</th><th scope="col">판정</th></tr></thead><tbody>
 <tr><td>싱글(S) 커버형 대표값</td><td>150×200cm</td><td>20cm</td><td>넉넉해요</td></tr>
 <tr><td>슈퍼싱글(SS) 차렵 대표값</td><td>150×200cm</td><td>20cm</td><td>넉넉해요</td></tr>
@@ -44,7 +60,7 @@
 <tr><td>퀸(Q) 커버형 대표값</td><td>200×230cm</td><td>45cm</td><td>넉넉해요</td></tr>
 <tr><td>킹(K) 커버형 대표값</td><td>220×240cm</td><td>55cm</td><td>넉넉해요</td></tr>
 </tbody></table><p>SS 차렵 150cm 폭이면 양쪽 20cm씩, SS 커버형 160cm 폭이면 양쪽 25cm씩 내려와요. 싱글 이불 150×200cm도 폭은 같아서 슈퍼싱글 침대에 그대로 쓸 수 있어요.</p>
-<section class="card" aria-label="규격별 이불 보기">
+<section class="card" id="ss-purchase" aria-label="규격별 이불 보기">
 <h2>규격별 이불 보기</h2>
 <p class="disclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <a class="affiliate-slot affiliate-slot--primary" data-affiliate="coupang" data-product="blanket-ss" href="https://link.coupang.com/a/jEJB89A3oa" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 슈퍼싱글 이불 보기 (새 창)</a> <a class="affiliate-slot affiliate-slot--secondary" data-affiliate="coupang" data-product="blanket-queen" href="https://link.coupang.com/a/jEJKNuOhrM" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 퀸 이불 보기 (새 창)</a> <a class="affiliate-slot affiliate-slot--secondary" data-affiliate="coupang" data-product="blanket-king" href="https://link.coupang.com/a/jEJTiDrp4S" target="_blank" rel="nofollow sponsored noopener">쿠팡에서 킹 이불 보기 (새 창)</a>
@@ -70,4 +86,5 @@
 </footer>
 </main>
 <script type="module" src="../app.js"></script>
+<script type="module" src="./option-compare.js"></script>
 </body></html>
