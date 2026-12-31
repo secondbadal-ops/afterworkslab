@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<title>침대패드 몇 장 필요할까? 세탁·건조 교대 수량 계산기</title>
+<meta name="description" content="침대패드 교체 간격과 실제 세탁·건조 시간, 보유 수량을 입력해 필요한 교대용 패드 수와 추가 구매 수량을 계산하세요.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f6f8"><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://afterworkslab.com/tools/blanket-check/pad-rotation/">
+<meta property="og:type" content="website"><meta property="og:title" content="침대패드 교대용 구매 수량 계산"><meta property="og:description" content="세탁 중에도 침대에 마른 패드를 깔 수 있도록 교대 수량을 계산하세요."><meta property="og:url" content="https://afterworkslab.com/tools/blanket-check/pad-rotation/"><meta property="og:image" content="https://afterworkslab.com/tools/blanket-check/og.png"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script defer src="../measurement.js"></script><script defer src="rotation.js"></script>
+<link rel="stylesheet" href="rotation.css">
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">이불 맞나?</a> · 침대패드 교대 수량</nav>
+<h1>침대패드 몇 장 사야 할까?</h1>
+<p>패드를 갈 때마다 빨래하고 말리는 동안에도 마른 패드를 깔 계획이라면, 교체 간격과 완전히 말라 다시 쓸 수 있을 때까지 걸리는 시간을 비교해 보세요.</p>
+<form id="pad-rotation-check" novalidate>
+<fieldset><legend>같은 규격 패드의 교대 계획</legend>
+<label for="beds">같은 규격의 침대 수</label><input id="beds" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" required>
+<label for="interval">내가 정한 교체 간격 (일)</label><input id="interval" type="number" inputmode="numeric" min="1" max="365" step="1" placeholder="예: 7" required>
+<label for="turnaround">빨래 시작부터 완전히 마를 때까지 실제 시간 (시간)</label><input id="turnaround" type="number" inputmode="numeric" min="1" max="8760" step="1" placeholder="예: 48" required>
+<p class="hint">세탁 대기·세탁·건조까지 포함한 시간입니다. 계절에 따라 달라지면 더 긴 시간을 입력하세요. 교체 주기를 권고하거나 건조 시간을 예측하지 않습니다.</p>
+<label for="owned">현재 사용할 수 있는 동일 규격 패드 수 (사용 중인 패드 포함)</label><input id="owned" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="없으면 0" required>
+<label for="price">추가 패드 한 장 가격 (원, 선택)</label><input id="price" type="number" inputmode="numeric" min="1" max="100000000" step="1" placeholder="상품의 실제 1장 가격">
+</fieldset>
+<button type="submit">교대용 수량 계산</button>
+</form>
+<section id="rotation-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<noscript>계산에는 자바스크립트가 필요합니다.</noscript>
+<section><h2>계산 기준</h2>
+<p>한 침대당 최소 수량 = 1 + 올림(세탁·건조 시간 ÷ 교체 간격 시간). 교체할 때마다 세탁을 시작하고, 다음 교체 시각에 마른 패드를 바로 쓸 수 있다고 가정합니다. 정확히 교체 시각에 건조가 끝나면 즉시 사용 가능한 경우만 계산에 포함합니다. 여러 침대는 같은 규격을 동시에 교체하고 빨래 처리 능력이 충분한 경우입니다. 다른 규격은 따로 계산하세요.</p>
+<p>예: 7일마다 교체, 48시간이면 한 침대에 2장. 7일마다 교체, 192시간이면 3장. 이미 보유한 패드는 최소 수량에서 빼며, 추가 구매가 필요 없을 수도 있습니다.</p>
+<p class="hint">실제 제품마다 관리법이 다릅니다. <a href="https://www.ikea.com/kr/ko/p/luddros-mattress-protector-70461639/" rel="noopener noreferrer">IKEA LUDDROS 보호패드의 공식 관리법 예시</a>처럼 상품별 세탁·건조 표시를 먼저 확인하세요. 이 예시의 건조시간이나 세탁 주기를 가정하지 않습니다.</p></section>
+<section><h2>구매 전에 확인할 침구 규격</h2>
+<p>아래는 별도 침구 규격·구성 안내입니다. 기존 이불 구매 안내에는 광고 제휴 상품이 포함될 수 있습니다. 패드 전용 제휴 상품을 추천하는 것은 아닙니다.</p>
+<ul><li><a href="../set-compare/" data-next="set">침구 세트 구성품과 낱개 구매비 비교</a></li><li><a href="../mattress-cover-fit/" data-next="cover">매트리스 커버 실제 치수와 높이 확인</a></li><li><a href="../" data-next="main">침대 실측에 맞는 이불 사이즈 판정</a></li></ul></section>
+</main></body></html>
