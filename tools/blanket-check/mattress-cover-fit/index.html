@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<title>매트리스 커버 사이즈 확인 | 토퍼 포함 높이와 허용 두께 비교</title>
+<meta name="description" content="매트리스 커버의 가로·세로뿐 아니라 매트리스, 토퍼와 패드를 합친 두께가 고무밴드형 커버의 실제 허용 두께에 맞는지 확인하세요.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f6f8"><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://afterworkslab.com/tools/blanket-check/mattress-cover-fit/">
+<meta property="og:type" content="website"><meta property="og:title" content="매트리스 커버 토퍼 포함 높이 확인"><meta property="og:description" content="매트리스·토퍼·패드 전체 두께와 고무밴드형 커버의 제조사 허용 두께를 대조하세요."><meta property="og:url" content="https://afterworkslab.com/tools/blanket-check/mattress-cover-fit/"><meta property="og:image" content="https://afterworkslab.com/tools/blanket-check/og.png"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script defer src="../measurement.js"></script><script defer src="cover-fit.js"></script><link rel="stylesheet" href="cover-fit.css">
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">이불 맞나?</a> · 매트리스 커버 치수 비교</nav>
+<h1>매트리스 커버, 토퍼까지 씌우면 높이가 맞을까?</h1>
+<p>같은 퀸·슈퍼싱글 표기라도 매트리스의 실제 높이와 커버가 감싸는 범위에 따라 달라집니다. 고무밴드로 모서리에 씌우는 커버에 한해 제조사가 표기한 적용 매트리스 치수와 허용 두께를 대조하세요.</p>
+<form id="mattress-cover-check" novalidate>
+<label for="type">커버 형태</label><select id="type" required><option value="">선택하세요</option><option value="fitted">모서리 고무밴드형 (fitted sheet)</option><option value="other">지퍼형·평면 시트·다른 형태 / 미확인</option></select>
+<label for="shape">매트리스와 함께 씌울 층의 가로·세로가 같은 직사각형인가요?</label><select id="shape"><option value="">미확인</option><option value="same">예 (토퍼가 없거나 같은 가로·세로)</option><option value="different">아니요 / 겹이 돌출되거나 불규칙함</option></select>
+<fieldset><legend>씌울 침대 실측 치수 (cm)</legend><p class="hint">프레임 전체가 아니라 매트리스의 가로·세로를 재세요. 토퍼, 방수패드 등 같은 커버 안에 들어가는 층만 높이에 더합니다.</p>
+<div class="dims"><div><label for="bed-w">가로</label><input id="bed-w" type="number" inputmode="decimal" min="20" max="300" step="0.1"></div><div><label for="bed-l">세로</label><input id="bed-l" type="number" inputmode="decimal" min="20" max="300" step="0.1"></div></div>
+<label for="bed-h">매트리스 두께</label><input id="bed-h" type="number" inputmode="decimal" min="1" max="100" step="0.1">
+<label for="extra-h">같이 씌울 토퍼·패드 등 추가층 두께 합계 (없으면 0)</label><input id="extra-h" type="number" inputmode="decimal" min="0" max="100" step="0.1"></fieldset>
+<fieldset><legend>상품 옵션의 제조사 적용 치수 (cm)</legend>
+<div class="dims"><div><label for="cover-w">적용 매트리스 가로</label><input id="cover-w" type="number" inputmode="decimal" min="20" max="300" step="0.1"></div><div><label for="cover-l">적용 매트리스 세로</label><input id="cover-l" type="number" inputmode="decimal" min="20" max="300" step="0.1"></div></div>
+<label for="height-kind">높이 표기 종류</label><select id="height-kind"><option value="">미확인</option><option value="rated">제조사가 안내한 최대 적용 매트리스 두께</option><option value="pocket">커버 옆면 원단 길이·포켓 깊이만 표시</option></select>
+<label for="max-h">최대 적용 두께</label><input id="max-h" type="number" inputmode="decimal" min="1" max="200" step="0.1">
+<label for="min-h">최소 적용 두께 (제조사 표기가 있을 때만)</label><input id="min-h" type="number" inputmode="decimal" min="0" max="200" step="0.1">
+<p class="hint">가로·세로는 커버 원단 전체 크기가 아니라 실제 적용 매트리스 규격입니다. 최대 적용 두께와 원단 옆면 길이는 같은 값으로 볼 수 없습니다.</p>
+<button type="button" id="sample">공식 상품 예시: IKEA DVALA 150×200 / 최대 26cm 적용</button></fieldset>
+<button type="submit">매트리스 커버 치수 대조</button>
+</form>
+<section id="cover-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<noscript>계산에는 자바스크립트가 필요합니다.</noscript>
+<p class="notice">제조사 적용 치수와 실측을 그대로 비교합니다. 모서리 형태·탄력·봉제·최소 두께·세탁 후 변화는 확인되지 않으면 보장하지 않습니다. 최대 두께와 같으면 추가 여유가 0cm입니다. 더 큰 표기를 무조건 고르거나 세로·가로를 바꿔 끼우는 것은 권하지 않습니다. 방수 기능이나 지퍼형의 적합성은 해당 상품 설명을 별도로 확인하세요.</p>
+<section><h2>공식 표기의 예</h2><p><a href="https://www.ikea.com/kr/ko/p/dvala-fitted-sheet-blue-40615412/" rel="noopener noreferrer">IKEA DVALA 드발라 150×200cm 상품</a>은 최대 적용 매트리스 두께를 26cm로 안내합니다. 이 수치는 해당 제품 예시이며 다른 커버의 일반 기준이 아닙니다.</p></section>
+<section><h2>함께 구매할 이불 규격 확인</h2><p>커버와 덮는 이불은 다른 물건입니다. 새로 구매할 이불은 침대 실측에 맞는 크기를 별도로 확인하세요.</p><ul><li><a data-next="main" href="../">이불·침대 실제 치수 대조</a></li><li><a data-next="ss" href="../super-single/">슈퍼싱글 이불 규격</a></li><li><a data-next="queen" href="../queen/">퀸 이불 규격</a></li><li><a data-next="king" href="../king/">킹 이불 규격</a></li></ul></section>
+</main></body></html>
