@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico">
+<title>네스프레소 버츄오 팝 vs 팝 플러스 | 물통·잔 수 비교</title>
+<meta name="description" content="네스프레소 버츄오 팝과 팝 플러스의 국내 공식 상품 물통 용량, 하루 동일 레시피 잔 수, 이론상 물 보충 횟수와 컵 높이를 비교하세요.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f6f8"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://afterworkslab.com/tools/capsule-check/vertuo-pop-compare/">
+<meta property="og:type" content="website"><meta property="og:title" content="네스프레소 버츄오 팝 vs 팝 플러스 물통·잔 수 비교"><meta property="og:description" content="국내 공식 상품 사양과 하루 추출량으로 두 머신의 관리 횟수를 비교하세요."><meta property="og:url" content="https://afterworkslab.com/tools/capsule-check/vertuo-pop-compare/"><meta property="og:image" content="https://afterworkslab.com/tools/capsule-check/og.png"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TNNYVBCH7Q',{anonymize_ip:true});</script><script defer src="pop-compare.js"></script><link rel="stylesheet" href="pop-compare.css">
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">커피캡슐 맞나?</a> · 버츄오 팝 비교</nav>
+<h1>네스프레소 버츄오 팝과 팝 플러스, 우리 집은 어느 물통이 맞을까?</h1>
+<p>국내 상품 상세의 팝 560ml, 팝+ 750ml 물통으로 동일한 기본 레시피를 연속 추출하는 가상 시나리오입니다. 잔 수를 입력해 이론상 물 보충 횟수를 비교하세요.</p>
+<section class="reference"><h2>공식 상품 사양 비교</h2><table><caption>국내 공식 판매 페이지 기준, 선택한 모델별 사양</caption><thead><tr><th scope="col">항목</th><th scope="col">팝</th><th scope="col">팝 플러스(+)</th></tr></thead><tbody><tr><th scope="row">물통</th><td>560ml</td><td>750ml</td></tr><tr><th scope="row">캡슐통</th><td>에스프레소 8개 또는 머그 5개</td><td>에스프레소 8개 또는 머그 5개</td></tr><tr><th scope="row">최대 컵 높이</th><td>동일 국내 상품의 수치 미확인</td><td>13.8cm</td></tr></tbody></table><p class="hint">팝 플러스는 일반 버츄오 플러스와 다른 제품입니다. 일부 사용설명서의 팝 물통 표기(예: 600ml)와 국내 상품 상세 수치가 다릅니다. 본 도구는 아래 링크의 국내 상품 상세 수치만 사용하며 다른 판매 모델은 구매 전에 다시 확인하세요.</p></section>
+<form id="pop-compare" novalidate>
+<label for="volume">캡슐에 표시된 기본 추출량 (1잔)</label><select id="volume" required><option value="">선택하세요</option><option value="25">리스트레토 25ml</option><option value="40">에스프레소 40ml</option><option value="80">더블 에스프레소 80ml</option><option value="150">그랑 룽고 150ml</option><option value="230">머그 230ml</option><option value="355">XL 355ml (지원 캡슐)</option></select>
+<label for="cups">하루 같은 양으로 연속 추출할 잔 수</label><input id="cups" type="number" inputmode="numeric" min="1" max="30" step="1" required>
+<label for="cup-height">실제 사용할 컵 높이 (cm, 선택)</label><input id="cup-height" type="number" inputmode="decimal" min="1" max="40" step="0.1"><p class="hint">컵 받침 조건과 컵 폭·입구 용량은 별도로 확인해야 합니다.</p>
+<button type="submit">물 보충·캡슐통 비교</button>
+</form>
+<section id="pop-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<noscript>계산에는 자바스크립트가 필요합니다.</noscript>
+<p class="notice">물통을 가득 채우고 시작하며 표시된 추출량만큼 물을 소비한다고 가정한 산술 예시입니다. 실제 추출 시 캡슐 흡수, 헹굼·세척, 내부 잔수, 물통의 최소 수위 등으로 보충 횟수는 늘 수 있습니다. 컵과 캡슐 용량은 다르므로 넘침을 방지할 충분한 여유를 확인하세요. 캡슐통 계산은 에스프레소 40ml 또는 머그 230ml로만 제한하며, 다른 캡슐의 통 용량은 추정하지 않습니다.</p>
+<section><h2>공식 근거</h2><ul><li><a href="https://www.nespresso.com/kr/ko/order/machines/vertuo/vertuo-pop-white-ae4" rel="noopener noreferrer">버츄오 팝 국내 상품 상세 (물통·캡슐통)</a></li><li><a href="https://www.nespresso.com/kr/ko/order/machines/vertuo/vertuo-pop-plus-white" rel="noopener noreferrer">버츄오 팝+ 국내 상품 상세 (물통·컵 최대 높이)</a></li><li><a href="https://www.contact.nespresso.com/faq-3/kr/ko" rel="noopener noreferrer">네스프레소 한국 FAQ (기본 추출량 및 일반 버츄오 플러스 XL 제한)</a></li></ul></section>
+<section><h2>머신 선택 후 전용 캡슐 확인</h2><p>팝과 팝+는 버츄오 시스템입니다. 기존 캡슐 가이드에서 음료 종류·호환 규격과 가격을 따로 확인하세요.</p><ul><li><a data-next="vertuo" href="../nespresso-vertuo/">버츄오 전용 캡슐 규격·구매 가이드</a></li><li><a data-next="descaling" href="../descaling/">머신 관리·디스케일링 공식 안내</a></li></ul></section>
+</main></body></html>
