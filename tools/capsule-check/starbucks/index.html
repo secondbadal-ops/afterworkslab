@@ -86,6 +86,43 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 </section>
 <section class="card"><h2><span class="bad">사면 안 되는 캡슐</span></h2><ul><li>오리지널 머신에 스타벅스 for 버츄오·돌체구스토 규격 캡슐</li><li>버츄오 머신에 스타벅스 by 네스프레소 오리지널 캡슐</li><li>돌체구스토 머신에 스타벅스 오리지널·버츄오 규격 캡슐, 네오 머신에 스타벅스 돌체구스토 규격 캡슐</li></ul></section>
 <div class="notice"><strong>오인 주의:</strong> 스타벅스 캡슐은 규격 표기가 작게 적혀 있어 오인 구매가 잦습니다. 내 머신 규격과 포장 표기가 같은지 확인한 뒤 사세요.</div>
+<section class="card" id="starbucks-brew-plan" aria-labelledby="starbucks-brew-title">
+<style>#starbucks-brew-buy[hidden]{display:none!important}</style>
+<h2 id="starbucks-brew-title">스타벅스 하우스 블렌드 캡슐 한 잔: 추출 버튼과 물·우유 양</h2>
+<p>하우스 블렌드 by 네스프레소 오리지널의 해외 공식 제품 안내는 에스프레소 40mL 또는 룽고 110mL를 제시합니다. 국내 판매 포장에 표시된 추출량을 우선하고, 큰 컵은 캡슐을 길게 더 추출하기보다 추출 후 물이나 우유를 따로 더해 보세요.</p>
+<p class="hint"><a href="https://www.starbucksathome.com/products/starbucks-house-blend-starbucks-nespresso" target="_blank" rel="noopener noreferrer">스타벅스 공식 하우스 블렌드 추출 안내 ↗</a> · 2027-01-01 확인</p>
+<label for="starbucks-brew-machine">내 머신과 구매 후보</label>
+<select id="starbucks-brew-machine"><option value="">선택하세요</option><option value="original">네스프레소 오리지널 · 하우스 블렌드 포장 확인</option><option value="other">버츄오·돌체구스토·그 외</option><option value="unknown">미확인</option></select>
+<p><label for="starbucks-brew-volume">캡슐 포장에 표시된 추출량</label>
+<select id="starbucks-brew-volume"><option value="">선택하세요</option><option value="110">룽고 110mL</option><option value="40">에스프레소 40mL도 포장 안내에 있음</option></select></p>
+<p><label for="starbucks-brew-target">완성할 음료의 액체량 (40~600mL)</label>
+<input id="starbucks-brew-target" type="number" inputmode="numeric" min="40" max="600" step="1" placeholder="예: 200"></p>
+<p><label for="starbucks-brew-add">추출 후 더할 재료</label>
+<select id="starbucks-brew-add"><option value="water">물</option><option value="milk">우유</option></select></p>
+<button type="button" id="starbucks-brew-run">한 잔 레시피 계산</button>
+<p id="starbucks-brew-result" role="status" aria-live="polite"></p>
+<p><a class="primary" id="starbucks-brew-buy" href="#buy-title" hidden>하우스 블렌드 구매 안내 보기 →</a></p>
+<p class="hint">액체량 기준 단순 대조입니다. 얼음·거품·컵 여유 공간은 포함하지 않으므로 실제 컵과 취향에 맞춰 조절하세요. 카페인 함량이나 맛의 강도를 수치로 판단하지 않습니다.</p>
+</section>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), machine=$('starbucks-brew-machine'), volume=$('starbucks-brew-volume'), target=$('starbucks-brew-target'), add=$('starbucks-brew-add'), result=$('starbucks-brew-result'), next=$('starbucks-brew-buy');
+  function reset(){result.textContent='';next.hidden=true;}
+  [machine,volume,target,add].forEach(el=>{el.addEventListener('input',reset);el.addEventListener('change',reset);});
+  $('starbucks-brew-run').addEventListener('click',()=>{
+    reset();
+    if(machine.value!=='original'){result.textContent='오리지널 머신과 하우스 블렌드 포장을 확인한 경우만 계산합니다. 미확인 시 위 모델 판정기를 이용하세요.';return;}
+    if(!['40','110'].includes(volume.value)){result.textContent='실제 포장에 표시된 추출량을 선택하세요.';return;}
+    const v=Number(volume.value), t=target.valueAsNumber;
+    if(target.value.trim()===''||!Number.isInteger(t)||t<40||t>600){result.textContent='완성 액체량을 40~600mL 정수로 입력하세요.';return;}
+    if(t<v){result.textContent='목표 '+t+'mL가 선택한 추출량 '+v+'mL보다 적습니다. 목표를 늘리거나 포장이 허용한 다른 추출량을 선택하세요.';return;}
+    const extra=t-v, ingredient=add.value==='milk'?'우유':'물';
+    result.textContent='캡슐 1개: '+(v===110?'룽고':'에스프레소')+' '+v+'mL 추출'+(extra===0?' · 추가 재료 없음.':' 후 '+ingredient+' '+extra+'mL 더하기.')+' 예상 액체량 '+t+'mL.';
+    next.hidden=false;
+    if(typeof gtag==='function')gtag('event','starbucks_brew_plan',{tool_id:'capsule-check',product:'STARBUCKS_HOUSE_BLEND_ORIGINAL',brew_ml:v,addition:extra===0?'none':add.value});
+  });
+})();
+</script>
 <section class="card" aria-labelledby="buy-title">
 <h2 id="buy-title">캡슐 구매 안내</h2>
 <p id="partnerDisclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
