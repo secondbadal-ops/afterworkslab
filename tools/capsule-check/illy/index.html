@@ -86,6 +86,45 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 </section>
 <section class="card"><h2><span class="bad">사면 안 되는 캡슐</span></h2><ul><li>일리 머신(Y3.3·X7.1)에 일리 네스프레소 호환 캡슐 — 같은 브랜드라도 맞지 않습니다</li><li>네스프레소 오리지널 머신에 일리 전용 캡슐</li><li>버츄오·돌체구스토·카누 캡슐 전부</li></ul></section>
 <div class="notice"><strong>오인 주의:</strong> 오인 구매가 가장 잦은 조합입니다. &#x27;일리 캡슐&#x27; 검색 결과에서 전용과 호환이 섞여 나오므로, 내 머신이 일리면 전용, 네스프레소 오리지널이면 호환 표기를 고르세요.</div>
+<section class="card" id="illy-freshness-check" aria-labelledby="illy-freshness-title">
+<style>#illy-freshness-buy[hidden]{display:none!important}</style>
+<h2 id="illy-freshness-title">일리 18개입, 개봉 후 15일 안에 마실 수 있을까?</h2>
+<p>일리의 CLASSICO 이퍼에스프레소 18개입(7990ST) 공식 안내는 개봉 후 15일 이내 소비를 권장합니다. 향과 품질을 위한 권장 기간이며, 유통기한이나 안전 판정은 아닙니다. 실제 포장 안내가 다르면 그 안내를 우선하세요.</p>
+<p class="hint"><a href="https://testwww.illy.com/en-gb/coffee/iperespresso-coffee-capsules/classic-iperespresso-coffee-capsules/7990ST.html" target="_blank" rel="noopener noreferrer">일리 공식 18개입 보관 안내 ↗</a> · 해외 제품 정보 확인 2027-01-01</p>
+<label for="illy-freshness-pack">내 머신과 구매 후보 확인</label>
+<select id="illy-freshness-pack">
+<option value="">선택하세요</option>
+<option value="yes">Y3.3 가정용 · CLASSICO 이퍼에스프레소 18개입</option>
+<option value="other">다른 머신·규격·포장</option>
+<option value="unknown">아직 확인 못함</option>
+</select>
+<p><label for="illy-freshness-days">개봉 후 15일 중 실제 마실 날 (0~15일)</label>
+<input id="illy-freshness-days" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="예: 12"></p>
+<p><label for="illy-freshness-cups">마시는 날 하루 캡슐 수 (1~20개)</label>
+<input id="illy-freshness-cups" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="예: 2"></p>
+<button type="button" id="illy-freshness-run">개봉 후 소비 가능량 확인</button>
+<p id="illy-freshness-result" role="status" aria-live="polite"></p>
+<p><a id="illy-freshness-buy" class="primary" href="#buy-title" hidden>맞는 18개입 묶음 구매 안내 보기 →</a></p>
+<p class="hint">54캡슐 묶음이라도 18개씩 밀봉된 3팩인지 실제 상품 상세를 확인하고 한 팩씩 개봉하세요. 미개봉 캡슐의 기한은 각 포장에 표시된 날짜를 따릅니다.</p>
+</section>
+<script>
+(function(){
+  const pack=document.getElementById('illy-freshness-pack'), days=document.getElementById('illy-freshness-days'), cups=document.getElementById('illy-freshness-cups'), result=document.getElementById('illy-freshness-result'), link=document.getElementById('illy-freshness-buy');
+  function clear(){result.textContent='';link.hidden=true;}
+  [pack,days,cups].forEach(el=>{el.addEventListener('input',clear);el.addEventListener('change',clear);});
+  function integer(el,min,max){const n=el.valueAsNumber;return el.value.trim()!==''&&Number.isInteger(n)&&n>=min&&n<=max?n:null;}
+  document.getElementById('illy-freshness-run').addEventListener('click',function(){
+    clear();
+    if(pack.value!=='yes'){result.textContent='Y3.3 가정용과 CLASSICO 이퍼에스프레소 18개입 포장을 확인한 경우만 계산합니다.';return;}
+    const d=integer(days,0,15),c=integer(cups,1,20);
+    if(d===null||c===null){result.textContent='마실 날은 0~15일, 하루 캡슐은 1~20개 정수로 입력하세요.';return;}
+    const expected=d*c, left=Math.max(0,18-expected), status=left===0?'within_15':'leftover';
+    result.textContent=left===0?'15일간 예상 '+expected+'개. 18개입 한 팩을 권장 기간 내 소비할 수 있습니다. 다른 팩은 필요할 때만 개봉하세요.':'15일간 예상 '+expected+'개. 개봉한 18개입에서 '+left+'개가 남을 수 있습니다. 더 작은 포장도 비교하세요. 소비를 억지로 늘릴 필요는 없습니다.';
+    link.hidden=left!==0;
+    if(typeof gtag==='function')gtag('event','illy_freshness_check',{tool_id:'capsule-check',product:'ILLY_IPERESPRESSO_CLASSICO',result:status});
+  });
+})();
+</script>
 <section class="card" aria-labelledby="buy-title">
 <h2 id="buy-title">캡슐 구매 안내</h2>
 <p id="partnerDisclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
