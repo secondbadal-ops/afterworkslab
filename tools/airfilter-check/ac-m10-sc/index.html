@@ -70,6 +70,11 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 .pick:hover{border-color:var(--teal)!important;background:#e6f4f0!important}
 @media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#xiaomi-kca-check label{display:block;margin:12px 0 5px}
+#xiaomi-kca-check button{width:100%;margin-top:16px}
+#xiaomi-kca-result{font-weight:700;overflow-wrap:anywhere}
+#xiaomi-kca-original[hidden],#xiaomi-kca-purchase[hidden],#xiaomi-kca-offer[hidden],#xiaomi-kca-hold[hidden]{display:none!important}
 </style>
 </head><body>
 <div class="wrap">
@@ -89,13 +94,33 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <p>호환 필터는 15,800원 안팎에서 확인됐습니다(2026-11-30 확인 기준, 판매처마다 다릅니다).</p>
 <p><a class="primary" href="../">내 모델로 다시 확인하기 →</a></p>
 </section>
+<section class="card" id="xiaomi-kca-check" aria-labelledby="xiaomi-kca-title">
+<h2 id="xiaomi-kca-title">샤오미 미에어 호환 필터, 소비자원 시험 제품인지 확인</h2>
+<p>같은 회색 필터라도 상품·옵션별 결과가 다릅니다. 장바구니에 담은 상품의 브랜드와 판매업체, 옵션이 아래 시험 대상과 모두 일치할 때만 선택하세요.</p>
+<label for="xiaomi-kca-product">구매 후보 / 시험 당시 제품명·옵션</label>
+<select id="xiaomi-kca-product">
+<option value="">선택하세요</option>
+<option value="tsi">TSI(아이텍) · 그레이 프리미엄</option>
+<option value="sejin">세진(세진아쿠아) · 그레이필터</option>
+<option value="ssg">상상그램(상상그램) · 그레이</option>
+<option value="lab">필터연구소(필터연구소) · 그레이 H13</option>
+<option value="env">환경필터(더코원) · 그레이필터</option>
+<option value="original">샤오미 제조사 정품 M8R-FLH 후보</option>
+<option value="unknown">다른 제품 / 업체·옵션 확인 불가</option>
+</select>
+<button type="button" id="xiaomi-kca-submit">시험 자료와 대조하기</button>
+<p id="xiaomi-kca-result" role="status" aria-live="polite"></p>
+<p id="xiaomi-kca-original" hidden><a href="https://www.mi.com/kr/product/mi-air-purifier-hepa-filter/specs/" target="_blank" rel="noopener noreferrer">샤오미 공식 M8R-FLH 사양 확인 ↗</a></p>
+<p id="xiaomi-kca-purchase" hidden><a class="primary" href="#buy-title">정품 여부를 확인할 구매 안내 ↓</a></p>
+<p class="hint">출처: <a href="https://www.kca.go.kr/kca/sub.do?menukey=5084&amp;mode=view&amp;no=1004537372" target="_blank" rel="noopener noreferrer">한국소비자원 2026-07-28 보도자료(붙임 1·2)</a>. 시험 본체는 AC-M14-SC이며 시험품은 2025년 5~8월 구입품 기준입니다. 3H에서의 실제 성능, 현재 판매품의 공정·안전성, 특정 판매 링크의 정품 여부까지 인증하는 자료는 아닙니다.</p>
+</section>
 <div class="notice"><strong>호환 필터, 다 같지 않습니다.</strong> 한국소비자원 시험(2026-07-28)에서 호환 필터 20종 중 기준을 충족한 제품은 4종이었고, 권장 교체 주기도 3~12개월로 편차가 컸습니다. 호환 필터를 고를 때는 소비자원 시험 통과 여부와 권장 주기를 함께 확인하세요.</div>
 <section class="card" aria-labelledby="buy-title">
 <h2 id="buy-title">필터 구매 안내</h2>
 <p id="partnerDisclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>쿠팡에서 아래 검색어로 찾아보세요. 정품인지 호환품인지 상품 표기를 꼭 확인하세요.</p>
 <div class="search-term">샤오미 미에어 M8R-FLH 호환 필터 RFID</div>
-<p>AC-M10-SC 모델용 정품·호환 필터 M8R-FLH 상품입니다.</p><p><a class="cta" href="https://link.coupang.com/a/jKblG4bISy" target="_blank" rel="sponsored nofollow noopener" data-affiliate="coupang" data-filter="M8R-FLH" data-model="AC-M10-SC" data-placement="guide">쿠팡에서 M8R-FLH 필터 보기</a></p>
+<p>AC-M10-SC용 M8R-FLH 품번 구매 참고 링크입니다. 판매처의 정품 여부와 소비자원 시험 제품·옵션 일치는 확인되지 않았습니다. 현재 판매 상세를 확인하고, 시험 부적합·회수 대상과 혼동하지 마세요.</p><p id="xiaomi-kca-hold" class="hint" hidden>시험 결과 확인 중이거나 호환품·미확인 후보인 경우 기존 구매 링크는 표시하지 않습니다. 제조사 정품 사양을 먼저 확인하세요.</p><p><a id="xiaomi-kca-offer" class="cta" href="https://link.coupang.com/a/jKblG4bISy" data-href="https://link.coupang.com/a/jKblG4bISy" target="_blank" rel="sponsored nofollow noopener" data-affiliate="coupang" data-filter="M8R-FLH" data-model="AC-M10-SC" data-placement="guide">쿠팡에서 M8R-FLH 필터 보기</a></p>
 </section>
 <section class="card"><h2>다른 모델 필터 품번</h2><ul><li><a href="../ax40a5310wmd/">삼성 블루스카이 3000/6000 AX40A5310WMD 필터 품번</a></li><li><a href="../ax60a5510wfd/">삼성 블루스카이 5000/5500 AX60A5510WFD 필터 품번</a></li><li><a href="../ax90r7580wbd/">삼성 블루스카이 7000 AX90R7580WBD 필터 품번</a></li><li><a href="../as181daw/">LG 퓨리케어 360 1단 AS181DAW 필터 품번</a></li><li><a href="../as281daw/">LG 퓨리케어 360 2단 AS281DAW 필터 품번</a></li><li><a href="../ac-m4-aa/">샤오미 미에어 2S AC-M4-AA 필터 품번</a></li><li><a href="../ac-m17-sc/">샤오미 스마트 공기청정기 4 Lite AC-M17-SC 필터 품번</a></li><li><a href="../azse430-lmk/">위닉스 제로S AZSE430-LMK 필터 품번</a></li><li><a href="../az4m500-lmk/">위닉스 제로4.0 AZ4M500-LMK 필터 품번</a></li></ul></section>
 <section class="card"><h2>출처</h2><ul><li><a href="https://yellowit.co.kr/it-review/it-%ec%a0%9f%ed%92%88-%eb%a6%ac%eb%b7%b0-%eb%b0%8f-%ec%a0%84%ec%9e%90%ec%a0%9c%ed%92%88-%ec%82%ac%ec%9a%a9%ea%b8%b0/%ec%83%a4%ec%98%a4%eb%af%b8-%ea%b3%b5%ea%b8%b0%ec%b2%ad%ec%a0%95%ea%b8%b0-%eb%af%b8%ec%97%90%ec%96%b4-%ed%95%84%ed%84%b0-%ea%b5%90%ec%b2%b4-%ec%97%86%ec%9d%b4-%ec%82%ac%ec%9a%a9%eb%b0%a9%eb%b2%95/" target="_blank" rel="noreferrer noopener">품번 대조 출처 ↗</a></li></ul>
@@ -105,4 +130,41 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 </div>
 
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-affiliate]');if(!a||!window.gtag)return;gtag('event','affiliate_click',{affiliate:'coupang',tool_id:'airfilter-check',tool:'airfilter-check',product:a.dataset.filter,filter_code:a.dataset.filter,model:a.dataset.model,placement:'guide',page_path:location.pathname});});</script>
+
+<script>
+(function(){
+  'use strict';
+  const get=id=>document.getElementById(id), select=get('xiaomi-kca-product');
+  const result=get('xiaomi-kca-result'), original=get('xiaomi-kca-original'), purchase=get('xiaomi-kca-purchase'), offer=get('xiaomi-kca-offer'), hold=get('xiaomi-kca-hold');
+  const sample={tsi:{name:'TSI 그레이 프리미엄',mit:true,dust:'보통',period:'6~12개월',sold:'2025-07-23~09-13'},sejin:{name:'세진 그레이필터',mit:true,dust:'보통',period:'3개월',sold:'2025-04-07~05-30'},ssg:{name:'상상그램 그레이',mit:false,dust:'상대적 미흡',period:'6~12개월'},lab:{name:'필터연구소 그레이 H13',mit:false,dust:'보통',period:'6~12개월'},env:{name:'환경필터 그레이필터',mit:false,dust:'보통',period:'6~12개월'}};
+  function showOffer(on){
+    offer.hidden=!on;hold.hidden=on;
+    if(on){offer.setAttribute('href',offer.dataset.href);offer.removeAttribute('aria-disabled');offer.removeAttribute('tabindex');}
+    else{offer.removeAttribute('href');offer.setAttribute('aria-disabled','true');offer.tabIndex=-1;}
+  }
+  function clear(){result.textContent='';original.hidden=true;purchase.hidden=true;showOffer(false);}
+  select.addEventListener('change',clear);
+  get('xiaomi-kca-submit').addEventListener('click',function(){
+    clear();
+    const v=select.value;
+    if(!v){result.textContent='상품·옵션을 먼저 선택하세요.';return;}
+    let outcome='unknown',msg='';
+    if(Object.prototype.hasOwnProperty.call(sample,v)){
+      const item=sample[v];
+      if(item.mit){
+        outcome='mit_detected';msg=item.name+' 시험품: 함유금지물질 MIT 검출로 안전성 부적합. 발표 당시 교환·환불 권고 대상 판매기간 '+item.sold+'. 해당 제품인지 주문내역과 보도자료를 확인하고 판매처에 교환·환불을 문의하세요. 다른 시기 생산품까지 일괄 판정하지 않습니다.';
+      }else{
+        outcome='gas_below';msg=item.name+' 시험품: 유해가스 제거 기준 미달, 미세먼지 '+item.dust+', 해당 안전성 시험 적합. 당시 판매처 권장 주기 '+item.period+'. 현재 제품의 안전·성능을 보장하지 않으므로 정품 등 다른 후보와 비교하세요.';
+      }
+    }else if(v==='original'){
+      outcome='original_candidate';msg='제조사 정품 후보: 공식 M8R-FLH 사양은 미에어 3H 호환을 명시합니다. 실제 판매 링크의 정품·품번은 직접 확인해야 하며 이 시험표는 정품 인증 수단이 아닙니다.';
+      purchase.hidden=false;showOffer(true);
+    }else if(v==='unknown'){
+      msg='시험 결과 미확인: 상품명·업체·옵션이 불명확하거나 시험 목록 외 제품은 안전성 및 성능을 판정할 수 없습니다. 판매처 시험성적서 또는 제조사 정품 사양을 확인하세요.';
+    }else{return;}
+    original.hidden=false;result.textContent=msg;
+    if(typeof gtag==='function')gtag('event','xiaomi_filter_evidence_check',{tool_id:'airfilter-check',model:'AC-M10-SC',placement:'guide_kca_check',outcome:outcome});
+  });
+})();
+</script>
 </body></html>

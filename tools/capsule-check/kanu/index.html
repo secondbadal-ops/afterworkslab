@@ -71,6 +71,11 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 .pick:hover{border-color:var(--teal)!important;background:#e6f4f0!important}
 @media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#kanu-pack-check label{display:block;margin:12px 0 4px}
+#kanu-pack-check button{width:100%;margin-top:16px}
+#kanu-pack-result{overflow-wrap:anywhere;font-weight:700}
+#kanu-pack-next[hidden],#kanu-pack-offer[hidden],#kanu-pack-hold[hidden]{display:none!important}
 </style></head><body>
 <div class="wrap">
 <header><a class="brand" href="../">캡슐커피 머신 호환 맞나?</a></header>
@@ -78,6 +83,41 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <nav aria-label="현재 위치"><a href="../">캡슐커피 머신 호환 맞나?</a> › 카누 캡슐 3종 구분</nav>
 <h1>카누 캡슐 3종 구분</h1>
 <p class="sub">카누 캡슐은 <strong>세 갈래</strong>입니다. 같은 카누 브랜드라도 머신이 다르면 맞지 않습니다.</p>
+<section id="kanu-pack-check" class="card" aria-labelledby="kanu-pack-title">
+<h2 id="kanu-pack-title">장바구니의 카누 캡슐, 내 머신에 맞을까?</h2>
+<p>머신과 상품 포장의 규격명·캡슐 1개당 원두량을 모두 대조하세요. 총중량이나 브랜드명만으로는 확정하지 않습니다.</p>
+<label for="kanu-machine">내 머신 / 추출 방식</label>
+<select id="kanu-machine">
+<option value="">선택하세요</option>
+<option value="barista">카누 바리스타 페블·브리즈·어반</option>
+<option value="original">네스프레소 오리지널</option>
+<option value="dolce-hot">기존 돌체구스토 (NEO 제외) · HOT 추출</option>
+<option value="dolce-cold">기존 돌체구스토 (NEO 제외) · 냉수 추출</option>
+<option value="neo">돌체구스토 NEO</option>
+<option value="vertuo">네스프레소 버츄오</option>
+<option value="unknown">다른 머신 / 모름</option>
+</select>
+<label for="kanu-label">구매 후보 포장에 적힌 규격</label>
+<select id="kanu-label">
+<option value="">선택하세요</option>
+<option value="barista">카누 바리스타 머신 전용</option>
+<option value="original">카누 네스프레소 호환</option>
+<option value="dolce">카누 돌체구스토 호환</option>
+<option value="unknown">불명확 / 다른 표기</option>
+</select>
+<label for="kanu-weight">캡슐 1개당 원두량</label>
+<select id="kanu-weight">
+<option value="">선택하세요</option>
+<option value="9.5">9.5g</option>
+<option value="5.7">5.7g</option>
+<option value="7">7g</option>
+<option value="other">다른 용량 / 확인 불가</option>
+</select>
+<button type="button" id="kanu-pack-submit">포장과 머신 대조하기</button>
+<p id="kanu-pack-result" role="status" aria-live="polite"></p>
+<p id="kanu-pack-next" hidden><a class="primary" href="#buy-title">확인된 바리스타 전용 구매 안내 ↓</a></p>
+<p><a href="../">머신 모델명을 모르겠다면 전체 판정기에서 확인 →</a></p>
+</section>
 <section class="card">
 <span class="badge">세 갈래 오인 주의</span>
 <table><tr><th>카누 바리스타 전용 (9.5g)</th><td>카누 바리스타 머신(페블·브리즈·어반) 전용. 개당 940~1,059원(카누 공식몰 10개입 정가 9,400원, 싱글오리진 10,590원, 2026-12-23 재확인)</td></tr><tr><th>카누 네스프레소 호환 (5.7g)</th><td>네스프레소 오리지널 머신용. 개당 466~580원 수준(2026-12 조회)</td></tr><tr><th>카누 돌체구스토 호환 (7g)</th><td>돌체구스토 기존 머신용, HOT 추출 전용. 개당 690~700원으로 돌체구스토 정품(550~670원)보다 비쌈</td></tr><tr><th>구분법</th><td>포장의 원두 용량(9.5g/5.7g/7g)과 규격 표기를 함께 확인하세요</td></tr></table>
@@ -90,8 +130,8 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <h2 id="buy-title">캡슐 구매 안내</h2>
 <p id="partnerDisclosure"><strong>광고 · 쿠팡 파트너스</strong><br>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <p>쿠팡에서 아래 검색어로 찾아보세요. 규격 표기가 내 머신과 같은지 상품 상세에서 꼭 확인하세요.</p>
-<div class="search-term">카누 바리스타 전용 캡슐</div>
-<p>카누 바리스타 머신 전용 딥포레스트 9.5g×10개입×4개(40캡슐)입니다. 네스프레소 호환(5.7g)·돌체구스토 호환(7g)과 다른 전용 규격입니다.</p><a class="cta" href="https://link.coupang.com/a/jMyRJ0ISKi" target="_blank" rel="sponsored nofollow noopener" data-product="KANU_BARISTA_DEEP_FOREST" data-model="kanu-guide" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{tool_id:'capsule-check',product:'KANU_BARISTA_DEEP_FOREST',model:'kanu-guide',placement:'guide'});}">쿠팡에서 카누 바리스타 딥포레스트 40캡슐 보기 · 27,940원</a><p class="hint">상품평 9,784개·한 달간 1,000명 이상 구매 표시(2026-12-25 확인), 가격은 바뀔 수 있습니다.</p>
+<div class="search-term">카누 바리스타 전용 캡슐</div><p id="kanu-pack-hold" class="hint">위의 포장 대조에서 바리스타 전용 규격 일치가 확인되면 기존 전용 상품 링크가 열립니다. <a href="#kanu-pack-check">포장 대조하기 ↑</a></p>
+<p>카누 바리스타 머신 전용 딥포레스트 9.5g×10개입×4개(40캡슐)입니다. 네스프레소 호환(5.7g)·돌체구스토 호환(7g)과 다른 전용 규격입니다.</p><a id="kanu-pack-offer" class="cta" data-href="https://link.coupang.com/a/jMyRJ0ISKi" hidden aria-disabled="true" tabindex="-1" target="_blank" rel="sponsored nofollow noopener" data-product="KANU_BARISTA_DEEP_FOREST" data-model="kanu-guide" onclick="if(typeof gtag==='function'){gtag('event','affiliate_click',{tool_id:'capsule-check',product:'KANU_BARISTA_DEEP_FOREST',model:'kanu-guide',placement:'guide'});}">쿠팡에서 카누 바리스타 딥포레스트 40캡슐 보기 · 27,940원</a><p class="hint">상품평 9,784개·한 달간 1,000명 이상 구매 표시(2026-12-25 확인), 가격은 바뀔 수 있습니다.</p>
 </section>
 <section class="card"><h2>다른 규격·브랜드 캡슐</h2><ul><li><a href="../nespresso-original/">네스프레소 오리지널 호환 캡슐</a></li><li><a href="../nespresso-vertuo/">네스프레소 버츄오 캡슐</a></li><li><a href="../dolce-gusto/">돌체구스토 호환 캡슐</a></li><li><a href="../illy/">일리 캡슐 호환</a></li><li><a href="../starbucks/">스타벅스 캡슐 규격</a></li></ul></section>
 <section class="card"><h2>출처</h2><ul><li><a href="https://www.kanu.co.kr/capsule-subscription" target="_blank" rel="noreferrer noopener">카누 공식몰 캡슐 가격 ↗</a></li><li><a href="https://interior.theplace.io.kr/capsule-coffee-machine-compatible-capsule-types/" target="_blank" rel="noreferrer noopener">캡슐 규격 대조 출처 ↗</a></li></ul>
@@ -99,4 +139,46 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 </main>
 <footer><a href="../">캡슐커피 머신 호환 맞나? 홈으로</a> · 가격 예시는 2026-12 조회 기준이며 판매처에서 달라질 수 있습니다.</footer>
 </div>
+
+<script>
+(function(){
+  'use strict';
+  const byId=id=>document.getElementById(id);
+  const machine=byId('kanu-machine'), label=byId('kanu-label'), weight=byId('kanu-weight');
+  const result=byId('kanu-pack-result'), next=byId('kanu-pack-next'), offer=byId('kanu-pack-offer'), hold=byId('kanu-pack-hold');
+  const weights={barista:'9.5',original:'5.7',dolce:'7'};
+  const systems={barista:'카누 바리스타 전용',original:'네스프레소 오리지널 호환',dolce:'돌체구스토 기존 규격 호환'};
+  function toggleOffer(on){
+    next.hidden=!on; hold.hidden=on; offer.hidden=!on;
+    if(on){offer.setAttribute('href',offer.dataset.href);offer.removeAttribute('aria-disabled');offer.removeAttribute('tabindex');}
+    else{offer.removeAttribute('href');offer.setAttribute('aria-disabled','true');offer.tabIndex=-1;}
+  }
+  function clear(){result.textContent='';toggleOffer(false);}
+  [machine,label,weight].forEach(el=>el.addEventListener('change',clear));
+  byId('kanu-pack-submit').addEventListener('click',function(){
+    toggleOffer(false);
+    const m=machine.value,l=label.value,w=weight.value;
+    let outcome='hold', msg='';
+    if(!m||!l||!w){result.textContent='머신·포장 규격·캡슐 1개당 원두량을 모두 선택하세요.';return;}
+    if(!Object.prototype.hasOwnProperty.call(weights,l)||w==='other'||m==='unknown'){
+      msg='확인 보류: 머신이나 포장 규격·원두량이 불명확합니다. 상품 상세에서 확인하세요.';
+    }else if(weights[l]!==w){
+      msg='확인 보류: 포장 규격명과 원두량이 서로 다릅니다. 총중량이 아닌 1개당 원두량인지 다시 확인하세요.';
+    }else if(m==='neo'||m==='vertuo'){
+      outcome='mismatch';msg='불일치: 선택한 머신은 이 카누 3종 규격과 호환되지 않습니다.';
+    }else if(m==='dolce-cold'&&l==='dolce'){
+      outcome='hot_only';msg='추출 조건 불일치: 카누 돌체구스토 호환 캡슐은 HOT 추출 전용입니다.';
+    }else if(m!==l&&!(m==='dolce-hot'&&l==='dolce')){
+      outcome='mismatch';msg='불일치: '+systems[l]+' 캡슐은 선택한 머신에 맞지 않습니다.';
+    }else{
+      outcome='match';msg='규격 일치: '+systems[l]+' ('+w+'g). 실제 상품 포장과 머신 설명서를 마지막으로 확인하세요.';
+      toggleOffer(l==='barista');
+      if(l!=='barista')msg+=' 현재 이 규격의 카누 등록 제휴 상품은 없습니다. 바리스타 전용 링크는 열지 않습니다.';
+    }
+    result.textContent=msg;
+    if(typeof gtag==='function')gtag('event','kanu_pack_match',{tool_id:'capsule-check',placement:'guide_pack_check',outcome:outcome});
+  });
+  clear();
+})();
+</script>
 </body></html>

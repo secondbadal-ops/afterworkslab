@@ -70,6 +70,11 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 .pick:hover{border-color:var(--teal)!important;background:#e6f4f0!important}
 @media(max-width:560px){.wrap,main,.container{padding:20px 14px 56px!important}.card,section.card,form.card{padding:18px!important;border-radius:16px!important}th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#winix-maintenance-check label{display:block;margin:12px 0 5px}
+#winix-maintenance-check button{width:100%;margin-top:16px}
+#winix-maintenance-result{font-weight:700;overflow-wrap:anywhere}
+#winix-maintenance-buy[hidden],#winix-maintenance-model-next[hidden]{display:none!important}
 </style>
 </head><body>
 <div class="wrap">
@@ -89,6 +94,33 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 <p>호환 필터 가격은 판매처마다 달라 구매 페이지에서 확인하세요. 정품 필터는 보통 59,000~89,000원대입니다.</p>
 <p><a class="primary" href="../">내 모델로 다시 확인하기 →</a></p>
 </section>
+<section class="card" id="winix-maintenance-check" aria-labelledby="winix-maintenance-title">
+<h2 id="winix-maintenance-title">위닉스 제로S 필터, 청소할까 교체할까?</h2>
+<p>필터 교체등과 공기 오염도 색상은 서로 다른 표시입니다. 새 필터 구입이 필요한 상황인지 먼저 구분하세요.</p>
+<label for="winix-maintenance-model">본체 라벨</label>
+<select id="winix-maintenance-model">
+<option value="">선택하세요</option>
+<option value="exact">AZSE430-LMK 확인</option>
+<option value="other">다른 모델 / 모름</option>
+</select>
+<label for="winix-maintenance-state">지금 상태</label>
+<select id="winix-maintenance-state">
+<option value="">선택하세요</option>
+<option value="old-alert">사용 중인 필터의 교환 표시등이 켜짐</option>
+<option value="dirty">탈취·집진 필터 오염이 심하거나 밴 생활 냄새가 남음</option>
+<option value="prefilter">앞쪽 프리필터에 먼지만 쌓임</option>
+<option value="new-alert">새 정품 필터로 바꿨는데 교환 표시가 남음</option>
+<option value="red">공기 오염도 표시만 빨간색</option>
+<option value="airflow">바람이 약하지만 필터교환 표시등은 꺼져 있음</option>
+<option value="danger">전기 타는 냄새·연기·이상 소리 등 이상 발생</option>
+<option value="unsure">어떤 표시인지 / 상태인지 모름</option>
+</select>
+<button type="button" id="winix-maintenance-submit">청소·교체·점검 구분하기</button>
+<p id="winix-maintenance-result" role="status" aria-live="polite"></p>
+<p id="winix-maintenance-buy" hidden><a class="primary" href="#buy-title">이 모델의 필터 구매 안내 ↓</a><br><a href="https://www.winix.com/product/list/032011" target="_blank" rel="noopener noreferrer">위닉스 공식 정품 필터 찾기 ↗</a></p>
+<p id="winix-maintenance-model-next" hidden><a href="../">다른 모델 판정기에서 확인 →</a></p>
+<p class="hint">제조사 권장: 정품 필터를 사용합니다. 청소·교체 전 기기의 전원을 차단하고 플러그를 뽑아 팬이 멈춘 후 진행하세요. <a href="https://kr.object.ncloudstorage.com/w2r-commerce-winix/manual/202412/241217073819922-ccfd8e567ada4e3c927b33f810e04200.pdf" target="_blank" rel="noopener noreferrer">AZSE430 시리즈 공식 간단 사용설명서</a> 기준의 안내이며 실제 고장 진단은 아닙니다.</p>
+</section>
 <div class="notice"><strong>호환 필터, 다 같지 않습니다.</strong> 한국소비자원 시험(2026-07-28)에서 호환 필터 20종 중 기준을 충족한 제품은 4종이었고, 권장 교체 주기도 3~12개월로 편차가 컸습니다. 호환 필터를 고를 때는 소비자원 시험 통과 여부와 권장 주기를 함께 확인하세요.</div>
 <section class="card" aria-labelledby="buy-title">
 <h2 id="buy-title">필터 구매 안내</h2>
@@ -105,4 +137,44 @@ th{color:var(--muted)!important;font-weight:700!important;white-space:nowrap}
 </div>
 
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a[data-affiliate]');if(!a||!window.gtag)return;gtag('event','affiliate_click',{affiliate:'coupang',tool_id:'airfilter-check',tool:'airfilter-check',product:a.dataset.filter,filter_code:a.dataset.filter,model:a.dataset.model,placement:'guide',page_path:location.pathname});});</script>
+
+<script>
+(function(){
+  'use strict';
+  const get=id=>document.getElementById(id);
+  const model=get('winix-maintenance-model'), state=get('winix-maintenance-state');
+  const result=get('winix-maintenance-result'), buy=get('winix-maintenance-buy'), main=get('winix-maintenance-model-next');
+  function clear(){result.textContent='';buy.hidden=true;main.hidden=true;}
+  [model,state].forEach(el=>el.addEventListener('change',clear));
+  get('winix-maintenance-submit').addEventListener('click',function(){
+    clear();
+    const m=model.value,v=state.value;
+    if((!m||!v)&&v!=='danger'){result.textContent='본체 라벨과 현재 상태를 모두 선택하세요.';return;}
+    let outcome='hold',msg='';
+    if(v==='danger'){
+      outcome='service';msg='사용 중단: 일반 필터 교체로 해결하려 하지 말고 안전하게 전원 플러그를 뽑은 뒤 제조사 서비스센터에 문의하세요.';
+    }else if(m!=='exact'){
+      msg='모델 확인 보류: 이 안내는 AZSE430-LMK용입니다. 본체 라벨을 확인하세요.';
+      main.hidden=false;
+    }else if(v==='old-alert'||v==='dirty'){
+      outcome='replace';
+      msg='교체 검토: '+(v==='old-alert'?'필터 교환 표시가 켜진 경우':'탈취·집진 필터에 오염이나 밴 냄새가 심한 경우')+' 제조사는 새 필터 교체를 안내합니다. 탈취·마이크로 집진 필터를 물로 세척하지 마세요. 정품 우선으로 구성 및 품번을 확인하세요.';
+      buy.hidden=false;
+    }else if(v==='prefilter'){
+      outcome='clean';msg='청소 먼저: 프리필터만 별도로 관리하세요. 탈취·마이크로 집진 필터는 세척하지 마세요. 구체적인 청소 방법은 제품 설명서를 확인하세요.';
+    }else if(v==='new-alert'){
+      outcome='reset_check';msg='설치·리셋 확인: 새 정품 필터의 포장 제거 및 조립 상태를 확인하고 해당 모델 사용설명서의 필터 리셋 안내를 따르세요. 예전 필터를 그대로 둔 채 표시만 초기화하지 마세요. 새 필터를 다시 구매할 필요가 있는지는 아직 확정할 수 없습니다.';
+    }else if(v==='red'){
+      outcome='air_quality';msg='공기질 확인: 빨간색 오염도 표시는 공기질 상태입니다. 필터교환 표시등과 구분하세요. 빨간색만으로 교체를 확정하지 않습니다.';
+    }else if(v==='airflow'){
+      msg='점검 먼저: 프리필터 오염과 흡·배기구 가림 여부 및 필터교환 표시등을 확인하세요. 계속되면 제조사에 점검을 문의하세요.';
+    }else if(v==='unsure'){
+      msg='확인 보류: 필터교환 표시등과 공기 오염도 표시를 설명서에서 구분하세요.';
+    }else{return;}
+    result.textContent=msg;
+    if(typeof gtag==='function')gtag('event','winix_maintenance_check',{tool_id:'airfilter-check',model:'AZSE430-LMK',placement:'guide_maintenance_check',outcome:outcome});
+  });
+  clear();
+})();
+</script>
 </body></html>
