@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico">
+<title>네스프레소 오리지널 캡슐 가격 비교 | 배송비·쿠폰·실제로 마실 개수</title>
+<meta name="description" content="네스프레소 오리지널 캡슐 두 묶음을 주문 전에 비교하세요. 쿠폰·배송비를 반영한 결제액과 원치 않는 맛을 뺀 실사용 개당 가격을 계산합니다."><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://afterworkslab.com/tools/capsule-check/original-bundle-compare/"><meta name="theme-color" content="#f6f6f0">
+<meta property="og:type" content="website"><meta property="og:title" content="네스프레소 오리지널 캡슐 가격 비교 | 배송비·쿠폰·실제로 마실 개수"><meta property="og:description" content="네스프레소 오리지널 캡슐 두 묶음을 주문 전에 비교하세요. 쿠폰·배송비를 반영한 결제액과 원치 않는 맛을 뺀 실사용 개당 가격을 계산합니다."><meta property="og:url" content="https://afterworkslab.com/tools/capsule-check/original-bundle-compare/"><meta property="og:image" content="https://afterworkslab.com/tools/capsule-check/og.png"><meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TNNYVBCH7Q',{anonymize_ip:true});</script>
+<script defer src="compare.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;background:#f6f6f0;color:#302218}main{max-width:840px;margin:auto;padding:18px 16px 60px}h1{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:20px 0 10px}h2{font-size:21px}a{color:#87461a}.card,fieldset{min-width:0;background:#fffdf8;border:1px solid #e3d8ca;border-radius:16px;padding:18px;margin:14px 0}legend{font-weight:800;padding:0 8px}label{display:block;margin-top:12px;font-weight:650}input,select,button{font:inherit;width:100%;min-height:44px;padding:10px;border:1px solid #a99a89;border-radius:9px;background:white;color:inherit}button,.cta{background:#824319;color:white;border:0;border-radius:10px;padding:12px;min-height:44px;font-weight:750;text-align:center;display:block;text-decoration:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #076f85;outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:14px;color:#665242}#bundle-result{white-space:pre-line;overflow-wrap:anywhere}#bundle-result:not(:empty){background:#fff4df;border:1px solid #d8a55f;border-radius:12px;padding:16px;margin:16px 0}@media(max-width:600px){.grid{grid-template-columns:1fr;gap:0}fieldset{padding:14px}}
+</style></head><body><main>
+<nav aria-label="현재 위치"><a href="../">캡슐 머신 호환 맞나?</a> · <a href="../nespresso-original/">오리지널 가이드</a></nav>
+<h1>네스프레소 오리지널 캡슐, 싼 묶음이 정말 이득일까?</h1>
+<p>할인된 80개 묶음에 마시지 않을 맛이 섞여 있다면 50개 묶음보다 실제 한 개 값이 비쌀 수 있습니다. 주문 화면의 두 후보를 나란히 입력하세요.</p>
+<form id="original-bundle-compare" novalidate>
+<p class="hint">오리지널 머신인지 먼저 확인하고, 각 구매 후보의 포장 표기 및 주문 전체 조건을 직접 확인하세요. <a href="../#check">내 머신 확인</a></p>
+<label for="machine">내 머신 규격</label><select id="machine"><option value="">선택하세요</option><option value="original">오리지널 규격 확인 완료</option><option value="other">버츄오·기타·미확인</option></select>
+<div class="grid">
+<fieldset><legend>구매 후보 A</legend>
+<label for="a-format">상품 포장 규격</label><select id="a-format"><option value="">선택하세요</option><option value="original">오리지널 또는 오리지널 호환 확인</option><option value="other">다른 규격·미확인</option></select>
+<label for="a-qty">주문 전체 캡슐 수(개)</label><input id="a-qty" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="예: 80">
+<label for="a-wanted">실제로 마실 캡슐 수(개)</label><input id="a-wanted" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="예: 60">
+<label for="a-price">할인 전 상품 합계(원)</label><input id="a-price" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="예: 50400">
+<label for="a-discount">실제로 적용되는 할인액(원)</label><input id="a-discount" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="없으면 0">
+<label for="a-shipping">할인 적용 후 배송비(원)</label><input id="a-shipping" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="무료면 0">
+</fieldset><fieldset><legend>구매 후보 B</legend>
+<label for="b-format">상품 포장 규격</label><select id="b-format"><option value="">선택하세요</option><option value="original">오리지널 또는 오리지널 호환 확인</option><option value="other">다른 규격·미확인</option></select>
+<label for="b-qty">주문 전체 캡슐 수(개)</label><input id="b-qty" type="number" inputmode="numeric" min="1" max="10000" step="1" placeholder="예: 80">
+<label for="b-wanted">실제로 마실 캡슐 수(개)</label><input id="b-wanted" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="예: 60">
+<label for="b-price">할인 전 상품 합계(원)</label><input id="b-price" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="예: 50400">
+<label for="b-discount">실제로 적용되는 할인액(원)</label><input id="b-discount" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="없으면 0">
+<label for="b-shipping">할인 적용 후 배송비(원)</label><input id="b-shipping" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="무료면 0">
+</fieldset></div>
+<p class="hint">각 후보의 전체 주문 금액을 입력합니다. 할인·배송비는 실제 결제 조건에 맞는 값만 사용하세요. 최소 주문 수량·쿠폰 적용 조건·배송 지역·소비기한은 판매처에서 별도 확인합니다. 원치 않는 맛은 버리라는 뜻이 아니라 본인에게 필요한 수량에서 제외하는 계산입니다.</p>
+<button type="submit">실결제액과 실사용 개당가 비교</button>
+</form>
+<section id="bundle-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<a id="bundle-guide" class="cta" href="../nespresso-original/#buy-title" hidden>오리지널 호환 브랜드·기존 구매 안내 확인</a>
+<section class="card"><h2>한 묶음의 표기 수량부터 확인</h2>
+<p>네스프레소 공식 <a href="https://www.nespresso.com/kr/ko/order/capsules/original/wex-8-sleeve">월드 익스플로레이션 8 슬리브 팩</a>의 구성은 4가지 룽고가 각각 2슬리브(슬리브당 10개)인 총 80개입니다. 한 종류를 마시지 않는다면 실제로 마실 수량은 60개입니다. 공식 페이지는 일시 품절로 표시되어 구매 가능성을 보장하지 않으며, 위 계산에 판매가를 자동으로 넣지 않습니다.</p>
+<p>가상 예시: 80개 묶음을 배송 포함 48,000원에 사고 60개만 마신다면 표시 개당가 600원, 실사용 개당가 800원입니다. 50개를 35,000원에 주문해 전부 마시면 실사용 개당가 700원입니다. 커피 취향·품질은 가격만으로 평가할 수 없습니다.</p></section>
+<section class="card"><h2>다른 구매 전 확인</h2><ul><li><a data-next="original" href="../nespresso-original/">오리지널 머신에 맞는 캡슐 규격과 구매 안내</a></li><li><a data-next="taste" href="../taste-guide/">취향별 캡슐 후보 확인</a></li><li><a data-next="main" href="../">머신 호환 및 연간 캡슐 비용 계산</a></li></ul></section>
+<footer>Afterwork Lab · 가격 비교는 직접 입력한 주문 조건 기준입니다.</footer></main></body></html>
