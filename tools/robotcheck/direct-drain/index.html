@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../bag.svg" type="image/svg+xml">
+<title>로봇청소기 직배수 설치 조건 | 삼성 급수·배수 거리 확인</title>
+<meta name="description" content="삼성 자동 급배수형 로봇청소기 구매 전 호스 경로 길이와 배수관 높이를 제조사 기준 6m·8m·40cm와 대조하세요.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f6f8"><meta name="referrer" content="no-referrer"><link rel="canonical" href="https://afterworkslab.com/tools/robotcheck/direct-drain/">
+<meta property="og:type" content="website"><meta property="og:title" content="로봇청소기 직배수 설치 조건 확인"><meta property="og:description" content="자동 급배수 모델의 실제 급수·배수 경로와 배수 높이를 제조사 기준에 대조합니다."><meta property="og:url" content="https://afterworkslab.com/tools/robotcheck/direct-drain/"><meta property="og:image" content="https://afterworkslab.com/tools/robotcheck/og.png"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script defer src="../measurement.js"></script><script defer src="drain.js"></script><link rel="stylesheet" href="drain.css">
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">먼지봉투 맞나?</a> · 직배수 설치 조건</nav>
+<h1>로봇청소기 직배수, 우리 집 거리 조건에 맞을까?</h1>
+<p>삼성 자동 급배수 모델의 구매 전 거리 기준을 확인하는 도구입니다. 실제 설치 가능 여부와 비용은 전문 설치팀이 현장에서 판단합니다. 다른 제조사나 물통형 모델에는 적용하지 않습니다.</p>
+<form id="robot-direct-drain-check" novalidate>
+<fieldset><legend>모델과 배관 거리</legend>
+<label for="model">실제 제품 모델</label><select id="model" required><option value="">선택하세요</option><option value="vr90">삼성 VR90F01SAG 자동 급배수</option><option value="vr80">삼성 VR80F01SDG 자동 급배수</option><option value="other">기타 모델 · 미확인</option></select>
+<div id="measurements" hidden>
+<label for="supply">급수 호스의 예상 실제 경로 길이 (m)</label><input id="supply" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" placeholder="예: 5.50">
+<label for="drain">배수 호스의 예상 실제 경로 길이 (m)</label><input id="drain" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" placeholder="예: 6.20">
+<label for="height">배수관 연결 위치의 바닥 기준 높이 (cm)</label><input id="height" type="number" min="0" max="300" step="0.1" inputmode="decimal" placeholder="예: 35">
+<p class="hint">직선 거리가 아닌 예상 호스 전체 경로입니다. 급수와 배수는 따로 비교합니다. 바닥부터 연결 위치까지의 높이이며 가구 상판 높이가 아닙니다. 숫자는 사전 확인용이고 실제 길이는 설치팀에서 재측정합니다.</p>
+<label for="environment">제조사 기타 설치 제한 사항 확인</label><select id="environment"><option value="unknown">미확인 · 전문 설치팀 확인 필요</option><option value="yes">공식 안내의 수전·수압·설치 위치·가구 공간 등 조건을 확인함</option><option value="no">제한 사항에 해당함 (예: 베란다, 제품 위 물 낙하)</option></select>
+</div>
+</fieldset>
+<button type="submit">거리 조건 대조</button>
+</form>
+<section id="drain-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<noscript>계산에는 자바스크립트가 필요합니다.</noscript>
+<section><h2>삼성 설치 가이드의 거리 조건</h2>
+<p>공식 자동 급배수 설치 안내는 각 호스의 기본 길이 6m, 최대 길이 8m, 바닥 기준 배수관 높이 0.4m 이하를 명시합니다. 6m 초과라도 8m 이내면 최대 거리 안이지만 연장 가능 여부 및 비용은 전문 설치팀 확인이 필요합니다.</p>
+<p>거리 외에도 설치 형태마다 가구장 여유, 바닥 상태, 전원, 수전 상태, 수압 및 타사 연결기기 등의 조건이 다릅니다. 조건을 직접 변경하거나 호스를 임의로 연결하지 말고 전문 설치팀에 확인하세요.</p>
+<ul><li><a href="https://www.samsung.com/sec/vacuum-cleaners/bespoke_ai_steam_interior_fit/" rel="noopener noreferrer">삼성 공식 자동 급배수 설치 가이드</a></li><li><a href="https://www.samsung.com/sec/vacuum-cleaners/jetbot-vr90f01sag-d2c/VR90F01SAG/" rel="noopener noreferrer">VR90F01SAG 자동 급배수 공식 제품</a></li><li><a href="https://www.samsung.com/sec/vacuum-cleaners/jetbot-vr80f01sdg-d2c/VR80F01SDG/" rel="noopener noreferrer">VR80F01SDG 자동 급배수 공식 제품</a></li></ul>
+<p class="hint">자료 확인: 2027-01-01. 거리 조건만 대조하며 설치 가능을 보증하지 않습니다.</p></section>
+<section><h2>구매 전 다른 조건도 확인</h2>
+<p>설치 가능 여부와 먼지봉투 호환은 별개의 문제입니다. 실제 모델·도크 품번을 확인 후 기존 먼지봉투 도구를 이용하세요. 기존 구매 안내에 광고 제휴 링크가 포함될 수 있습니다. 직배수형 전용 부품을 확정하는 도구는 아닙니다.</p>
+<ul><li><a href="../" data-next="main">모델별 먼지봉투 호환 품번 확인</a></li><li><a href="../station-effort/" data-next="effort">자동 먼지비움 관리 시간·봉투비 비교</a></li><li><a href="../threshold-fit/" data-next="threshold">문턱 높이·단차 조건 확인</a></li></ul></section>
+</main></body></html>

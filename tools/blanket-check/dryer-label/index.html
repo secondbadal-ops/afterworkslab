@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<title>이불 건조기 돌려도 될까? 건조 라벨·코스 조건 확인</title>
+<meta name="description" content="이불의 건조기 허용·저온·일반·금지 표시와 건조기 설명서의 실제 코스 조건을 대조하세요. 미확인 조건은 건조 가능으로 판정하지 않습니다.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#f4f6f8"><meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://afterworkslab.com/tools/blanket-check/dryer-label/">
+<meta property="og:type" content="website"><meta property="og:title" content="이불 건조기 라벨·코스 확인"><meta property="og:description" content="이불 건조 허용 표시와 건조기 설명서의 조건을 대조해요."><meta property="og:url" content="https://afterworkslab.com/tools/blanket-check/dryer-label/"><meta property="og:image" content="https://afterworkslab.com/tools/blanket-check/og.png"><meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TNNYVBCH7Q"></script><script defer src="../measurement.js"></script><script defer src="dryer-check.js"></script>
+<link rel="stylesheet" href="dryer-check.css">
+</head><body><main>
+<nav aria-label="현재 위치"><a href="../">이불 맞나?</a> · 건조기 라벨</nav>
+<h1>이불 건조기 돌려도 될까?</h1>
+<p>세탁 가능과 기계 건조 가능은 별개예요. 이불에 부착된 건조 표시를 읽고, 사용 중인 건조기의 해당 모델 설명서에서 선택한 코스의 조건을 확인하세요.</p>
+<form id="blanket-dryer-check" novalidate>
+<fieldset><legend>1. 이불 케어라벨</legend>
+<label for="care">기계 건조 표시</label>
+<select id="care" required>
+<option value="">선택하세요</option><option value="unknown">미확인 · 표시 없음 · 다른 표시</option><option value="no">기계 건조 금지 (사각형 안 원에 X)</option><option value="natural">자연 건조 표시만 확인</option><option value="mild">저온·약한 기계 건조 (사각형 안 원과 점 1개)</option><option value="normal">일반 기계 건조 (사각형 안 원과 점 2개)</option>
+</select>
+<p class="hint">문자 지시와 겉감·충전재의 별도 제한도 함께 읽으세요. 서로 충돌하거나 알 수 없으면 제조사 확인이 필요합니다.</p>
+</fieldset>
+<fieldset><legend>2. 건조기 설명서</legend>
+<label for="cycle">선택한 코스의 열·기계 건조 조건</label>
+<select id="cycle" required>
+<option value="">선택하세요</option><option value="unknown">온도·건조 방식 미확인</option><option value="mild">약한 건조 방식 및 60℃ 이하 조건 모두 확인</option><option value="normal">일반 건조 방식 및 80℃ 이하 조건 확인</option><option value="high">선택한 코스의 조건이 80℃를 초과함</option><option value="no">해당 모델·코스에서 이불 건조 금지</option>
+</select>
+<label for="manual">이불 종류·소재·크기·부피·건조 중량 제한 확인</label>
+<select id="manual" required><option value="">선택하세요</option><option value="unknown">한 가지라도 미확인</option><option value="yes">모델 설명서와 이불 제조사 추가 지시 모두 충족 확인</option><option value="no">제한 사항에 해당함</option></select>
+<p class="hint">건조기 전체 정격 용량이 이불코스 한도는 아닙니다. 코스 이름이나 열펌프 방식만으로 온도를 추정하지 않습니다. 설명서가 실제 조건을 명시하지 않으면 미확인으로 선택하세요.</p>
+</fieldset>
+<button type="submit">건조 표시와 코스 대조</button>
+</form>
+<section id="dryer-result" role="status" aria-live="polite" aria-atomic="true"></section>
+<noscript>판정에는 자바스크립트가 필요합니다.</noscript>
+<section><h2>건조기 표시 읽는 법</h2><ul>
+<li>원에 X가 겹친 기계 건조 금지 표시는 코스가 저온이어도 우선합니다.</li>
+<li>점 1개는 저온의 약한 건조 조건(60℃), 점 2개는 일반 조건(80℃)을 나타냅니다. 이 온도는 케어라벨의 시험 조건이며 모든 기기의 설정값·내부 온도와 같다는 뜻은 아닙니다.</li>
+<li>가로·세로 선 형태의 자연 건조 표시만 있다면 기계 건조를 임의로 허용하지 않습니다.</li>
+<li>이불코스 한도 예시: 삼성 DV20CB8890BV는 공식 제품 안내에서 마른 이불 4kg 이내를 명시합니다. 다른 모델에는 적용하지 마세요.</li>
+</ul><p class="hint">출처: <a href="https://www.ginetex.net/gb/labelling/care-symbols.asp" rel="noopener noreferrer">GINETEX ISO 3758:2023 건조 표시 안내</a>, <a href="https://www.samsung.com/sec/dryers/package-dv20cb8890bgl-d2c/DV20CB8890BV/" rel="noopener noreferrer">삼성 DV20CB8890BV 공식 코스 안내</a>. 라벨·설명서 대조 도구이며 안전이나 건조 결과를 보증하지 않습니다.</p></section>
+<section><h2>이불 구매·관리 시 추가 확인</h2><p>새 이불을 살 계획이면 실제 치수와 세탁 조건도 확인하세요. 기존 이불 규격 안내에는 광고 제휴 링크가 포함될 수 있습니다. 특정 건조기나 건조 가능 이불을 추천하는 것은 아닙니다.</p>
+<ul><li><a href="../laundry/" data-next="laundry">이불 세탁기 코스·중량 계산</a></li><li><a href="../" data-next="main">침대 실측 기준 이불 사이즈 확인</a></li><li><a href="../pad-rotation/" data-next="rotation">침대패드 세탁·건조 교대 수량 계산</a></li></ul></section>
+</main></body></html>
